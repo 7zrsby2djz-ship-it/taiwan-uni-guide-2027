@@ -140,6 +140,15 @@
     .anim-slide-left {
       animation: slideInLeft 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    .table-sticky th {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: #F8FAFC;
+    }
+    #backToTopBtn {
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -300,6 +309,14 @@
     </aside>
   </div>
 
+  <!-- Smooth Back-to-Top Floating Button (appears cleanly above bottom-right CTA after scroll) -->
+  <button type="button" id="backToTopBtn"
+          onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+          aria-label="Back to top"
+          class="fixed bottom-[128px] right-4 sm:right-5 z-40 w-10 h-10 rounded-full bg-white/95 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 shadow-lg flex items-center justify-center text-sm font-black opacity-0 pointer-events-none translate-y-2">
+    ↑
+  </button>
+
   <!-- Persistent Bottom-Right CTA Button (positioned cleanly above Netlify badge) -->
   <div class="fixed bottom-[72px] right-4 sm:right-5 z-40">
     <button type="button" id="floatingApplyBtn" onclick="handleFloatingApply()"
@@ -440,11 +457,11 @@
     },
     {
         "id": "chk_b1",
-        "label": "【12/04 今日領證】下載並上傳正式 TOCFL B1 官網電子證書 PDF 原檔",
-        "done": false,
-        "note": "12/04 今日起可至華測官網下載正式 B1 電子證書 PDF！下載並存入雲端 03 資料夾後即可勾選完成，立即衝刺 10 所春季班（朝陽 12/19、大葉 12/18、義守 12/15、開南 12/16、中國科大 R2 12/31 等）與秋季班（中科大 12/28、弘光 01/10、彰師 12/07 等）！",
-        "labelMy": "【12/04 ယနေ့ထုတ်ယူ】တရားဝင် TOCFL B1 PDF အီလက်ထရောနစ်လက်မှတ် ဒေါင်းလုဒ်၍ တင်ရန်",
-        "noteMy": "12/04 ယနေ့မှစ၍ TOCFL ဝက်ဘ်ဆိုက်မှ B1 PDF အစစ်ဒေါင်းလုဒ်ယူပြီး Google Drive 03 ဖိုဒါထဲသိမ်းပြီးပါက အမှန်ခြစ်ပါ (နွေဦး ၁၀ ကျောင်းနှင့် ဆောင်းဦး ၁၁၆-၁ ချက်ချင်းလျှောက်နိုင်ပြီ!)"
+        "label": "已取得正式 TOCFL B1 官網數位證書 PDF 原檔（已達標！）",
+        "done": true,
+        "note": "已領取 TOCFL B1 正式數位證書 PDF！⚠️ 重要提醒：2026 年起清華 IBP、逢甲等校規定必須「單獨上傳官網下載原檔 PDF」，切勿與成績單合併或另存新檔，以免電子簽章失效！",
+        "labelMy": "တရားဝင် TOCFL B1 ဒစ်ဂျစ်တယ်လက်မှတ် PDF မူရင်း ရရှိပြီး (ကိုက်ညီပြီး!)",
+        "noteMy": "TOCFL B1 PDF မူရင်း ရရှိပြီးဖြစ်သည်! ⚠️ သတိပြုရန် - 清華 IBP / 逢甲 စသည့်ကျောင်းများတွင် PDF မူရင်းကို အခြားဖိုင်နှင့် မပေါင်းဘဲ သီးသန့်တင်ရမည် (電子簽章 မပျက်စေရန်)!"
     },
     {
         "id": "chk_arc",
@@ -458,7 +475,7 @@
         "id": "chk_sp_zh",
         "label": "補齊中文版讀書計畫與自傳（供中文授課商管系使用）",
         "done": false,
-        "note": "朝陽、弘光、逢甲、暨大、開南、中科大、彰師等中文授課系所建議附上",
+        "note": "朝陽、弘光、逢甲、暨大、中科大、彰師、清華 IBP、成大、中興等中文授課系所建議附上中文自傳與讀書計畫",
         "labelMy": "တရုတ်ဘာသာ Study Plan နှင့် ကိုယ်ရေးအကျဉ်း ပြင်ဆင်ရန်",
         "noteMy": "NUTC, NCUE, Tunghai, Feng Chia စသည့် တရုတ်ဘာသာသင်ဌာနများအတွက် အထူးအကြံပြုသည်"
     }
@@ -667,7 +684,7 @@
         "county": "臺中",
         "eligibility": "need_docs",
         "eligibilityLabel": "需要補件",
-        "eligibilityReason": "116-1 正式報名中（至 12/28）；國貿系要求 TOCFL B1，須補 11 月 B1 證書 PDF、重開 3 個月內財力證明、12/25 前展延居留證，並書面確認緬甸舊制＋兩年大學學歷採認。",
+        "eligibilityReason": "116-1 正式報名中（至 12/28）；國貿／商管／設計學院皆可報，已備妥 TOCFL B1 數位證書與 USD 5,000 財力證明，請於 12/25 前展延居留證，並附教育部 1152503085 號函書面確認緬甸舊制＋兩年大學學歷採認。",
         "historicalEst": "官方已公告：2026/11/10–12/28（第1階段）",
         "estWindow": "11–12月（官方）",
         "isOfficialDate": true,
@@ -943,7 +960,7 @@
         "county": "臺中",
         "eligibility": "need_docs",
         "eligibilityLabel": "需要補件",
-        "eligibilityReason": "第一優先校且雲端已有舊版切結書與獎學金表基礎；須補 11 月 TOCFL B1 證書、3 個月內新財力證明並更新為 116 年度表單。",
+        "eligibilityReason": "臺中第一優先免申請費校（商管／觀光／文創皆有），已備妥 TOCFL B1 證書與 USD 5,000 財力證明，待 116 簡章上架更新切結書與獎學金表。",
         "historicalEst": "【歷史預估】依 115 秋多梯次慣例，約 1 月～5 月分梯開放（實際以 116 簡章為準）",
         "estWindow": "1–5月（預估）",
         "isOfficialDate": false,
@@ -1036,7 +1053,7 @@
         "county": "臺中",
         "eligibility": "need_docs",
         "eligibilityLabel": "需要補件",
-        "eligibilityReason": "116-1 R1 將於 12/17 開放、具國貿系且財力額度達標；2026 新規嚴格要求 TOCFL 官網電子證書 PDF 原檔，須補 11 月 B1 電子原檔與 3 個月內新財力證明。",
+        "eligibilityReason": "116-1 R1 將於 12/17 開放、免申請費、具國貿／商管／設計且財力與 TOCFL B1 均已達標！（2026 新規嚴格要求上傳 TOCFL 官網數位證書 PDF 原檔，切勿合併或另存。）",
         "historicalEst": "官方已公告：R1 2026/12/17–2027/03/03（共 4 梯至 7/07）",
         "estWindow": "12–3月（官方）",
         "isOfficialDate": true,
@@ -1438,7 +1455,7 @@
             "景觀及都市設計系（116 簡章收錄）",
             "休閒事業管理系（觀光休閒）"
         ],
-        "b1Note": "115 外國學生簡章明訂中文授課門檻為 TOCFL A2（緬恩現正就讀該校華語中心且已達標，11 月 B1 更佳）。",
+        "b1Note": "115 外國學生簡章明訂中文授課門檻為 TOCFL A2（緬恩現正就讀該校華語中心且已取得 TOCFL B1，完全達標！）。",
         "tuition": "依朝陽 115/116 簡章標準。",
         "scholarship": "【年發千萬獎助＋全額／半額制】朝陽每年編列逾千萬元國際生獎學金，含入學新生獎學金（依歷年成績與推薦信審查）及在學績優全額／半額學雜費減免（學士班最長獎助 8 學期）。",
         "admissionStats": "【115-1 三梯完整官方實計】學士班正取 115 人（全校 173 人，含 3 名緬甸籍學士生）：企業管理系 62 人（53.9%）＋行銷與流通管理系 36 人（31.3%），合計佔 85.2%。",
@@ -1707,7 +1724,7 @@
             "資訊管理學系（TOCFL A2 聽讀）",
             "財務金融技術學系（TOCFL B1 聽讀說寫）"
         ],
-        "b1Note": "【116 正式簡章 p.22 核實】企業管理學系與會計學系要求 TOCFL 聽力及閱讀 B1（11 月 B1 完全達標！企管系僅招收秋季班）；資訊管理學系僅須 TOCFL A2（現有 9 月證書已達標）；財務金融技術學系須 TOCFL B1 聽讀說寫四項。原校各科及格且均分 ≥C/60。",
+        "b1Note": "【116 正式簡章 p.22 核實】企業管理學系與會計學系要求 TOCFL 聽力及閱讀 B1（已持 B1 達標！企管系僅招收秋季班）；資訊管理學系僅須 TOCFL A2；財務金融技術學系須 TOCFL B1 聽讀說寫四項。原校各科及格且均分 ≥C/60。",
         "tuition": "財力證明至少 USD 3,000（學雜費依國立大學外籍生標準）。",
         "scholarship": "【超佛心！新生免申請直接享全免＋免費宿舍】依彰師大外國學生入學獎勵辦法，凡錄取並註冊之外國學位生，第一學年「無須另外申請」直接享有學費＋雜費全免＋免費校內宿舍一學年（寒暑假除外）！",
         "admissionStats": "【115 秋第一＋二階段官方實計】一般學士班正取 5 人（已剔除國際專修部 47 人），其中「企業管理學系」佔 3 人（60.0%！第 1 階段 1 名＋第 2 階段 2 名）。",
@@ -1718,7 +1735,7 @@
         "county": "彰化",
         "eligibility": "need_docs",
         "eligibilityLabel": "需要補件",
-        "eligibilityReason": "第一優先校且 116 正式簡章已核實：免申請費、12/07 開放 R1、企管／會計僅須 TOCFL B1 聽讀（資管僅須 A2）、財力 ≥USD 3,000 達標！須補 11 月 B1 證書 PDF 與 3 個月內新財力證明。",
+        "eligibilityReason": "免申請費且首年自動享學雜費全免＋免費宿舍！12/07 已開放 R1，企管／會計僅須 TOCFL B1 聽讀（已達標）、財力 ≥USD 3,000 已達標；請附教育部 1152503085 號函確認緬甸舊制學歷採認並留意 12/25 ARC 展延。",
         "historicalEst": "官方已公告：R1 2026/12/07–2027/03/05；R2 2027/05/03–06/16",
         "estWindow": "12/07 開放（官方）",
         "isOfficialDate": true,
@@ -2237,7 +2254,7 @@
         "county": "臺北",
         "eligibility": "ineligible",
         "eligibilityLabel": "不符合資格",
-        "eligibilityReason": "116-1 第一梯次已截止，且須付費申請（NT$1,600 / US$60）、商學院門檻高，目前暫不列入優先。",
+        "eligibilityReason": "116-1 R2 將於 2027/01/19–03/04 開放，須繳申請費（NT$1,600 / USD 60），商學院多數系所競爭激烈且偏重英文檢定／高階華語，目前無英語檢定較不具優勢。",
         "historicalEst": "官方已確認 R2 期間：2027/01/19 – 2027/03/04（R2 簡章待 1 月初上架）",
         "estWindow": "R2 01/19–03/04（官方）",
         "isOfficialDate": true,
@@ -2288,7 +2305,7 @@
         "oiaEmail": "intladm@nccu.edu.tw",
         "b1NoteMy": "၁၁၆ R1 လမ်းညွှန်အရ：တရုတ်ဘာသာသင်ကြားမှု TOCFL A2/HSK 4 မှစတင်ပြီး အချို့ဌာန B2/C1 လိုအပ်သည်；ဘဏ်ငွေလက်ကျန် ၃ လအတွင်း NT$200,000 သို့မဟုတ် US$7,000 နှင့်အထက် လိုအပ်သည်။",
         "scholarshipMy": "【ဌာနထောက်ခံမှု・အများဆုံး ၄ နှစ်】Full Scholarship：ကျောင်းလခအပြည့်အခမဲ့ + တစ်နှစ် NT$150,000 (တစ်လ NT$10,000 + လေယာဉ်လက်မှတ် NT$30,000 အထိ)｜Half：ကျောင်းလခအပြည့်အခမဲ့။",
-        "eligReasonMy": "၁၁၆-၁ ပထမအသုတ် ပိတ်ပြီးဖြစ်ကာ လျှောက်လွှာကြေး NT$1,600 (US$60) ပေးရပြီး ဝင်ခွင့်အဆင့်မြင့်သဖြင့် လောလောဆယ် ဦးစားပေးစာရင်းတွင် မထည့်သွင်းသေးပါ။",
+        "eligReasonMy": "116-1 R2 (2027/01/19–03/04) ဖွင့်မည်ဖြစ်သော်လည်း လျှောက်လွှာကြေး NT$1,600 နှင့် စီးပွားရေးကောလိပ် ဝင်ခွင့်သတ်မှတ်ချက် မြင့်မားပါသည်။",
         "timelineMy": "【တရားဝင် ၁၁၆-၁】R1 ပိတ်ပြီး (11/27 ရလဒ်ထွက်ပြီး)｜R2 တရားဝင်လျှောက်လွှာကာလ：2027/01/19 – 2027/03/04（R2 လမ်းညွှန် ထွက်ရှိရန်စောင့်）။",
         "offerMy": "R2 ရလဒ်ကြေညာရက် ယခင်နှစ်အရ ၅ လပိုင်းလယ်ခန့် (2026/05/12)။",
         "releaseSchedule": {
@@ -2801,7 +2818,7 @@
             "應用經濟學系",
             "工藝與創意設計學系（設計類）"
         ],
-        "b1Note": "中文授課學士班門檻為 TOCFL A2（緬恩連 9 月 A2 證書都已達標，補上 11 月 B1 更具優勢）；注意「非全中文／非全英文」學系須同時繳華檢＋英檢，請選純中文授課商管系。",
+        "b1Note": "中文授課學士班門檻為 TOCFL A2（已持 TOCFL B1 完全超標！）；注意「非全中文／非全英文」學系須同時繳華檢＋英檢，請選純中文授課商管／工藝創意設計系。",
         "tuition": "國立大學外籍生標準。",
         "scholarship": "【須隨報名上傳獎學金表】設外國學生入學獎學金（須下載專表於線上申請時一併上傳），依審查核給學雜費減免或定額助學金；亦可搭配教育部臺灣獎學金（學費補助上限 4 萬＋月領 1.5 萬）。",
         "admissionStats": "高雄大學國際招生網已列 2026 秋外籍生錄取名冊（2026/06/15 公告），惟查核當日官方 PDF 附件連結回傳 404，請直接前往官方榜單專區查看更新。",
@@ -2917,9 +2934,9 @@
         "brochureUrl": "https://oia.ndhu.edu.tw/p/412-1027-21529.php?Lang=zh-tw",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E6%9D%B1%E8%8F%AF%E5%A4%A7%E5%AD%B8&query_place_id=ChIJWwqDLVehaDQR2OAptx_4hkc",
         "county": "花蓮",
-        "eligibility": "ineligible",
-        "eligibilityLabel": "不符合資格",
-        "eligibilityReason": "須付費申請（NT$1,200）且屬低優先東部校，與目前免申請費優先策略不符。",
+        "eligibility": "eligible",
+        "eligibilityLabel": "可申請（須申請費 NT$1,200）",
+        "eligibilityReason": "116-1 R1 將於 2027/01/25–03/10 開放（05/10 放榜）、R2 03/15–04/10（06/10 放榜），兼有國企／商管／觀光休閒／藝術設計系且獎學金含減免＋月領 NT$4,000–6,000；留意須繳申請費 NT$1,200 且位於花蓮。",
         "historicalEst": "官方 2027 秋季排程：R1 01/25–03/10（05/10 前放榜）；R2 03/15–04/10（06/10 放榜）",
         "estWindow": "R1 01/25–03/10（官方）",
         "isOfficialDate": true,
@@ -2970,7 +2987,7 @@
         "oiaEmail": "admission@gms.ndhu.edu.tw",
         "b1NoteMy": "တရုတ်တန်း CEFR A2 နှင့်အထက်、ဘဏ်ငွေလက်ကျန် USD 4,000 လိုအပ်သည်။",
         "scholarshipMy": "【ကျောင်းလခလျှော့စျေး + လစဉ် NT$4,000–6,000】ကျောင်းလခအပြည့်/တစ်ဝက်လျှော့စျေးနှင့် လစဉ်နေထိုင်စရိတ် NT$4,000–6,000 (ဘွဲ့ကြို အများဆုံး 8 Semesters၊ တစ် Semester တစ်ခါပြန်လျှောက်ရမည်)။",
-        "eligReasonMy": "လျှောက်လွှာကြေး NT$1,200 ပေးရပြီး အရှေ့ပိုင်းဝေးကွာသည့်ကျောင်းဖြစ်၍ အခမဲ့ဦးစားပေးဗျူဟာနှင့် မကိုက်ညီပါ။",
+        "eligReasonMy": "116-1 R1 (2027/01/25–03/10) ဖွင့်မည်ဖြစ်ပြီး စီးပွားရေး/ခရီးသွား/ဒီဇိုင်းဌာနများနှင့် ပညာသင်ဆု (NT$4,000–6,000) ရှိပါသည် (လျှောက်လွှာကြေး NT$1,200 ပေးရမည်)။",
         "timelineMy": "【တရားဝင် 2027 ဆောင်းဦး】R1：2027/01/25–03/10｜R2：2027/03/15–04/10（လျှောက်လွှာကြေး NT$1,200）။",
         "offerMy": "R1 ရလဒ် 2027/05/10 မတိုင်မီ｜R2 ရလဒ် 2027/06/10။",
         "releaseSchedule": {
@@ -3758,7 +3775,7 @@
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8&query_place_id=ChIJqS4y_ompQjQRZn8d7gQEdSE",
         "eligibility": "ineligible",
         "eligibilityLabel": "不符合資格",
-        "eligibilityReason": "頂尖名校須繳申請費且商管系門檻極高（目前缺 11 月 B1 原檔與英語檢定），建議先集中免費優先校。",
+        "eligibilityReason": "頂尖名校須繳申請費（每系 NT$2,000 / USD 80）且商管系多要求英文檢定或高門檻，目前無英語檢定故不符商管要求。",
         "historicalEst": "官方已公告 R2（最後梯次）：2026/12/01 11:00 – 2027/01/28 16:00",
         "estWindow": "R2 至 01/28（官方）",
         "isOfficialDate": true,
@@ -3860,7 +3877,7 @@
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8&query_place_id=ChIJYb4lRIWpQjQRNAav7O-Ymcc",
         "eligibility": "tbd",
         "eligibilityLabel": "資格待確認",
-        "eligibilityReason": "2027 秋季班一階報名至 12/14、二階 1/11–3/02；須先核對企管系 TOCFL 門檻、申請費及緬甸舊制採認，並補 11 月 B1 與新財力證明。",
+        "eligibilityReason": "116-1 學士班僅於第二階段（2027/01/11–03/02）開放報名，每系報名費 NT$1,200（USD 50）；已備妥 TOCFL B1 與 USD 5,000 財力證明，待 01/11 系統開放核對企管／設計系門檻並附 1152503085 號函確認緬甸舊制採認。",
         "historicalEst": "官方已確定：學士班於 2027 秋季二階 2027/01/11 – 2027/03/02 開放（一階僅碩博）",
         "estWindow": "二階 01/11–03/02（學士班）",
         "isOfficialDate": true,
@@ -4395,7 +4412,7 @@
             "商業設計學系（116 簡章收錄・須作品集）",
             "室內設計學系（116 簡章收錄・須作品集）"
         ],
-        "b1Note": "【116 正式簡章核實】大學部中文授課須 TOCFL B1（12/04 達標！若僅有 A2 可改報「全校外籍生大一不分系學士學位學程」）；R1 於 4/23 放榜、R2 於 6/21 放榜，雙梯次皆在 6/30 居留上限前！",
+        "b1Note": "【116 正式簡章核實】大學部中文授課須 TOCFL B1（已持 B1 完全達標！另有商業設計／室內設計系須附作品集）；R1 於 4/23 放榜、R2 於 6/21 放榜，雙梯次皆在 6/30 居留上限前！",
         "tuition": "116 簡章參考：商學院（不含資管）每學期學雜費 NT$58,000（資管／不分系 NT$65,000）；財力證明 USD 4,000（緬恩 USD 5,000 達標）。",
         "scholarship": "【大學部僑外新生三級減免】個人申請階段可同步申請：依比序核給 ① 學雜費全免、② 學雜費減半、③ 助學金 NT$16,000；若具高中校長推薦且成績優異，第一年每學期直接免學費！",
         "admissionStats": "116 學年度核定學士班外國學生名額 220 名，商學院含國際經營與貿易學系等完整商管系所。",
@@ -4405,7 +4422,7 @@
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E5%8E%9F%E5%A4%A7%E5%AD%B8",
         "eligibility": "need_docs",
         "eligibilityLabel": "需要補件",
-        "eligibilityReason": "116-1 正式簡章已核實：免申請費、12/01 開放 R1（4/23 放榜早於 6/30）、含國貿系、財力 USD 4,000 達標！須補 12/04 B1 證書 PDF、3 個月內財力證明，並書面確認緬甸學歷採認。",
+        "eligibilityReason": "116-1 正式簡章已核實：免申請費、12/01 已開放 R1（4/23 放榜早於 6/30）、含國貿／商管／設計系、TOCFL B1 與 USD 5,000 財力均已達標！送件前請附 1152503085 號函書面確認緬甸學歷採認。",
         "historicalEst": "官方已公告：R1 2026/12/01–2027/03/01；R2 2027/03/15–05/31",
         "estWindow": "12/01 開放（官方・免費）",
         "isOfficialDate": true,
@@ -4772,7 +4789,7 @@
             "創意商品設計學系",
             "數位多媒體設計學系"
         ],
-        "b1Note": "國際商務學系須 TOCFL B1（12/04 達標），企管／財金／會計須 A2（已達標）。",
+        "b1Note": "國際商務學系須 TOCFL B1（已達標！），企管／財金／會計／餐旅／設計多僅須 A2（完全達標）。",
         "b1NoteMy": "နိုင်ငံတကာစီးပွားရေးဌာန TOCFL B1 (12/04 ကိုက်ညီ)၊ စီးပွားရေးစီမံခန့်ခွဲမှု A2 လိုအပ်သည်။",
         "tuition": "財力證明標準約 NT$120,000 / USD 4,000（緬恩 USD 5,000 完全達標！）；管理學院每學期學雜費參考約 NT$47,500。",
         "tuitionSemNtd": 47500,
@@ -11539,9 +11556,10 @@
         hotFocusLabel: "🔥 近期焦點：",
         hotChips: [
           { id: "ncku", label: "成大 03/03（明文採認）" },
+          { id: "nthu", label: "清華 IBP 03/03（免英檢・免費）" },
           { id: "nutc", label: "中科大 12/28截止" },
           { id: "hku", label: "弘光 01/10（免費）" },
-          { id: "ncue", label: "彰師大 03/05（免費）" },
+          { id: "ncue", label: "彰師大 03/05（免費・免宿）" },
           { id: "ncnu", label: "暨南 12/28（免費・明文）" },
           { id: "nchu", label: "中興 01/15（明文採認）" },
           { id: "thu", label: "東海 01/27（免費・明文）" }
@@ -11582,6 +11600,22 @@
         typeAll: (n) => `全部學校 (${n})`,
         typePublic: (n) => `🏛️ 僅看國立 (${n})`,
         typePrivate: (n) => `🏫 僅看私立 (${n})`,
+        regionLabel: "地區：",
+        regionAll: "全臺",
+        regionTaichung: "🏙️ 臺中",
+        regionCentral: "中部",
+        regionNorth: "北部",
+        regionSouth: "南部",
+        regionEast: "東部",
+        viewCardsBtn: "🗓️ 日曆卡片",
+        viewTableBtn: "📊 一頁總覽表",
+        tableSortLabel: "排序：",
+        sortDefault: "📅 依時程",
+        sortFreeFirst: "🆓 免申請費優先",
+        sortTuitionAsc: "💰 學費低→高",
+        sortRelease: "📣 放榜早→晚",
+        resetFiltersBtn: "✕ 重設篩選",
+        tableCols: ["學校／地點", "2027 時程", "申請費", "可報領域", "學期學費", "🎁 獎學金亮點", "放榜日", "資格狀態", "操作"],
         searchPlaceholder: "搜尋校名、縣市或科系...",
         noMatch: "找不到符合條件的學校",
         showAll39: "顯示全部 52 校",
@@ -11703,7 +11737,7 @@
         estWindowTitle: "歷年經驗預估窗",
         offerNodeTitle: "放榜與入學許可節點",
         timelineDetailTitle: "詳細時程說明",
-        cmpCols: ["學校", "公私立／地點", "2027 時程", "申請費", "國貿／國企", "學費概算／學期", "115 實計學士", "資格狀態", "申請進度", "操作"],
+        cmpCols: ["學校", "公私立／地點", "2027 時程", "申請費", "可報領域", "學費／學期", "🎁 獎學金亮點", "資格狀態", "申請進度", "操作"],
         removeFav: "移除",
         yesLabel: "✓ 有",
         noLabel: "—",
@@ -11862,6 +11896,7 @@
         hotFocusLabel: "🔥 အရေးကြီးကျောင်းများ：",
         hotChips: [
           { id: "ncku", label: "NCKU 03/03 (တရားဝင်လက်ခံ)" },
+          { id: "nthu", label: "NTHU IBP 03/03 (အခမဲ့)" },
           { id: "nutc", label: "NUTC 12/28 ပိတ်" },
           { id: "hku", label: "HKU 01/10 (အခမဲ့)" },
           { id: "ncue", label: "NCUE 03/05 (အခမဲ့)" },
@@ -11905,6 +11940,22 @@
         typeAll: (n) => `အားလုံး (${n})`,
         typePublic: (n) => `🏛️ အစိုးရသာ (${n})`,
         typePrivate: (n) => `🏫 ပုဂ္ဂလိကသာ (${n})`,
+        regionLabel: "ဒေသ：",
+        regionAll: "အားလုံး",
+        regionTaichung: "🏙️ ထိုင်ကျုံး",
+        regionCentral: "အလယ်ပိုင်း",
+        regionNorth: "မြောက်ပိုင်း",
+        regionSouth: "တောင်ပိုင်း",
+        regionEast: "အရှေ့ပိုင်း",
+        viewCardsBtn: "🗓️ ကတ်မြင်ကွင်း",
+        viewTableBtn: "📊 ဇယားစုံကြည့်ရန်",
+        tableSortLabel: "စီရန်：",
+        sortDefault: "📅 ရက်စွဲအလိုက်",
+        sortFreeFirst: "🆓 အခမဲ့ဦးစားပေး",
+        sortTuitionAsc: "💰 ကျောင်းလခနည်း→များ",
+        sortRelease: "📣 ရလဒ်မြန်→နောက်",
+        resetFiltersBtn: "✕ ပြန်ဖျက်",
+        tableCols: ["တက္ကသိုလ် / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ", "🎁 ပညာသင်ဆု", "ရလဒ်ရက်", "အခြေအနေ", "လုပ်ဆောင်ရန်"],
         searchPlaceholder: "ကျောင်းအမည်၊ မြို့ သို့မဟုတ် ဘာသာရပ် ရှာရန်...",
         noMatch: "ကိုက်ညီသော တက္ကသိုလ် မတွေ့ပါ",
         showAll39: "တက္ကသိုလ် ၅၂ ခုလုံး ပြန်ပြမည်",
@@ -12026,7 +12077,7 @@
         estWindowTitle: "ယခင်နှစ်များအရ ခန့်မှန်းကာလ",
         offerNodeTitle: "ရလဒ်ကြေညာမည့်ရက်နှင့် ဝင်ခွင့်စာ",
         timelineDetailTitle: "အချိန်ဇယား အသေးစိတ်",
-        cmpCols: ["တက္ကသိုလ်", "အမျိုးအစား / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ကုန်သွယ်/စီးပွား", "ကျောင်းလခ / Sem", "၁၁၅ ဘွဲ့ကြို", "အခြေအနေ", "လျှောက်ထားမှု", "လုပ်ဆောင်ရန်"],
+        cmpCols: ["တက္ကသိုလ်", "အမျိုးအစား / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ / Sem", "🎁 ပညာသင်ဆု", "အခြေအနေ", "လျှောက်ထားမှု", "လုပ်ဆောင်ရန်"],
         removeFav: "ဖယ်",
         yesLabel: "✓ ရှိ",
         noLabel: "—",
@@ -12178,6 +12229,9 @@
       selectedCardId: null,     // 'majors' | 'location' | 'photos' | 'scholarship' | 'admission' | 'eligibility' | 'timeline'
       calendarFilter: "all",
       fallTypeFilter: "all",    // Fall only: "all" | "public" | "private"
+      regionFilter: "all",      // "all" | "taichung" | "central" | "north" | "south" | "east"
+      homeViewMode: "cards",    // "cards" | "table"
+      tableSort: "default",     // "default" | "fee_free" | "tuition_asc" | "release"
       searchQuery: "",
       commuteOrigin: "cyut",
       photoMapMode: "k",
@@ -12662,6 +12716,151 @@
 
     function hasDesignMajor(u) {
       return /設計|視傳|視覺傳達|多媒體|時尚|景觀|文創|視覺藝術|美髮造型|建築/.test((u.majors || []).join(" "));
+    }
+
+    function getOuterScholarshipTag(u) {
+      const s = u.scholarship || "";
+      if (/不提供臺科大獎學金|大學部無校內獎學金|學士班不提供/.test(s)) {
+        return {
+          text: isMy() ? "ℹ️ ဘွဲ့ကြို ကျောင်းတွင်းဆုမရှိ" : "ℹ️ 學士班無校內獎學金",
+          cls: "bg-slate-100 text-slate-500 border-slate-200/80"
+        };
+      }
+      if (/免費校內宿舍|免費提供學生宿舍|免費宿舍一學年/.test(s) && /全免/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် ကျောင်းလခ+အဆောင် အခမဲ့" : "🎁 首年全免學雜費＋免費宿舍",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/比照.*本國生/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် ထိုင်ဝမ်ကျောင်းသားနှုန်း" : "🎁 首年比照本國生收費(約半價)",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/三選一/.test(s)) {
+        return {
+          text: isMy() ? "🎁 အခမဲ့ / လ$4,000 / အဆောင် (၃ ရွေး ၁)" : "🎁 全免／月$4,000／免宿 3選1",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/減免\s*50%|半數學雜費/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် ကျောင်းလခ 50% လျှော့" : "🎁 首年學雜費直接減半 (50%)",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/A\s*級.*50,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 တစ် Sem အများဆုံး NT$50,000" : "🎁 分級獎學金最高 $50,000/學期",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/僅收\s*NT\$25,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် တစ် Sem NT$25,000 သာ" : "🎁 首年每學期學雜費僅收 $25,000",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/學雜費減免\s*NT\$25,000|減免學雜費\s*NT\$25,000|2 萬 5 千元/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် NT$25,000 လျှော့စျေး" : "🎁 首年學雜費減免 NT$25,000",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/校長獎.*15,000|NT\$8,000\s*或\s*NT\$15,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခအခမဲ့+လ NT$8K–15K" : "🎁 校長獎全免＋月領 $8K–15K",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/15\s*萬|月領\s*NT\$10,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခအခမဲ့+တစ်နှစ် NT$150K" : "🎁 全額全免＋年領 NT$15萬",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/自動審議.*免學費/.test(s)) {
+        return {
+          text: isMy() ? "🎁 အလိုအလျောက်စိစစ် ကျောင်းလခအခမဲ့" : "🎁 自動審議免學費＋月生活費",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/Type\s*A.*NT\$5,000|每月生活費\s*NT\$5,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခအခမဲ့ + လ NT$5,000" : "🎁 Type A 全免＋月領 NT$5,000",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/每月.*NT\$6,000/.test(s) && /全免|全額/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခအခမဲ့ + လ NT$6,000" : "🎁 學雜費全免＋月領 NT$6,000",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/每月.*NT\$6,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ဘွဲ့ကြို လစဉ် NT$6,000" : "🎁 學士班月領 NT$6,000 (4年)",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/NT\$8,000–12,000|每月生活費\s*NT\$8,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခလျှော့ + လ NT$8,000+" : "🎁 學雜費減免＋月領 NT$8,000+",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/NT\$4,000–6,000/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ကျောင်းလခလျှော့ + လ NT$4K–6K" : "🎁 減免學雜費＋月領 $4K–6K",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/第一年免學雜費|第一學年學雜費同額|第一學年享學雜費全免/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် ကျောင်းလခအပြည့်အခမဲ့" : "🎁 新生首年學雜費全免",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/NT\$30,000/.test(s) && /生活助學金/.test(s)) {
+        return {
+          text: isMy() ? "🎁 ပထမနှစ် နေထိုင်စရိတ် ~NT$30,000" : "🎁 大一生活助學金 ~NT$30,000",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/大二起|二年級起/.test(s)) {
+        return {
+          text: isMy() ? "ℹ️ ဒုတိယနှစ်မှစ ကျောင်းလခ/အဆောင်လျှော့" : "ℹ️ 大二起可申減免／免宿",
+          cls: "bg-slate-100 text-slate-600 border-slate-200/80"
+        };
+      }
+      if (/全額|全免/.test(s)) {
+        return {
+          text: isMy() ? "🎁 အများဆုံး ကျောင်းလခအပြည့်အခမဲ့" : "🎁 最高全額學雜費減免",
+          cls: "bg-amber-50 text-amber-900 border-amber-200"
+        };
+      }
+      if (/減免|助學金|獎學金/.test(s)) {
+        return {
+          text: isMy() ? "🎁 နိုင်ငံခြားကျောင်းသား ပညာသင်ဆုရှိ" : "🎁 設有外國生獎助學金",
+          cls: "bg-amber-50/70 text-amber-800 border-amber-200/70"
+        };
+      }
+      return null;
+    }
+
+    function renderDomainMiniPills(u) {
+      const pills = [];
+      if (u.hasTradeMajor || /企管|管理|經濟|財金|會計|商/.test((u.majors || []).join(" "))) {
+        pills.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">${isMy() ? "💼စီးပွား" : "💼商"}</span>`);
+      }
+      if (hasHospMajor(u)) {
+        pills.push(`<span class="px-1.5 py-0.5 rounded bg-orange-50 text-orange-700 text-[10px] font-bold">${isMy() ? "🍽️ဟိုတယ်" : "🍽️餐"}</span>`);
+      }
+      if (hasDesignMajor(u)) {
+        pills.push(`<span class="px-1.5 py-0.5 rounded bg-fuchsia-50 text-fuchsia-700 text-[10px] font-bold">${isMy() ? "🎨ဒီဇိုင်း" : "🎨設"}</span>`);
+      }
+      return pills.join(" ");
     }
 
     function feeShortText(u) {
@@ -13652,8 +13851,33 @@ Best regards,
       renderApp();
     }
 
+    function setRegionFilter(regKey) {
+      state.regionFilter = regKey;
+      renderApp();
+    }
+
+    function setHomeViewMode(mode) {
+      state.homeViewMode = mode === "table" ? "table" : "cards";
+      renderApp();
+    }
+
+    function setTableSort(sortKey) {
+      state.tableSort = sortKey;
+      renderStep1GridOnly();
+    }
+
+    function resetAllHomeFilters() {
+      state.calendarFilter = "all";
+      state.fallTypeFilter = "all";
+      state.regionFilter = "all";
+      state.searchQuery = "";
+      renderApp();
+    }
+
     function onSearchInput(val) {
       state.searchQuery = val;
+      const clr = document.getElementById("searchClearBtn");
+      if (clr) clr.classList.toggle("hidden", !val.trim());
       renderStep1GridOnly();
     }
 
@@ -13662,7 +13886,8 @@ Best regards,
       renderApp();
     }
 
-    function toggleFavorite(schoolId) {
+    function toggleFavorite(schoolId, ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
       const favs = getActiveFavorites();
       if (favs.has(schoolId)) {
         favs.delete(schoolId);
@@ -13674,7 +13899,8 @@ Best regards,
       saveFavorites();
       updateHeaderAndFloat();
       if (!document.getElementById("wishlistModal").classList.contains("hidden")) renderWishlistBody();
-      if (state.step >= 2) renderApp();
+      if (state.step === 1) renderStep1GridOnly();
+      else renderApp();
     }
 
     function toggleChecklistItem(itemId) {
@@ -13813,9 +14039,11 @@ Best regards,
                 ${favList.map(u => {
                   const eff = getEffectiveEligibility(u);
                   const dh = getCalendarCardDateHighlight(u);
-                  const adm = OFFICIAL_ADMISSION_DATA[u.id];
+                  const feeMeta = getOuterFeeBadgeMeta(u);
+                  const schTag = getOuterScholarshipTag(u);
                   const sem = u.tuitionSemNtd || 48000;
                   const usd = Math.round(sem / USD_RATE);
+                  const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
                   return `
                     <tr class="hover:bg-slate-50/80">
                       <td class="py-3 px-3 font-extrabold text-slate-900">
@@ -13832,13 +14060,17 @@ Best regards,
                         <div class="font-bold text-slate-900">${escHtml(dh.main)}</div>
                         <div class="text-[10px] text-slate-500">${escHtml(dh.sub)}</div>
                       </td>
-                      <td class="py-3 px-3 whitespace-nowrap ${u.feeType === 'free' ? 'text-emerald-700 font-bold' : 'text-slate-600'}">${escHtml(feeShortText(u))}</td>
-                      <td class="py-3 px-3 whitespace-nowrap font-bold ${u.hasTradeMajor ? 'text-emerald-700' : 'text-slate-400'}">${u.hasTradeMajor ? escHtml(t().yesLabel) : escHtml(t().noLabel)}</td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${feeMeta.cls}">${escHtml(feeMeta.label)}</span>
+                      </td>
+                      <td class="py-3 px-3 whitespace-nowrap">${renderDomainMiniPills(u)}</td>
                       <td class="py-3 px-3 whitespace-nowrap">
                         <div class="font-bold text-slate-800">NT$${sem.toLocaleString()}</div>
                         <div class="text-[10px] text-slate-400">≈ USD ${usd.toLocaleString()}</div>
                       </td>
-                      <td class="py-3 px-3 whitespace-nowrap font-bold text-indigo-700">${adm ? `${adm.totalCount} ${escHtml(t().admUnit)}` : "—"}</td>
+                      <td class="py-3 px-3 whitespace-nowrap">
+                        ${schTag ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${schTag.cls}">${escHtml(schTag.text)}</span>` : "—"}
+                      </td>
                       <td class="py-3 px-3 whitespace-nowrap">
                         <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getEligBadgeStyle(eff.code)}">${escHtml(eff.label)}</span>
                       </td>
@@ -13847,6 +14079,7 @@ Best regards,
                       </td>
                       <td class="py-3 px-3 whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
+                          <button type="button" onclick="togglePocketSchool('${u.id}', event)" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200'}">${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}</button>
                           <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">${escHtml(t().applyShort)}</a>
                           <button type="button" onclick="toggleFavorite('${u.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 text-[11px] font-bold">${escHtml(t().removeFav)}</button>
                         </div>
@@ -14269,6 +14502,8 @@ Best regards,
           if (state.calendarFilter === "free" && !(u.feeType === "free" || u.feeType === "conditional")) return false;
           if (state.calendarFilter === "paid" && u.feeType !== "paid") return false;
         }
+        if (state.regionFilter === "taichung" && !/臺中|台中/.test(u.county + " " + (u.city || ""))) return false;
+        if (state.regionFilter !== "all" && state.regionFilter !== "taichung" && u.region !== state.regionFilter) return false;
         if (state.calendarFilter === "tracked") {
           if (getSchoolAppStatus(u.id) === "none" && !getSchoolNote(u.id).trim()) return false;
         }
@@ -14313,10 +14548,14 @@ Best regards,
           <div class="bg-white rounded-3xl border border-slate-200 p-12 text-center">
             <div class="text-3xl mb-2">📅</div>
             <div class="text-base font-bold text-slate-800">${escHtml(t().noMatch)}</div>
-            <button type="button" onclick="state.searchQuery=''; state.calendarFilter='all'; state.fallTypeFilter='all'; renderApp();"
+            <button type="button" onclick="resetAllHomeFilters()"
                     class="mt-4 px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-700 transition">${escHtml(t().showAllSchools(unis.length))}</button>
           </div>
         `;
+      }
+
+      if (state.homeViewMode === "table") {
+        return pocketBannerHtml + renderStep1TableHtml(visibleMatched, favSet);
       }
 
       return pocketBannerHtml + getDisplayWaves().map(wave => {
@@ -14350,6 +14589,7 @@ Best regards,
                 const inPocket = isPocketedStatus(stKey);
                 const hasNote = getSchoolNote(u.id).trim().length > 0;
                 const feeMeta = getOuterFeeBadgeMeta(u);
+                const schTag = getOuterScholarshipTag(u);
                 const hasHosp = hasHospMajor(u);
                 const hasDes = hasDesignMajor(u);
                 return `
@@ -14375,11 +14615,18 @@ Best regards,
                           <div class="text-[11px] font-semibold text-slate-500 shrink-0">${escHtml(dh.sub)}</div>
                         </div>
 
-                        <div class="mt-2.5 flex items-start gap-1.5">
-                          <span class="text-base font-extrabold text-slate-900 leading-snug">${escHtml(schoolName(u))}</span>
-                          ${item.isExtraRound && item.roundObj ? `<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-black">${escHtml(t().roundBadgePrefix(item.roundObj.label || "R2"))}</span>` : ''}
-                          ${isFav ? '<span class="text-amber-500 text-xs mt-0.5">★</span>' : ''}
-                          ${hasNote ? '<span class="text-xs mt-0.5" title="Note">📝</span>' : ''}
+                        <div class="mt-2.5 flex items-start justify-between gap-2">
+                          <div class="flex items-start gap-1.5 min-w-0">
+                            <span class="text-base font-extrabold text-slate-900 leading-snug">${escHtml(schoolName(u))}</span>
+                            ${item.isExtraRound && item.roundObj ? `<span class="shrink-0 mt-0.5 px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-black">${escHtml(t().roundBadgePrefix(item.roundObj.label || "R2"))}</span>` : ''}
+                            ${hasNote ? '<span class="text-xs mt-0.5 shrink-0" title="Note">📝</span>' : ''}
+                          </div>
+                          <button type="button" onclick="toggleFavorite('${u.id}', event)"
+                                  aria-label="Favorite"
+                                  title="${escHtml(isFav ? t().favSavedShort : t().favSaveShort)}"
+                                  class="shrink-0 w-7 h-7 -mt-0.5 rounded-full flex items-center justify-center text-sm transition ${isFav ? 'bg-amber-100 text-amber-500' : 'bg-slate-50 hover:bg-amber-50 text-slate-300 hover:text-amber-500'}">
+                            ${isFav ? "★" : "☆"}
+                          </button>
                         </div>
                         ${schoolSubNameHtml(u)}
 
@@ -14394,6 +14641,12 @@ Best regards,
                           ${hasDes ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-fuchsia-50 text-fuchsia-700">🎨 ${escHtml(t().designBadge)}</span>` : ''}
                           ${hasList ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700">📊 ${escHtml(t().officialListBadge(OFFICIAL_ADMISSION_DATA[u.id].totalCount))}</span>` : ''}
                         </div>
+
+                        ${schTag ? `
+                          <div class="mt-2">
+                            <span class="inline-block max-w-full truncate px-2 py-0.5 rounded-md text-[10px] font-bold border ${schTag.cls}">${escHtml(schTag.text)}</span>
+                          </div>
+                        ` : ""}
                       </div>
 
                       <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
@@ -14419,6 +14672,115 @@ Best regards,
           </section>
         `;
       }).join("");
+    }
+
+    function renderStep1TableHtml(list, favSet) {
+      const feeRank = (u) => u.feeType === "free" ? 0 : (u.feeType === "conditional" ? 1 : (u.feeType === "silent" ? 2 : (u.feeType === "unknown" ? 3 : 4)));
+      const feeAmt = (u) => {
+        if (u.feeType === "free" || u.feeType === "conditional") return 0;
+        const m = ((u.feeLabel || "") + " " + (u.feeDetail || "")).match(/NT\$([\d,]+)/i);
+        return m ? parseInt(m[1].replace(/,/g, ""), 10) : 9999;
+      };
+      const relStr = (u) => (u.releaseSchedule && u.releaseSchedule.releaseDate) || ((!isSpring() && FALL_OFFICIAL_ROUNDS[u.id] && FALL_OFFICIAL_ROUNDS[u.id][0] && FALL_OFFICIAL_ROUNDS[u.id][0].release) || "9999-12-31");
+
+      const sorted = [...list];
+      if (state.tableSort === "fee_free") {
+        sorted.sort((a, b) => feeRank(a) - feeRank(b) || feeAmt(a) - feeAmt(b) || (a.tuitionSemNtd || 99999) - (b.tuitionSemNtd || 99999));
+      } else if (state.tableSort === "tuition_asc") {
+        sorted.sort((a, b) => (a.tuitionSemNtd || 99999) - (b.tuitionSemNtd || 99999) || feeRank(a) - feeRank(b));
+      } else if (state.tableSort === "release") {
+        sorted.sort((a, b) => relStr(a).localeCompare(relStr(b)));
+      }
+
+      const sortOpts = [
+        { k: "default", lbl: t().sortDefault },
+        { k: "fee_free", lbl: t().sortFreeFirst },
+        { k: "tuition_asc", lbl: t().sortTuitionAsc },
+        { k: "release", lbl: t().sortRelease }
+      ];
+
+      return `
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden anim-step">
+          <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs font-extrabold text-slate-700">
+              📊 ${escHtml(t().viewTableBtn)} · <span class="text-indigo-700">${escHtml(t().schoolCount(sorted.length))}</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-bold text-slate-500">${escHtml(t().tableSortLabel)}</span>
+              ${sortOpts.map(o => `
+                <button type="button" onclick="setTableSort('${o.k}')"
+                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${state.tableSort === o.k
+                          ? 'bg-slate-900 text-white'
+                          : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'}">
+                  ${escHtml(o.lbl)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[72vh]">
+            <table class="table-sticky w-full text-left border-collapse text-xs min-w-[960px]">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+                  ${t().tableCols.map(c => `<th class="py-2.5 px-3 whitespace-nowrap">${escHtml(c)}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${sorted.map(u => {
+                  const eff = getEffectiveEligibility(u);
+                  const dh = getCalendarCardDateHighlight(u);
+                  const feeMeta = getOuterFeeBadgeMeta(u);
+                  const schTag = getOuterScholarshipTag(u);
+                  const isFav = favSet.has(u.id);
+                  const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
+                  const sem = u.tuitionSemNtd || 48000;
+                  const rel = relStr(u);
+                  const relText = rel !== "9999-12-31" ? formatShortMmDd(rel) : "—";
+                  return `
+                    <tr class="hover:bg-slate-50/90 transition">
+                      <td class="py-2.5 px-3">
+                        <button type="button" onclick="openSchoolChoice('${u.id}')" class="text-left group">
+                          <div class="font-extrabold text-slate-900 group-hover:text-emerald-700">${escHtml(schoolName(u))}</div>
+                          <div class="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
+                            <span class="px-1.5 py-0.2 rounded font-bold ${u.type === 'private' ? 'bg-violet-50 text-violet-700' : 'bg-sky-50 text-sky-700'}">${escHtml(typeShort(u))}</span>
+                            <span>${escHtml(countyText(u.county))}</span>
+                            ${!isSpring() && u.myanmarExplicit116 ? '<span class="text-indigo-700 font-extrabold">📜明文</span>' : ''}
+                          </div>
+                        </button>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <div class="font-bold text-slate-900">${escHtml(dh.main)}</div>
+                        <div class="text-[10px] text-slate-400">${escHtml(dh.sub)}</div>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${feeMeta.cls}">${escHtml(feeMeta.label)}</span>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${renderDomainMiniPills(u)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap font-bold text-slate-800">NT$${sem.toLocaleString()}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        ${schTag ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${schTag.cls}">${escHtml(schTag.text)}</span>` : "—"}
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap font-bold text-rose-700">${escHtml(relText)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getEligBadgeStyle(eff.code)}">${escHtml(eff.label)}</span>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
+                        <div class="flex items-center gap-1">
+                          <button type="button" onclick="toggleFavorite('${u.id}', event)"
+                                  class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition ${isFav ? 'bg-amber-100 text-amber-500' : 'bg-slate-100 text-slate-400 hover:text-amber-500'}">${isFav ? "★" : "☆"}</button>
+                          <button type="button" onclick="togglePocketSchool('${u.id}', event)"
+                                  class="px-2 py-1 rounded-full text-[10px] font-extrabold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 border-slate-200'}">${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}</button>
+                          <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
+                             class="px-2 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">↗</a>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
     }
 
     function renderStep1GridOnly() {
@@ -14584,36 +14946,86 @@ Best regards,
             </div>
           </div>
 
-          <!-- Dedicated Fall Public vs. Private Toggle Bar -->
-          ${!isSpring() ? (() => {
+          <!-- Unified Public/Private + Region Quick-Filter + Card/Table View Switcher -->
+          ${(() => {
             const pubCount = unis.filter(u => u.type === "public").length;
             const priCount = unis.filter(u => u.type === "private").length;
+            const tcCount = unis.filter(u => /臺中|台中/.test(u.county + " " + (u.city || ""))).length;
+            const regCounts = {
+              central: unis.filter(u => u.region === "central").length,
+              north: unis.filter(u => u.region === "north").length,
+              south: unis.filter(u => u.region === "south").length,
+              east: unis.filter(u => u.region === "east").length
+            };
+            const regions = [
+              { k: "all", lbl: `${t().regionAll} (${unis.length})` },
+              { k: "taichung", lbl: `${t().regionTaichung} (${tcCount})` },
+              { k: "central", lbl: `${t().regionCentral} (${regCounts.central})` },
+              { k: "north", lbl: `${t().regionNorth} (${regCounts.north})` },
+              { k: "south", lbl: `${t().regionSouth} (${regCounts.south})` },
+              { k: "east", lbl: `${t().regionEast} (${regCounts.east})` }
+            ];
             return `
-              <div class="mb-4 p-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-2xs flex flex-wrap items-center gap-2">
-                <span class="text-xs font-extrabold text-slate-500 pl-1.5">${escHtml(t().typeFilterLabel)}</span>
-                <div class="inline-flex flex-wrap items-center gap-1.5">
-                  <button type="button" onclick="setFallTypeFilter('all')"
-                          class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'all'
-                            ? 'bg-slate-900 text-white shadow-sm'
-                            : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
-                    ${escHtml(t().typeAll(unis.length))}
-                  </button>
-                  <button type="button" onclick="setFallTypeFilter('public')"
-                          class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'public'
-                            ? 'bg-indigo-600 text-white shadow-sm'
-                            : 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'}">
-                    ${escHtml(t().typePublic(pubCount))}
-                  </button>
-                  <button type="button" onclick="setFallTypeFilter('private')"
-                          class="px-4 py-2 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'private'
-                            ? 'bg-amber-600 text-white shadow-sm'
-                            : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'}">
-                    ${escHtml(t().typePrivate(priCount))}
-                  </button>
+              <div class="mb-4 p-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    ${!isSpring() ? `
+                      <span class="text-xs font-extrabold text-slate-500 pl-1">${escHtml(t().typeFilterLabel)}</span>
+                      <button type="button" onclick="setFallTypeFilter('all')"
+                              class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'all'
+                                ? 'bg-slate-900 text-white shadow-sm'
+                                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+                        ${escHtml(t().typeAll(unis.length))}
+                      </button>
+                      <button type="button" onclick="setFallTypeFilter('public')"
+                              class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'public'
+                                ? 'bg-indigo-600 text-white shadow-sm'
+                                : 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'}">
+                        ${escHtml(t().typePublic(pubCount))}
+                      </button>
+                      <button type="button" onclick="setFallTypeFilter('private')"
+                              class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${state.fallTypeFilter === 'private'
+                                ? 'bg-amber-600 text-white shadow-sm'
+                                : 'bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100'}">
+                        ${escHtml(t().typePrivate(priCount))}
+                      </button>
+                    ` : `<span class="text-xs font-extrabold text-slate-600 pl-1">🌸 ${escHtml(t().termSpringShort)}</span>`}
+                  </div>
+
+                  <!-- Card vs One-Page Comparison Table Switcher -->
+                  <div class="inline-flex items-center p-0.5 rounded-xl bg-slate-100 border border-slate-200 shrink-0">
+                    <button type="button" onclick="setHomeViewMode('cards')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${state.homeViewMode === 'cards' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
+                      ${escHtml(t().viewCardsBtn)}
+                    </button>
+                    <button type="button" onclick="setHomeViewMode('table')"
+                            class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${state.homeViewMode === 'table' ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600 hover:text-slate-900'}">
+                      ${escHtml(t().viewTableBtn)}
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Region Quick-Jump Pills -->
+                <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
+                  <span class="text-[11px] font-extrabold text-slate-500 pl-1">📍 ${escHtml(t().regionLabel)}</span>
+                  ${regions.map(r => `
+                    <button type="button" onclick="setRegionFilter('${r.k}')"
+                            class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${state.regionFilter === r.k
+                              ? 'bg-emerald-600 text-white shadow-2xs'
+                              : 'bg-slate-50 hover:bg-emerald-50 text-slate-600 hover:text-emerald-800 border border-slate-200'}">
+                      ${escHtml(r.lbl)}
+                    </button>
+                  `).join("")}
+                  ${(state.calendarFilter !== 'all' || state.fallTypeFilter !== 'all' || state.regionFilter !== 'all' || state.searchQuery.trim()) ? `
+                    <button type="button" onclick="resetAllHomeFilters()"
+                            class="ml-auto px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+                      ${escHtml(t().resetFiltersBtn)}
+                    </button>
+                  ` : ""}
                 </div>
               </div>
             `;
-          })() : ''}
+          })()}
 
           <!-- Filter Pills & Multilingual Search -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-7">
@@ -14628,12 +15040,15 @@ Best regards,
               `).join("")}
             </div>
 
-            <div class="relative sm:w-60">
-              <input type="text" value="${escHtml(state.searchQuery)}"
+            <div class="relative sm:w-64 shrink-0">
+              <input type="text" id="homeSearchInput" value="${escHtml(state.searchQuery)}"
                      oninput="onSearchInput(this.value)"
                      placeholder="${escHtml(t().searchPlaceholder)}"
-                     class="w-full pl-9 pr-3 py-2 rounded-full text-xs bg-white border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
+                     class="w-full pl-9 pr-8 py-2 rounded-full text-xs bg-white border border-slate-200 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+              <button type="button" id="searchClearBtn"
+                      onclick="const el=document.getElementById('homeSearchInput'); if(el){el.value=''; el.focus();} onSearchInput('');"
+                      class="${state.searchQuery.trim() ? '' : 'hidden'} absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-bold flex items-center justify-center">✕</button>
             </div>
           </div>
 
@@ -16595,6 +17010,15 @@ Best regards,
         else if (state.step === 2) goHome();
       }
     });
+
+    window.addEventListener("scroll", () => {
+      const btn = document.getElementById("backToTopBtn");
+      if (!btn) return;
+      const show = window.scrollY > 380;
+      btn.classList.toggle("opacity-0", !show);
+      btn.classList.toggle("pointer-events-none", !show);
+      btn.classList.toggle("translate-y-2", !show);
+    }, { passive: true });
 
     renderApp();
   </script>
