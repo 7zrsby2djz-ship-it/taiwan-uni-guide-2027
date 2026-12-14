@@ -250,20 +250,20 @@
   <main id="appStage" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 pb-36">
   </main>
 
-  <!-- Left-Docked "Applied Schools Pocket" (Click or Drag-and-Drop school cards here!) -->
+  <!-- Left-Docked "Applied Schools Pocket" (Bottom-left on mobile/split-screen so it never covers cards; mid-left on wide xl desktops) -->
   <div id="appliedPocketDockWrap"
-       class="fixed left-3 sm:left-4 bottom-[72px] sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-40">
+       class="fixed left-3 xl:left-4 bottom-[72px] xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 z-40">
     <button type="button" id="appliedPocketDock"
             onclick="openAppliedPocket()"
             ondragover="onPocketDragOver(event)"
             ondragleave="onPocketDragLeave(event)"
             ondrop="onPocketDrop(event)"
-            class="pocket-dock group relative flex sm:flex-col items-center gap-2 sm:gap-1.5 px-3.5 py-2.5 sm:px-3 sm:py-3.5 rounded-t-2xl rounded-b-[26px] bg-gradient-to-b from-indigo-600 to-indigo-700 text-white border-2 border-indigo-400/70 focus:outline-none">
+            class="pocket-dock group relative flex xl:flex-col items-center gap-2 xl:gap-1.5 px-3.5 py-2.5 xl:px-3 xl:py-3.5 rounded-t-2xl rounded-b-[26px] bg-gradient-to-b from-indigo-600 to-indigo-700 text-white border-2 border-indigo-400/70 focus:outline-none">
       <!-- Stitched pocket inner border decoration -->
       <span class="pointer-events-none absolute inset-1 rounded-t-xl rounded-b-[20px] border border-dashed border-white/35"></span>
       <!-- Pocket Icon + Live Count -->
       <div class="relative flex items-center justify-center">
-        <svg class="w-6 h-6 sm:w-7 sm:h-7 drop-shadow-xs" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <svg class="w-6 h-6 xl:w-7 xl:h-7 drop-shadow-xs" viewBox="0 0 28 28" fill="none" aria-hidden="true">
           <path d="M4 7.5C4 5.84 5.34 4.5 7 4.5H21C22.66 4.5 24 5.84 24 7.5V15.5C24 20.5 19.8 24 14 24C8.2 24 4 20.5 4 15.5V7.5Z" fill="rgba(255,255,255,0.18)" stroke="white" stroke-width="2"/>
           <path d="M4 10H24" stroke="white" stroke-width="1.8" stroke-dasharray="2.5 2.5"/>
           <path d="M10.5 15.5L13 18L17.8 13" stroke="#6EE7B7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -271,11 +271,11 @@
         <span id="pocketCountBadge"
               class="absolute -top-2 -right-2.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm ring-2 ring-indigo-700">1</span>
       </div>
-      <div class="relative text-left sm:text-center leading-tight">
+      <div class="relative text-left xl:text-center leading-tight">
         <div id="pocketDockLabel" class="text-[11px] font-black tracking-wide whitespace-nowrap">已申請口袋</div>
         <div id="pocketDropHint" class="hidden text-[9px] font-bold text-emerald-100 whitespace-nowrap mt-0.5">📥 放開收進口袋</div>
       </div>
-      <div id="pocketMiniPreview" class="hidden sm:flex flex-col items-center gap-1 mt-0.5 w-full max-w-[82px]"></div>
+      <div id="pocketMiniPreview" class="hidden xl:flex flex-col items-center gap-1 mt-0.5 w-full max-w-[82px]"></div>
     </button>
   </div>
 
@@ -12356,8 +12356,8 @@
         pocketGroupTracking: (n) => `📝 準備中／已寄信 (${n})`,
         pocketEmpty: "口袋目前是空的。<br/>在任一學校卡片按「<strong>🎒 已申請</strong>」（或電腦直接把卡片拖曳到左側口袋），就會收進這裡方便追蹤！",
         pocketDragTip: "💡 電腦可直接把學校卡片「拖曳」進左側口袋，手機或電腦也可點卡片右下角「🎒 已申請」一鍵收進來。",
-        pocketBtnAdd: "🎒 已申請",
-        pocketBtnIn: "🎒 在口袋 ✓",
+        pocketBtnAdd: "📥 放進已申請口袋",
+        pocketBtnIn: "🎒 已在口袋 ✓",
         pocketTakeOut: "取出",
         pocketPromoteApplied: "改已送件 📤",
         pocketCollapsedBanner: (n) => `🎒 已有 ${n} 所已申請／已錄取學校收進左側「已申請口袋」`,
@@ -12696,7 +12696,7 @@
         pocketGroupTracking: (n) => `📝 ပြင်ဆင်ဆဲ / အီးမေးလ်ပို့ပြီး (${n})`,
         pocketEmpty: "အိတ်ထဲတွင် ကျောင်းမရှိသေးပါ။<br/>မည်သည့်ကျောင်းကတ်မဆို 「<strong>🎒 လျှောက်ပြီး</strong>」နှိပ်ပါ (သို့) ဘယ်ဘက်အိတ်ထဲသို့ ဆွဲထည့်နိုင်ပါသည်။",
         pocketDragTip: "💡 ကွန်ပျူတာတွင် ကျောင်းကတ်ကို ဘယ်ဘက်အိတ်ထဲသို့ ဆွဲထည့်နိုင်ပြီး ဖုန်းတွင် 「🎒 လျှောက်ပြီး」ခလုတ်ဖြင့် တစ်ချက်တည်းထည့်နိုင်သည်။",
-        pocketBtnAdd: "🎒 လျှောက်ပြီး",
+        pocketBtnAdd: "📥 အိတ်ထဲထည့်ရန်",
         pocketBtnIn: "🎒 အိတ်ထဲရှိ ✓",
         pocketTakeOut: "ထုတ်မည်",
         pocketPromoteApplied: "တင်ပြီး 📤",
@@ -14879,6 +14879,41 @@ Best regards,
       renderApp();
     }
 
+    function flyToPocketAnim(ev, labelText) {
+      try {
+        const dock = document.getElementById("appliedPocketDock");
+        if (!dock || !ev || !ev.currentTarget) return;
+        const src = ev.currentTarget.getBoundingClientRect();
+        const dst = dock.getBoundingClientRect();
+        const chip = document.createElement("div");
+        chip.textContent = `🎒 ${labelText}`;
+        chip.style.cssText = [
+          "position:fixed",
+          `left:${src.left + src.width / 2}px`,
+          `top:${src.top + src.height / 2}px`,
+          "transform:translate(-50%,-50%) scale(1)",
+          "z-index:9999",
+          "pointer-events:none",
+          "padding:5px 12px",
+          "border-radius:9999px",
+          "background:#4F46E5",
+          "color:#FFFFFF",
+          "font-size:12px",
+          "font-weight:800",
+          "box-shadow:0 10px 25px rgba(79,70,229,0.45)",
+          "transition:all 0.42s cubic-bezier(0.22,1,0.36,1)"
+        ].join(";");
+        document.body.appendChild(chip);
+        requestAnimationFrame(() => {
+          chip.style.left = `${dst.left + dst.width / 2}px`;
+          chip.style.top = `${dst.top + dst.height / 2}px`;
+          chip.style.transform = "translate(-50%,-50%) scale(0.45)";
+          chip.style.opacity = "0.2";
+        });
+        setTimeout(() => chip.remove(), 460);
+      } catch (e) {}
+    }
+
     function togglePocketSchool(schoolId, ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
       const termKey = state.term;
@@ -14890,9 +14925,10 @@ Best regards,
         openAppliedPocket();
         return;
       }
+      flyToPocketAnim(ev, schoolShortName(u));
       map[schoolId] = "submitted";
       saveAppStatuses();
-      animatePocketPop();
+      setTimeout(() => animatePocketPop(), 220);
       showToast(t().toastPocketed(schoolShortName(u)));
       renderApp();
     }
@@ -15191,20 +15227,20 @@ Best regards,
                         ` : ""}
                       </div>
 
-                      <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${getEligBadgeStyle(eff.code)}">
-                          <span class="w-1.5 h-1.5 rounded-full ${getEligDotColor(eff.code)}"></span>
-                          ${escHtml(eff.label)}
-                        </span>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <button type="button" onclick="togglePocketSchool('${u.id}', event)"
-                                  class="px-2 py-1 rounded-full text-[10px] font-extrabold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 hover:text-indigo-700 border-slate-200 hover:border-indigo-300'}">
-                            ${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}
-                          </button>
+                      <div class="mt-3.5 pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${getEligBadgeStyle(eff.code)}">
+                            <span class="w-1.5 h-1.5 rounded-full ${getEligDotColor(eff.code)}"></span>
+                            ${escHtml(eff.label)}
+                          </span>
                           <span class="text-[11px] font-bold whitespace-nowrap text-slate-400">
                             ${escHtml(t().viewDetails)}
                           </span>
                         </div>
+                        <button type="button" onclick="togglePocketSchool('${u.id}', event)"
+                                class="w-full py-2 px-3 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 transition active:scale-[0.98] ${inPocket ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border-indigo-200 hover:border-indigo-600'}">
+                          ${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}
+                        </button>
                       </div>
                     </div>
                   </div>
