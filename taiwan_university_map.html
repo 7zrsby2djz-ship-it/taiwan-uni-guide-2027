@@ -432,8 +432,8 @@
   <!-- Hidden File Input for JSON Progress Backup Import -->
   <input type="file" id="importProgressInput" accept=".json,application/json" onchange="handleImportProgress(event)" class="hidden" />
 
-  <!-- Toast Notification (Supports optional 1-tap Undo action) -->
-  <div id="toastEl" role="status" aria-live="polite" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 text-center max-w-[92vw] flex items-center gap-2.5"></div>
+  <!-- Toast Notification (Supports optional 1-tap Undo action; explicit inline pointer-events & z-[60] so never occluded) -->
+  <div id="toastEl" role="status" aria-live="polite" style="pointer-events:none;z-index:60;" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-2xl opacity-0 transition-opacity duration-200 text-center max-w-[92vw] flex items-center gap-2.5"></div>
 
   <script>
     // =========================================================================
@@ -12239,10 +12239,10 @@
         viewCardsBtn: "🗓️ 日曆卡片",
         viewTableBtn: "📊 一頁總覽表",
         tableSortLabel: "排序：",
-        sortDefault: "📅 依時程",
-        sortFreeFirst: "🆓 免申請費優先",
-        sortTuitionAsc: "💰 學費低→高",
-        sortRelease: "📣 放榜早→晚",
+        sortDefault: "依時程",
+        sortFreeFirst: "免申請費優先",
+        sortTuitionAsc: "學費低→高",
+        sortRelease: "放榜早→晚",
         resetFiltersBtn: "✕ 重設篩選",
         tableCols: ["學校／地點", "2027 時程", "申請費", "領域", "學期學費", "獎學金", "放榜日", "操作"],
         searchPlaceholder: "搜尋校名、縣市或科系...",
@@ -12371,7 +12371,7 @@
         yesLabel: "✓ 有",
         noLabel: "—",
         officialListBadge: (n) => `115 學士 ${n} 人`,
-        perSem: "/ 學期",
+        perSem: "/學期",
         eligLabels: {
           eligible: "可申請",
           eligible_unlocked: "可申請（已補齊）",
@@ -12584,10 +12584,10 @@
         viewCardsBtn: "🗓️ ကတ်မြင်ကွင်း",
         viewTableBtn: "📊 ဇယားစုံကြည့်ရန်",
         tableSortLabel: "စီရန်：",
-        sortDefault: "📅 ရက်စွဲအလိုက်",
-        sortFreeFirst: "🆓 အခမဲ့ဦးစားပေး",
-        sortTuitionAsc: "💰 ကျောင်းလခနည်း→များ",
-        sortRelease: "📣 ရလဒ်မြန်→နောက်",
+        sortDefault: "ရက်စွဲအလိုက်",
+        sortFreeFirst: "အခမဲ့ဦးစားပေး",
+        sortTuitionAsc: "ကျောင်းလခနည်း→များ",
+        sortRelease: "ရလဒ်မြန်→နောက်",
         resetFiltersBtn: "✕ ပြန်ဖျက်",
         tableCols: ["တက္ကသိုလ် / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ", "ပညာသင်ဆု", "ရလဒ်ရက်", "လုပ်ဆောင်ရန်"],
         searchPlaceholder: "ကျောင်းအမည်၊ မြို့ သို့မဟုတ် ဘာသာရပ် ရှာရန်...",
@@ -13771,14 +13771,19 @@
     }
 
     let _toastActionFn = null;
-    function triggerToastAction() {
+    function triggerToastAction(ev) {
+      if (ev) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+      }
       const fn = _toastActionFn;
       _toastActionFn = null;
       const el = document.getElementById("toastEl");
       if (el) {
         clearTimeout(el._t);
-        el.classList.remove("opacity-100", "pointer-events-auto");
-        el.classList.add("opacity-0", "pointer-events-none");
+        el.style.pointerEvents = "none";
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
       }
       if (typeof fn === "function") fn();
     }
@@ -13788,18 +13793,20 @@
       if (!el) return;
       _toastActionFn = actionObj && typeof actionObj.onClick === "function" ? actionObj.onClick : null;
       if (_toastActionFn) {
-        el.innerHTML = `<span class="truncate">${escHtml(msg)}</span><button type="button" onclick="triggerToastAction()" class="shrink-0 px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-emerald-300 font-extrabold text-[11px] transition">${escHtml(actionObj.label || (isMy() ? "ပြန်ဖျက်" : "復原"))}</button>`;
+        el.innerHTML = `<span class="truncate">${escHtml(msg)}</span><button type="button" id="toastUndoBtn" style="pointer-events:auto" onclick="triggerToastAction(event)" class="shrink-0 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-emerald-300 font-extrabold text-[11px] cursor-pointer transition">${escHtml(actionObj.label || (isMy() ? "ပြန်ဖျက်" : "復原"))}</button>`;
       } else {
         el.textContent = msg;
       }
-      el.classList.remove("opacity-0", "pointer-events-none");
-      el.classList.add("opacity-100", _toastActionFn ? "pointer-events-auto" : "pointer-events-none");
+      el.style.pointerEvents = _toastActionFn ? "auto" : "none";
+      el.classList.remove("opacity-0");
+      el.classList.add("opacity-100");
       clearTimeout(el._t);
       el._t = setTimeout(() => {
         _toastActionFn = null;
-        el.classList.remove("opacity-100", "pointer-events-auto");
-        el.classList.add("opacity-0", "pointer-events-none");
-      }, _toastActionFn ? 4200 : 2400);
+        el.style.pointerEvents = "none";
+        el.classList.remove("opacity-100");
+        el.classList.add("opacity-0");
+      }, _toastActionFn ? 4500 : 2400);
     }
 
     // Parse each major string into visual card metadata (Chinese + Burmese + English + TOCFL pass/fail)
@@ -14378,7 +14385,7 @@
         };
       }
       return {
-        main: u.estWindow.replace("（預估）", "").replace("（線索）", "").replace("（115參考）", ""),
+        main: String(u.estWindow || "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim(),
         sub: u.isOfficialDate ? "官方公告" : (u.estWindow.includes("線索") ? "最新線索" : "歷史經驗預估"),
         tag: u.isOfficialDate ? "官方" : "預估"
       };
@@ -15458,13 +15465,11 @@ Best regards,
         }
       }
 
+      // Apply CTA now lives cleanly inside Step 2/3/4 top bars — never floats over Budget Simulator or mobile content!
       const floatWrap = document.getElementById("floatingApplyWrap");
       const topBtn = document.getElementById("backToTopBtn");
-      const showFloatApply = (state.step === 2 || state.step === 3 || state.step === 4) && !!state.selectedSchoolId;
-      if (floatWrap) floatWrap.classList.toggle("hidden", !showFloatApply);
-      if (topBtn) {
-        topBtn.style.bottom = showFloatApply ? "64px" : "16px";
-      }
+      if (floatWrap) floatWrap.classList.add("hidden");
+      if (topBtn) topBtn.style.bottom = "16px";
 
       const u = state.selectedSchoolId ? getActiveUniversities().find(x => x.id === state.selectedSchoolId) : null;
       const cardMeta = t().cards[state.selectedCardId];
@@ -15852,10 +15857,10 @@ Best regards,
                   const relBefore = relEntry && relEntry.releaseDate && diffDaysIso(relEntry.releaseDate, anchor.date) < 0;
                   return `
                     <tr class="hover:bg-slate-50/70 transition">
-                      <td class="py-2.5 px-3 sticky left-0 z-10 bg-white border-r border-slate-200/80 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.05)]">
+                      <td class="py-2.5 px-3 min-w-[168px] sticky left-0 z-10 bg-white border-r border-slate-200/80 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.05)]">
                         <button type="button" onclick="openSchoolChoice('${u.id}')" class="text-left group">
-                          <div class="font-extrabold text-slate-900 group-hover:text-indigo-700">${escHtml(schoolName(u))}</div>
-                          <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                          <div class="font-extrabold text-slate-900 group-hover:text-indigo-700 whitespace-nowrap">${escHtml(schoolName(u))}</div>
+                          <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5 whitespace-nowrap">
                             <span>${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</span>
                             ${!isSpring() && u.myanmarExplicit116 ? `<span class="text-indigo-700 font-bold">· ${isMy() ? "မြန်မာလက်ခံ" : "116明文"}</span>` : ""}
                           </div>
@@ -15909,6 +15914,7 @@ Best regards,
       let filters = [];
       const titleText = isSpring() ? t().springTitle : t().welcomeTitle;
 
+      const myExplicitCount = unis.filter(u => u.myanmarExplicit116).length;
       if (isSpring()) {
         const openCount = unis.filter(isSpringOpenLive).length;
         filters = [
@@ -15920,7 +15926,6 @@ Best regards,
           ...(designCount ? [{ key: "design", label: isMy() ? `ဒီဇိုင်း (${designCount})` : `設計 (${designCount})` }] : [])
         ];
       } else {
-        const myExplicitCount = unis.filter(u => u.myanmarExplicit116).length;
         filters = [
           { key: "all", label: isMy() ? `အားလုံး (${unis.length})` : `全部 (${unis.length})` },
           { key: "free", label: isMy() ? `အခမဲ့ (${freeCount})` : `免申請費 (${freeCount})` },
@@ -15982,7 +15987,7 @@ Best regards,
             ${!isSpring() ? `
               <details class="callout-accordion text-xs text-slate-500">
                 <summary class="inline-flex items-center gap-1 cursor-pointer font-medium hover:text-slate-800 select-none">
-                  <span>${isMy() ? "116 မြန်မာစနစ်ဟောင်း+တက္ကသိုလ် ၂ နှစ် တရားဝင်လက်ခံ ၅ ကျောင်း" : "116 簡章白紙黑字採認「緬甸舊制＋大二」5 校（成大・暨南・北商・中興・東海）"}</span>
+                  <span>${isMy() ? `116 မြန်မာစနစ်ဟောင်း+တက္ကသိုလ် ၂ နှစ် တရားဝင်လက်ခံ ${myExplicitCount} ကျောင်း` : `116 簡章明文採認「緬甸舊制＋大二」共 ${myExplicitCount} 校（點此查看法源與清單）`}</span>
                   <span class="callout-chevron text-[10px] transition-transform">▾</span>
                 </summary>
                 <div class="mt-2 p-3.5 rounded-xl bg-white border border-slate-200 text-slate-700 leading-relaxed">${t().fallMoeLegalHtml}</div>
@@ -16343,6 +16348,10 @@ Best regards,
               <span>←</span><span>${escHtml(t().backPrev)}</span>
             </button>
             <div class="flex items-center gap-1.5">
+              <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
+                 class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                ${escHtml(t().applyShort)}
+              </a>
               <button type="button" onclick="togglePocketSchool('${u.id}', event)"
                       class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${inPocket
                         ? 'bg-indigo-600 border-indigo-600 text-white'
@@ -16423,6 +16432,10 @@ Best regards,
               <span class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escHtml(schoolName(u))}</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
+                 class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                ${escHtml(t().applyShort)}
+              </a>
               <button type="button" onclick="togglePocketSchool('${u.id}', event)"
                       class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition ${inPocket
                         ? 'bg-indigo-600 border-indigo-600 text-white'
