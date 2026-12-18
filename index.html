@@ -158,17 +158,17 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- Clean Bilingual Sticky Header (Compact mobile 2-row + Desktop single-row) -->
+  <!-- Clean Bilingual Sticky Header (Consistent md:768px breakpoint — zero 638px tablet overlap!) -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 sm:py-0 sm:min-h-16 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 sm:gap-2">
-      <!-- Row 1 on mobile / Left on desktop: Brand + Term Switcher + Mobile Quick Tools -->
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-1.5 md:py-0 md:min-h-16 flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-2">
+      <!-- Row 1 on mobile/tablet / Left on desktop: Brand + Term Switcher + Mobile Language Toggle -->
       <div class="flex items-center justify-between gap-2 min-w-0">
-        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <div class="flex items-center gap-2 md:gap-3 min-w-0">
           <button type="button" onclick="goHome()" class="flex items-center gap-2 text-left group focus:outline-none min-w-0">
-            <span id="brandLogoGlyph" class="w-7 h-7 sm:w-9 sm:h-9 shrink-0 rounded-xl bg-slate-900 text-white font-black text-xs sm:text-base flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition">臺</span>
+            <span id="brandLogoGlyph" class="w-7 h-7 md:w-9 md:h-9 shrink-0 rounded-xl bg-slate-900 text-white font-black text-xs md:text-base flex items-center justify-center shadow-sm group-hover:bg-emerald-700 transition">臺</span>
             <div class="min-w-0">
-              <div id="headerBrandTitle" class="text-[13px] sm:text-base font-extrabold tracking-tight text-slate-900 leading-tight truncate">2027 臺灣選校指南</div>
-              <div id="headerBreadcrumbDesktop" class="hidden sm:block text-[11px] text-slate-500 font-medium leading-tight mt-0.5 truncate">步驟 1 / 4 · 依申請時間日曆</div>
+              <div id="headerBrandTitle" class="text-[13px] md:text-base font-extrabold tracking-tight text-slate-900 leading-tight truncate">2027 臺灣選校指南</div>
+              <div id="headerBreadcrumbDesktop" class="hidden md:block text-[11px] text-slate-500 font-medium leading-tight mt-0.5 truncate">步驟 1 / 4 · 依申請時間日曆</div>
             </div>
           </button>
 
@@ -186,9 +186,9 @@
           </div>
         </div>
 
-        <!-- Mobile-only Language Toggle on Row 1 -->
+        <!-- Mobile/Tablet Language Toggle on Row 1 -->
         <div role="group" aria-label="Language Switcher Mobile"
-             class="sm:hidden inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shrink-0">
+             class="md:hidden inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200 shrink-0">
           <button type="button" id="langBtnZhMob" onclick="setLang('zh')"
                   class="px-2 py-0.5 rounded-full text-[10px] font-extrabold transition">繁中</button>
           <button type="button" id="langBtnMyMob" onclick="setLang('my')"
@@ -196,17 +196,17 @@
         </div>
       </div>
 
-      <!-- Row 2 on mobile: Compact Term Switcher + Tool Pills merged into ONE sleek row -->
-      <div class="flex items-center justify-between sm:justify-end gap-1.5 sm:gap-2 shrink-0">
+      <!-- Row 2 on mobile/tablet: Compact Term Switcher + Tool Pills merged into ONE sleek row -->
+      <div class="flex items-center justify-between md:justify-end gap-1.5 md:gap-2 shrink-0">
         <!-- Mobile/Tablet Compact Term Switcher -->
         <div role="group" aria-label="Term Switcher Mobile"
              class="md:hidden inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200/90 shrink-0">
           <button type="button" id="termBtnSpringMob" onclick="setTerm('spring')"
-                  class="py-1 px-2 rounded-full text-[10px] font-extrabold transition flex items-center gap-0.5 whitespace-nowrap">
+                  class="py-1 px-2.5 rounded-full text-[10px] font-extrabold transition flex items-center gap-0.5 whitespace-nowrap">
             <span>🌸</span><span id="termLabelSpringMob">春季</span>
           </button>
           <button type="button" id="termBtnFallMob" onclick="setTerm('fall')"
-                  class="py-1 px-2 rounded-full text-[10px] font-extrabold transition flex items-center gap-0.5 whitespace-nowrap">
+                  class="py-1 px-2.5 rounded-full text-[10px] font-extrabold transition flex items-center gap-0.5 whitespace-nowrap">
             <span>🍂</span><span id="termLabelFallMob">秋季</span>
           </button>
         </div>
@@ -215,7 +215,7 @@
         <div class="flex items-center gap-1 sm:gap-2 shrink-0">
           <!-- Desktop Language Toggle -->
           <div role="group" aria-label="Language Switcher"
-               class="hidden sm:inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
+               class="hidden md:inline-flex items-center p-0.5 rounded-full bg-slate-100 border border-slate-200">
             <button type="button" id="langBtnZh" onclick="setLang('zh')"
                     class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition">繁中</button>
             <button type="button" id="langBtnMy" onclick="setLang('my')"
@@ -14009,9 +14009,9 @@
       ],
       nutc:  [{ r: 1, label: "R1", open: "2026-11-10", close: "2026-12-28", release: "2027-02-16" }],
       nthu:  [
-        { r: 1, label: "IBP R2(免英檢)", open: "2026-11-23", close: "2027-03-03", release: "2027-04-16" },
-        { r: 2, label: "一般學士",       open: "2026-11-12", close: "2027-01-25", release: "2027-04-26" },
-        { r: 3, label: "IBP R3(免英檢)", open: "2027-03-03", close: "2027-04-22", release: "2027-05-31" }
+        { r: 1, label: "IBP R2",   open: "2026-11-23", close: "2027-03-03", release: "2027-04-16" },
+        { r: 2, label: "一般學士", open: "2026-11-12", close: "2027-01-25", release: "2027-04-26" },
+        { r: 3, label: "IBP R3",   open: "2027-03-03", close: "2027-04-22", release: "2027-05-31" }
       ],
       nkuht: [
         { r: 1, label: "R1", open: "2026-11-16", close: "2026-12-31", release: "2027-01-25" },
@@ -15234,7 +15234,10 @@ Best regards,
     }
 
     function togglePocketSchool(schoolId, ev) {
-      if (ev && ev.stopPropagation) ev.stopPropagation();
+      if (ev) {
+        if (ev.preventDefault) ev.preventDefault();
+        if (ev.stopPropagation) ev.stopPropagation();
+      }
       const termKey = state.term;
       const map = getStatusMapByTerm(termKey);
       const u = getSchoolByTermAndId(termKey, schoolId);
@@ -15498,13 +15501,13 @@ Best regards,
 
           <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div>
-              <!-- Row 1: Date + Countdown + Location -->
+              <!-- Row 1: Date + Countdown + Location (Zero clipping on countdown) -->
               <div class="flex items-center justify-between gap-2 text-[11px]">
                 <div class="flex items-baseline gap-1.5 min-w-0">
-                  <span class="text-base font-black tracking-tight text-slate-900 whitespace-nowrap">${escHtml(dh.main)}</span>
-                  <span class="font-semibold text-slate-400 truncate">${escHtml(dh.sub)}</span>
+                  <span class="text-base font-black tracking-tight text-slate-900 truncate">${escHtml(dh.main)}</span>
+                  <span class="font-semibold text-slate-400 shrink-0 whitespace-nowrap">${escHtml(dh.sub)}</span>
                 </div>
-                <span class="shrink-0 font-semibold text-slate-400">${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</span>
+                <span class="shrink-0 font-semibold text-slate-400 whitespace-nowrap">${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</span>
               </div>
 
               <!-- Row 2: School Name + Star -->
@@ -17639,34 +17642,34 @@ Best regards,
             ` : `
               <div class="overflow-x-auto">
                 <div class="min-w-[740px] sm:min-w-[820px]">
-                  <!-- Month Axis Header -->
+                  <!-- Two-Tier Month Axis Header (Top: Months, Bottom: Milestones — ZERO overlap!) -->
                   <div class="flex border-b border-slate-200 bg-slate-50/95">
-                    <div class="sticky left-0 z-30 bg-slate-50 w-[148px] sm:w-[235px] shrink-0 px-3 sm:px-4 py-3 text-[11px] font-extrabold text-slate-500 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)]">
+                    <div class="sticky left-0 z-30 bg-slate-50 w-[148px] sm:w-[235px] shrink-0 px-3 sm:px-4 py-3 text-[11px] font-extrabold text-slate-500 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] flex items-center">
                       ${isMy() ? "တက္ကသိုလ် / နှိုင်းယှဉ်ချက်" : "學校 / 與註冊日對照"}
                     </div>
-                    <div class="flex-1 relative h-11">
+                    <div class="flex-1 relative h-14">
                       ${months.map(m => {
                         const p = toPct(m.iso);
                         if (p === null || p < 0 || p > 100) return "";
                         return `
-                          <div style="left:${p.toFixed(2)}%" class="absolute top-0 bottom-0 border-l border-slate-200/90 pl-2 flex items-center">
-                            <span class="text-[11px] font-extrabold text-slate-600 whitespace-nowrap">${escHtml(m.label)}</span>
+                          <div style="left:${p.toFixed(2)}%" class="absolute top-0 bottom-0 border-l border-slate-200/80 pl-1.5 pt-1.5">
+                            <span class="text-[11px] font-bold text-slate-500 whitespace-nowrap">${escHtml(m.label)}</span>
                           </div>
                         `;
                       }).join("")}
                       ${anchorPct !== null && anchorPct >= 0 && anchorPct <= 100 ? `
-                        <div style="left:${anchorPct.toFixed(2)}%" class="absolute top-1.5 -translate-x-1/2 z-20 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black shadow-sm whitespace-nowrap">
+                        <div style="left:${anchorPct.toFixed(2)}%" class="absolute bottom-1 -translate-x-1/2 z-20 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-bold shadow-xs whitespace-nowrap">
                           🚩 ${escHtml(anchorMmDd)} ${isMy() ? "ကျောင်းအပ်" : "註冊"}
                         </div>
                       ` : ""}
                       ${todayPct !== null && todayPct >= 0 && todayPct <= 100 ? `
-                        <div style="left:${todayPct.toFixed(2)}%" class="absolute bottom-0.5 -translate-x-1/2 z-10 px-1.5 py-0.2 rounded bg-sky-600 text-white text-[9px] font-bold whitespace-nowrap">
+                        <div style="left:${todayPct.toFixed(2)}%" class="absolute bottom-1 -translate-x-1/2 z-10 px-1.5 py-0.5 rounded bg-sky-600 text-white text-[9px] font-bold whitespace-nowrap">
                           ${isMy() ? "ယနေ့" : "今天"}
                         </div>
                       ` : ""}
                       ${arcPct !== null && arcPct >= 0 && arcPct <= 100 ? `
-                        <div style="left:${arcPct.toFixed(2)}%" class="absolute top-1.5 -translate-x-1/2 z-10 px-1.5 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-bold whitespace-nowrap">
-                          ⚠️ 06/30 ARC
+                        <div style="left:${arcPct.toFixed(2)}%" class="absolute bottom-1 -translate-x-1/2 z-10 px-1.5 py-0.5 rounded-full bg-slate-800 text-white text-[9px] font-bold whitespace-nowrap">
+                          06/30 ARC
                         </div>
                       ` : ""}
                     </div>
