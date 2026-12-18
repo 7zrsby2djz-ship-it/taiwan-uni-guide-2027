@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2027 臺灣選校指南｜步驟式申請日曆與校園圖卡</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -154,6 +154,39 @@
     details.callout-accordion > summary { list-style: none; }
     details.callout-accordion > summary::-webkit-details-marker { display: none; }
     details.callout-accordion[open] .callout-chevron { transform: rotate(180deg); }
+
+    /* iOS Safari Home-Indicator Safe-Area Support */
+    @supports (bottom: env(safe-area-inset-bottom)) {
+      #appliedPocketDockWrap, #floatingApplyWrap {
+        bottom: calc(1rem + env(safe-area-inset-bottom));
+      }
+      @media (min-width: 1280px) {
+        #appliedPocketDockWrap { bottom: auto; }
+      }
+      #toastEl {
+        bottom: calc(6rem + env(safe-area-inset-bottom));
+      }
+    }
+
+    /* Respect OS Reduced Motion Preference */
+    @media (prefers-reduced-motion: reduce) {
+      .anim-step, .anim-left, .anim-right, .anim-tile, .anim-slide-left, .pocket-pop {
+        animation: none !important;
+      }
+      .cal-card, .choice-card, .hub-tile, .dept-card, .pocket-dock, .cta-float {
+        transition: none !important;
+      }
+    }
+
+    /* Clean Print / Save-as-PDF Output */
+    @media print {
+      header, #appliedPocketDockWrap, #floatingApplyWrap, #backToTopBtn, #toastEl, #swipeBackPill,
+      #appliedPocketOverlay, #quickApplyModal, #wishlistModal, #checklistModal {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -280,7 +313,7 @@
   </div>
 
   <!-- Left Slide-Out Applied-Schools Pocket Drawer (Calm minimalist sheet) -->
-  <div id="appliedPocketOverlay" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs" onclick="if(event.target===this) closeAppliedPocket()">
+  <div id="appliedPocketOverlay" role="dialog" aria-modal="true" aria-labelledby="pocketDrawerTitle" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs" onclick="if(event.target===this) closeAppliedPocket()">
     <aside class="anim-slide-left fixed inset-y-0 left-0 w-[320px] sm:w-[380px] max-w-[92vw] bg-white shadow-2xl border-r border-slate-200 flex flex-col">
       <div class="px-5 py-4 bg-white border-b border-slate-200 flex items-center justify-between gap-2">
         <div class="min-w-0">
@@ -328,70 +361,70 @@
   </div>
 
   <!-- Quick Apply Modal -->
-  <div id="quickApplyModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickApplyModal()">
-    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden anim-step">
-      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3">
+  <div id="quickApplyModal" role="dialog" aria-modal="true" aria-labelledby="quickApplyTitle" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickApplyModal()">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden anim-step">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
         <div>
-          <h3 id="quickApplyTitle" class="text-lg font-extrabold text-slate-900">🚀 開始報名學校</h3>
+          <h3 id="quickApplyTitle" class="text-base font-extrabold text-slate-900">開始報名學校</h3>
           <p id="quickApplySub" class="text-xs text-slate-500 mt-0.5">目前已開放或即將開放的 2027 秋季官方報名入口</p>
         </div>
-        <button type="button" onclick="closeQuickApplyModal()" class="w-8 h-8 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeQuickApplyModal()" class="w-8 h-8 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
       </div>
-      <div id="quickApplyList" class="p-5 space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end">
-        <button type="button" id="quickApplyCloseBtn" onclick="closeQuickApplyModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
+      <div id="quickApplyList" class="p-4 space-y-2.5 max-h-[65vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+        <button type="button" id="quickApplyCloseBtn" onclick="closeQuickApplyModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
       </div>
     </div>
   </div>
 
   <!-- Wishlist & Side-by-Side Comparison Modal -->
-  <div id="wishlistModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeWishlistModal()">
-    <div id="wishlistDialog" class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step transition-all">
-      <div class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+  <div id="wishlistModal" role="dialog" aria-modal="true" aria-labelledby="wishlistModalTitle" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeWishlistModal()">
+    <div id="wishlistDialog" class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step transition-all">
+      <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 id="wishlistModalTitle" class="text-lg font-extrabold text-slate-900">★ 我的志願清單</h3>
-          <p id="wishlistModalSub" class="text-xs text-slate-500 mt-0.5">點擊學校進入查看，或切換為並排比較表</p>
+          <h3 id="wishlistModalTitle" class="text-base font-extrabold text-slate-900">我的志願清單</h3>
+          <p id="wishlistModalSub" class="text-xs text-slate-500 mt-0.5">點擊學校查看，或切換並排比較</p>
         </div>
         <div class="flex items-center gap-2">
-          <div class="inline-flex items-center bg-slate-100 p-1 rounded-xl">
+          <div class="inline-flex items-center bg-slate-100 p-0.5 rounded-xl">
             <button type="button" id="wishTabList" onclick="setWishlistMode('list')" class="px-3 py-1 rounded-lg text-xs font-bold transition"></button>
             <button type="button" id="wishTabCompare" onclick="setWishlistMode('compare')" class="px-3 py-1 rounded-lg text-xs font-bold transition"></button>
           </div>
-          <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+          <button type="button" onclick="closeWishlistModal()" class="w-8 h-8 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
         </div>
       </div>
-      <div id="wishlistBody" class="p-5 max-h-[68vh] overflow-y-auto"></div>
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" id="wishExportBtn" onclick="exportUserProgress()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 transition">💾 備份進度</button>
-          <button type="button" id="wishImportBtn" onclick="triggerImportProgress()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-xs font-bold text-slate-700 transition">📂 匯入還原</button>
+      <div id="wishlistBody" class="p-4 max-h-[68vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1">
+          <button type="button" id="wishExportBtn" onclick="exportUserProgress()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition">備份</button>
+          <button type="button" id="wishImportBtn" onclick="triggerImportProgress()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition">還原</button>
         </div>
-        <button type="button" id="wishlistCloseBtn" onclick="closeWishlistModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
+        <button type="button" id="wishlistCloseBtn" onclick="closeWishlistModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
       </div>
     </div>
   </div>
 
   <!-- Global Checklist Modal (Accessible from any Step) -->
-  <div id="checklistModal" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeChecklistModal()">
-    <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step">
-      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-3">
+  <div id="checklistModal" role="dialog" aria-modal="true" aria-labelledby="checklistModalTitle" class="hidden fixed inset-0 z-50 bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-4" onclick="if(event.target===this) closeChecklistModal()">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3">
         <div>
-          <h3 id="checklistModalTitle" class="text-lg font-extrabold text-slate-900">📋 緬恩備審文件即時檢核表</h3>
-          <p id="checklistModalSub" class="text-xs text-slate-500 mt-0.5">勾選完成後，全部學校資格判定會即時同步更新</p>
+          <h3 id="checklistModalTitle" class="text-base font-extrabold text-slate-900">備審文件清單</h3>
+          <p id="checklistModalSub" class="text-xs text-slate-500 mt-0.5">勾選進度自動儲存在本機瀏覽器</p>
         </div>
-        <button type="button" onclick="closeChecklistModal()" class="w-8 h-8 shrink-0 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
+        <button type="button" onclick="closeChecklistModal()" class="w-8 h-8 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">✕</button>
       </div>
-      <div id="checklistModalBody" class="p-5 space-y-3 max-h-[68vh] overflow-y-auto"></div>
-      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <div id="checklistModalBody" class="p-4 space-y-3 max-h-[68vh] overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-1.5">
           <a href="https://drive.google.com/drive/folders/1j0L-VM7v6lGdIvM06kBAx0vA8vzuYwud" target="_blank" rel="noopener noreferrer" id="checklistDriveBtn"
-             class="px-3 py-1.5 rounded-xl bg-slate-200/80 hover:bg-slate-200 text-xs font-bold text-slate-800 transition">
+             class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-xs font-bold text-white transition">
             ☁️ 雲端資料夾 ↗
           </a>
-          <button type="button" id="chkExportBtn" onclick="exportUserProgress()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 transition">💾 備份進度</button>
-          <button type="button" id="chkImportBtn" onclick="triggerImportProgress()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 text-xs font-bold text-slate-700 transition">📂 匯入還原</button>
+          <button type="button" id="chkExportBtn" onclick="exportUserProgress()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition">備份</button>
+          <button type="button" id="chkImportBtn" onclick="triggerImportProgress()" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-200/60 transition">還原</button>
         </div>
-        <button type="button" id="checklistCloseBtn" onclick="closeChecklistModal()" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
+        <button type="button" id="checklistCloseBtn" onclick="closeChecklistModal()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-200/70 transition">關閉</button>
       </div>
     </div>
   </div>
@@ -399,8 +432,8 @@
   <!-- Hidden File Input for JSON Progress Backup Import -->
   <input type="file" id="importProgressInput" accept=".json,application/json" onchange="handleImportProgress(event)" class="hidden" />
 
-  <!-- Toast Notification -->
-  <div id="toastEl" class="fixed bottom-32 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 text-center max-w-[90vw]"></div>
+  <!-- Toast Notification (Supports optional 1-tap Undo action) -->
+  <div id="toastEl" role="status" aria-live="polite" class="fixed bottom-24 sm:bottom-28 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900 text-white text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 text-center max-w-[92vw] flex items-center gap-2.5"></div>
 
   <script>
     // =========================================================================
@@ -12137,8 +12170,8 @@
         wishListTab: "📋 清單",
         wishCompareTab: "⚖️ 並排比較",
         wishEmpty: "目前還沒有收藏學校。<br/>點進任一學校後按「☆ 加入志願」就會出現在這裡，並可並排比較各校條件！",
-        checklistTitle: "📋 緬恩備審文件即時檢核表",
-        checklistSub: "勾選完成後，春／秋季各校的資格判定會即時同步更新",
+        checklistTitle: "備審文件清單",
+        checklistSub: "勾選進度會自動儲存在本機瀏覽器",
         openDrive: "☁️ 開啟雲端升學資料夾 ↗",
         progressLabel: (done, total) => `已完成 ${done} / ${total} 項`,
         welcomeBadge: "2027 秋季（116-1）一般外國學生學士班・專為緬恩整理",
@@ -12211,7 +12244,7 @@
         sortTuitionAsc: "💰 學費低→高",
         sortRelease: "📣 放榜早→晚",
         resetFiltersBtn: "✕ 重設篩選",
-        tableCols: ["學校／地點", "2027 時程", "申請費", "可報領域", "學期學費", "🎁 獎學金亮點", "放榜日", "資格狀態", "操作"],
+        tableCols: ["學校／地點", "2027 時程", "申請費", "領域", "學期學費", "獎學金", "放榜日", "操作"],
         searchPlaceholder: "搜尋校名、縣市或科系...",
         noMatch: "找不到符合條件的學校",
         showAll39: "顯示全部學校",
@@ -12235,7 +12268,7 @@
         favSaveShort: "☆ 收藏",
         toastFavRemoved: "已從志願清單移除",
         toastFavAdded: "已加入 ★ 我的志願",
-        toastChkDone: "已標記完成・資格狀態已同步更新",
+        toastChkDone: "✓ 已標記完成",
         toastChkUndo: "已取消勾選",
         toastPortalOpen: (s) => `已開啟 ${s} 官方報名網站`,
         toastEmailCopied: "✓ 已複製中英雙語詢問信！可直接貼到 Gmail 寄給該校國際處",
@@ -12333,7 +12366,7 @@
         estWindowTitle: "歷年經驗預估窗",
         offerNodeTitle: "放榜與入學許可節點",
         timelineDetailTitle: "詳細時程說明",
-        cmpCols: ["學校", "公私立／地點", "2027 時程", "📣 放榜日", "申請費", "可報領域", "學費／財力", "🎁 獎學金亮點", "申請進度", "操作"],
+        cmpCols: ["學校", "地點", "2027 時程", "放榜日", "申請費", "領域", "學費／財力", "獎學金", "進度", "操作"],
         removeFav: "移除",
         yesLabel: "✓ 有",
         noLabel: "—",
@@ -12483,8 +12516,8 @@
         wishListTab: "📋 စာရင်း",
         wishCompareTab: "⚖️ နှိုင်းယှဉ်ဇယား",
         wishEmpty: "စိတ်ကြိုက်ကျောင်း မရွေးထားသေးပါ။<br/>မည်သည့်ကျောင်းမဆို ဝင်ကြည့်ပြီး 「☆ စိတ်ကြိုက်ထည့်」 နှိပ်ပါက ဤနေရာတွင် ပေါ်လာပြီး နှိုင်းယှဉ်ကြည့်နိုင်ပါသည်။",
-        checklistTitle: "📋 လျှောက်လွှာစာရွက်စာတမ်း စစ်ဆေးရန်စာရင်း",
-        checklistSub: "ပြီးစီးကြောင်း အမှန်ခြစ်လိုက်ပါက တက္ကသိုလ်အားလုံး၏ အခြေအနေ ချက်ချင်းပြောင်းလဲပေးမည်",
+        checklistTitle: "လျှောက်လွှာစာရွက်စာတမ်း",
+        checklistSub: "ပြီးစီးမှုကို ဤစက်ထဲတွင် အလိုအလျောက်သိမ်းပေးသည်",
         openDrive: "☁️ Google Drive ဖိုဒါဖွင့်ရန် ↗",
         progressLabel: (done, total) => `ပြီးစီးပြီး ${done} / ${total} ခု`,
         welcomeBadge: "၂၀၂၇ ဆောင်းဦး (116-1) နိုင်ငံခြားကျောင်းသား ဘွဲ့ကြိုလျှောက်လွှာ လမ်းညွှန်",
@@ -12556,7 +12589,7 @@
         sortTuitionAsc: "💰 ကျောင်းလခနည်း→များ",
         sortRelease: "📣 ရလဒ်မြန်→နောက်",
         resetFiltersBtn: "✕ ပြန်ဖျက်",
-        tableCols: ["တက္ကသိုလ် / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ", "🎁 ပညာသင်ဆု", "ရလဒ်ရက်", "အခြေအနေ", "လုပ်ဆောင်ရန်"],
+        tableCols: ["တက္ကသိုလ် / မြို့", "၂၀၂၇ ရက်စွဲ", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ", "ပညာသင်ဆု", "ရလဒ်ရက်", "လုပ်ဆောင်ရန်"],
         searchPlaceholder: "ကျောင်းအမည်၊ မြို့ သို့မဟုတ် ဘာသာရပ် ရှာရန်...",
         noMatch: "ကိုက်ညီသော တက္ကသိုလ် မတွေ့ပါ",
         showAll39: "တက္ကသိုလ်အားလုံး ပြန်ပြမည်",
@@ -12678,7 +12711,7 @@
         estWindowTitle: "ယခင်နှစ်များအရ ခန့်မှန်းကာလ",
         offerNodeTitle: "ရလဒ်ကြေညာမည့်ရက်နှင့် ဝင်ခွင့်စာ",
         timelineDetailTitle: "အချိန်ဇယား အသေးစိတ်",
-        cmpCols: ["တက္ကသိုလ်", "အမျိုးအစား / မြို့", "၂၀၂၇ ရက်စွဲ", "📣 ရလဒ်ရက်", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ / ဘဏ်", "🎁 ပညာသင်ဆု", "အခြေအနေ", "လုပ်ဆောင်ရန်"],
+        cmpCols: ["တက္ကသိုလ်", "မြို့", "၂၀၂၇ ရက်စွဲ", "ရလဒ်ရက်", "လျှောက်ကြေး", "ဘာသာရပ်", "ကျောင်းလခ / ဘဏ်", "ပညာသင်ဆု", "အခြေအနေ", "လုပ်ဆောင်ရန်"],
         removeFav: "ဖယ်",
         yesLabel: "✓ ရှိ",
         noLabel: "—",
@@ -12863,7 +12896,8 @@
       timelinePickerQuery: "",
       timelineEditKey: null,
       timelineAnchorOpen: false,
-      hidePocketedInCal: true
+      hidePocketedInCal: true,
+      step1ScrollY: 0
     };
 
     let activeCharts = [];
@@ -13153,6 +13187,7 @@
       state.fallTypeFilter = "all";
       state.searchQuery = "";
       state.photoSlideIdx = 0;
+      state.step1ScrollY = 0;
       try { localStorage.setItem("tw_uni_term_v1", newTerm); } catch (e) {}
       syncAppHistory(false);
       renderApp();
@@ -13735,16 +13770,36 @@
       return `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(u.name + " 校園環境 建築")}`;
     }
 
-    function showToast(msg) {
+    let _toastActionFn = null;
+    function triggerToastAction() {
+      const fn = _toastActionFn;
+      _toastActionFn = null;
       const el = document.getElementById("toastEl");
-      el.textContent = msg;
-      el.classList.remove("opacity-0");
-      el.classList.add("opacity-100");
+      if (el) {
+        clearTimeout(el._t);
+        el.classList.remove("opacity-100", "pointer-events-auto");
+        el.classList.add("opacity-0", "pointer-events-none");
+      }
+      if (typeof fn === "function") fn();
+    }
+
+    function showToast(msg, actionObj = null) {
+      const el = document.getElementById("toastEl");
+      if (!el) return;
+      _toastActionFn = actionObj && typeof actionObj.onClick === "function" ? actionObj.onClick : null;
+      if (_toastActionFn) {
+        el.innerHTML = `<span class="truncate">${escHtml(msg)}</span><button type="button" onclick="triggerToastAction()" class="shrink-0 px-2 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-emerald-300 font-extrabold text-[11px] transition">${escHtml(actionObj.label || (isMy() ? "ပြန်ဖျက်" : "復原"))}</button>`;
+      } else {
+        el.textContent = msg;
+      }
+      el.classList.remove("opacity-0", "pointer-events-none");
+      el.classList.add("opacity-100", _toastActionFn ? "pointer-events-auto" : "pointer-events-none");
       clearTimeout(el._t);
       el._t = setTimeout(() => {
-        el.classList.remove("opacity-100");
-        el.classList.add("opacity-0");
-      }, 2400);
+        _toastActionFn = null;
+        el.classList.remove("opacity-100", "pointer-events-auto");
+        el.classList.add("opacity-0", "pointer-events-none");
+      }, _toastActionFn ? 4200 : 2400);
     }
 
     // Parse each major string into visual card metadata (Chinese + Burmese + English + TOCFL pass/fail)
@@ -14456,23 +14511,30 @@ Best regards,
           return;
         } catch (e) {}
       }
-      if (state.step === "timeline") goHome();
+      if (state.step === "timeline") goHome(true);
       else if (state.step === 4) openSchoolHub(state.selectedSchoolId);
       else if (state.step === 3) openSchoolChoice(state.selectedSchoolId);
-      else if (state.step === 2) goHome();
+      else if (state.step === 2) goHome(true);
     }
 
-    function goHome() {
+    function goHome(restoreScroll = false) {
       const wasSubpage = state.step !== 1;
       state.step = 1;
       state.selectedSchoolId = null;
       state.selectedCardId = null;
       syncAppHistory(wasSubpage);
       renderApp();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (restoreScroll && state.step1ScrollY > 0) {
+        const y = state.step1ScrollY;
+        requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+      } else {
+        state.step1ScrollY = 0;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
     }
 
     function openSchoolChoice(schoolId) {
+      if (state.step === 1) state.step1ScrollY = window.scrollY || 0;
       state.selectedSchoolId = schoolId;
       state.selectedCardId = null;
       state.photoSlideIdx = 0;
@@ -14540,8 +14602,18 @@ Best regards,
     function onSearchInput(val) {
       state.searchQuery = val;
       const clr = document.getElementById("searchClearBtn");
-      if (clr) clr.classList.toggle("hidden", !val.trim());
+      const kbd = document.getElementById("searchKbdHint");
+      const hasVal = !!val.trim();
+      if (clr) clr.classList.toggle("hidden", !hasVal);
+      if (kbd) kbd.classList.toggle("hidden", hasVal);
       renderStep1GridOnly();
+    }
+
+    function scrollToWaveSection(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (el.tagName === "DETAILS") el.open = true;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function setUserTocflLevel(lvl) {
@@ -14720,27 +14792,21 @@ Best regards,
 
       const renderRow = (u) => {
         const dh = getCalendarCardDateHighlight(u);
-        const eff = getEffectiveEligibility(u);
         const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
-        const stBadge = getAppStatusBadgeMeta(getSchoolAppStatus(u.id));
         return `
-          <div class="flex items-center justify-between gap-2.5 p-3 rounded-2xl border border-slate-200 hover:border-emerald-300 bg-white transition">
+          <div class="flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl border border-slate-200/90 hover:border-slate-300 bg-white transition">
             <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <button type="button" onclick="closeQuickApplyModal(); openSchoolChoice('${u.id}')" class="font-extrabold text-sm text-slate-900 hover:text-emerald-700 truncate text-left">${escHtml(schoolName(u))}</button>
-                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${getEligBadgeStyle(eff.code)}">${escHtml(eff.label)}</span>
-                ${stBadge ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold border ${stBadge.cls}">${escHtml(stBadge.label)}</span>` : ""}
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">${escHtml(dh.main)} · ${escHtml(dh.sub)} · ${escHtml(feeShortText(u))}</div>
+              <button type="button" onclick="closeQuickApplyModal(); openSchoolChoice('${u.id}')" class="font-bold text-sm text-slate-900 hover:text-indigo-700 truncate text-left block max-w-full">${escHtml(schoolName(u))}</button>
+              <div class="text-[11px] text-slate-500 mt-0.5 truncate">${escHtml(dh.main)} · ${escHtml(dh.sub)} · ${escHtml(feeShortText(u))}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button type="button" onclick="togglePocketSchool('${u.id}', event); renderQuickApplyList(document.getElementById('quickApplySearch')?.value || '')"
                       title="${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}"
-                      class="px-2.5 py-2 rounded-xl text-[11px] font-extrabold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border-indigo-200'}">
-                ${inPocket ? "🎒✓" : "📥"}
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border-slate-200'}">
+                ${inPocket ? (isMy() ? "✓ အိတ်ထဲ" : "✓ 口袋") : (isMy() ? "+ အိတ်" : "+ 口袋")}
               </button>
               <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
-                 class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                 class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
                 ${escHtml(t().goApplyArrow)}
               </a>
             </div>
@@ -14811,7 +14877,7 @@ Best regards,
       tabList.className = "px-3 py-1 rounded-lg text-xs font-bold transition " + (state.wishlistMode === "list" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600");
       tabCmp.className = "px-3 py-1 rounded-lg text-xs font-bold transition " + (state.wishlistMode === "compare" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600");
 
-      dialog.className = "bg-white rounded-3xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step transition-all " + (state.wishlistMode === "compare" ? "max-w-4xl" : "max-w-xl");
+      dialog.className = "bg-white rounded-2xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-step transition-all " + (state.wishlistMode === "compare" ? "max-w-4xl" : "max-w-xl");
 
       const favSet = getActiveFavorites();
       const favList = getActiveUniversities().filter(u => favSet.has(u.id));
@@ -14820,20 +14886,42 @@ Best regards,
         return;
       }
 
+      const summaryBarHtml = `
+        <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-semibold text-slate-500">${escHtml(isMy() ? `ရွေးထားသောကျောင်း ${favList.length} ခု` : `已收藏 ${favList.length} 所志願學校`)}</span>
+          <button type="button" onclick="copyWishlistSummary()"
+                  class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-[11px] font-bold transition">
+            📋 ${escHtml(isMy() ? "LINE တွင်ပို့ရန် ကူးယူမည်" : "複製摘要（貼 LINE）")}
+          </button>
+        </div>
+      `;
+
+      const calmDomainText = (u) => {
+        const d = [];
+        if (u.hasTradeMajor || /企管|管理|經濟|財金|會計|商/.test((u.majors || []).join(" "))) d.push(isMy() ? "စီးပွား" : "商管");
+        if (hasHospMajor(u)) d.push(isMy() ? "ဟိုတယ်" : "餐旅");
+        if (hasDesignMajor(u)) d.push(isMy() ? "ဒီဇိုင်း" : "設計");
+        return d.join(" · ") || "—";
+      };
+
+      const calmFeeCell = (u) => {
+        const isFree = u.feeType === "free" || u.feeType === "conditional";
+        const txt = isFree
+          ? (isMy() ? "အခမဲ့" : "免申請費")
+          : (u.feeType === "paid"
+            ? ((u.feeLabel || "").match(/NT\$[\d,]+|USD\s*[\d,]+/i)?.[0] || (isMy() ? "ကြေးရှိ" : "有申請費"))
+            : (isMy() ? "စစ်ရန်" : "待確認"));
+        return `<span class="${isFree ? 'font-bold text-emerald-700' : (u.feeType === 'paid' ? 'font-semibold text-slate-700' : 'text-slate-400')}">${escHtml(txt)}</span>`;
+      };
+
       if (state.wishlistMode === "compare") {
         const cols = t().cmpCols;
         body.innerHTML = `
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-500">${escHtml(isMy() ? `ရွေးထားသောကျောင်း ${favList.length} ခု` : `共比較 ${favList.length} 所志願學校`)}</span>
-            <button type="button" onclick="copyWishlistSummary()"
-                    class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-emerald-700 text-white text-[11px] font-extrabold transition">
-              📋 ${escHtml(isMy() ? "LINE တွင်ပို့ရန် စာရင်းကူးယူမည်" : "複製比較摘要（貼 LINE）")}
-            </button>
-          </div>
+          ${summaryBarHtml}
           <div class="overflow-x-auto -mx-2 px-2">
-            <table class="w-full text-left border-collapse text-xs min-w-[900px]">
+            <table class="w-full text-left border-collapse text-xs min-w-[860px]">
               <thead>
-                <tr class="border-b border-slate-200 text-[11px] font-extrabold text-slate-500 bg-slate-50">
+                <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500 bg-slate-50">
                   ${cols.map((c, ci) => `<th class="py-2.5 px-3 whitespace-nowrap ${ci === 0 ? 'sticky left-0 z-10 bg-slate-50 border-r border-slate-200/80' : ''}">${escHtml(c)}</th>`).join("")}
                 </tr>
               </thead>
@@ -14842,49 +14930,39 @@ Best regards,
                   const dh = getCalendarCardDateHighlight(u);
                   const relEntry = getEffectiveReleaseEntry(state.term, u);
                   const relTxt = relEntry && relEntry.releaseDate ? formatShortMmDd(relEntry.releaseDate) : "—";
-                  const feeMeta = getOuterFeeBadgeMeta(u);
+                  const relBefore = relEntry && relEntry.releaseDate && diffDaysIso(relEntry.releaseDate, state.decisionAnchor.date) < 0;
                   const schTag = getOuterScholarshipTag(u);
+                  const schShort = schTag ? schTag.text.replace(/^[^\s]+\s*/, "") : "—";
                   const sem = u.tuitionSemNtd || 48000;
                   const finUsd = u.finProofUsd || 3500;
                   const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
                   return `
-                    <tr class="hover:bg-slate-50/80">
-                      <td class="py-3 px-3 font-extrabold text-slate-900 sticky left-0 z-10 bg-white border-r border-slate-200/80">
-                        <button type="button" onclick="closeWishlistModal(); openSchoolChoice('${u.id}')" class="text-left hover:text-emerald-700 underline decoration-slate-300">
+                    <tr class="hover:bg-slate-50/70">
+                      <td class="py-2.5 px-3 font-extrabold text-slate-900 sticky left-0 z-10 bg-white border-r border-slate-200/80">
+                        <button type="button" onclick="closeWishlistModal(); openSchoolChoice('${u.id}')" class="text-left hover:text-indigo-700">
                           ${escHtml(schoolName(u))}
                         </button>
                         ${isMy() ? `<div class="text-[10px] font-medium text-slate-400">${escHtml(u.name)}</div>` : ""}
                       </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${u.type === 'private' ? 'bg-violet-50 text-violet-700' : 'bg-sky-50 text-sky-700'}">${escHtml(typeShort(u))}</span>
-                        <span class="ml-1 text-slate-600">${escHtml(countyText(u.county))}</span>
-                      </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
+                      <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
                         <div class="font-bold text-slate-900">${escHtml(dh.main)}</div>
-                        <div class="text-[10px] text-slate-500">${escHtml(dh.sub)}</div>
+                        <div class="text-[10px] text-slate-400">${escHtml(dh.sub)}</div>
                       </td>
-                      <td class="py-3 px-3 whitespace-nowrap font-extrabold text-rose-700">
-                        ${escHtml(relTxt)}
-                      </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${feeMeta.cls}">${escHtml(feeMeta.label)}</span>
-                      </td>
-                      <td class="py-3 px-3 whitespace-nowrap">${renderDomainMiniPills(u)}</td>
-                      <td class="py-3 px-3 whitespace-nowrap">
+                      <td class="py-2.5 px-3 whitespace-nowrap font-bold ${relBefore ? 'text-emerald-700' : 'text-slate-700'}">${escHtml(relTxt)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${calmFeeCell(u)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escHtml(calmDomainText(u))}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
                         <div class="font-bold text-slate-800">NT$${sem.toLocaleString()}</div>
-                        <div class="text-[10px] text-emerald-700 font-bold">財力 USD ${finUsd.toLocaleString()}</div>
+                        <div class="text-[10px] text-slate-400">${isMy() ? "ဘဏ်" : "財力"} USD ${finUsd.toLocaleString()}</div>
                       </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
-                        ${schTag ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${schTag.cls}">${escHtml(schTag.text)}</span>` : "—"}
-                      </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
-                        ${renderAppStatusSelectHtml(u.id, true)}
-                      </td>
-                      <td class="py-3 px-3 whitespace-nowrap">
+                      <td class="py-2.5 px-3 max-w-[180px] truncate text-slate-600" title="${escHtml(schShort)}">${escHtml(schShort)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${renderAppStatusSelectHtml(u.id, true)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">
                         <div class="flex items-center gap-1.5">
-                          <button type="button" onclick="togglePocketSchool('${u.id}', event)" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 text-slate-700 border-slate-200'}">${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}</button>
+                          <button type="button" onclick="togglePocketSchool('${u.id}', event)" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border-slate-200'}">${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲ" : "✓ 口袋") : (isMy() ? "+ အိတ်" : "+ 口袋"))}</button>
                           <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">${escHtml(t().applyShort)}</a>
-                          <button type="button" onclick="toggleFavorite('${u.id}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 text-[11px] font-bold">${escHtml(t().removeFav)}</button>
+                          <button type="button" onclick="toggleFavorite('${u.id}')" class="px-2 py-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-[11px] font-semibold">${escHtml(t().removeFav)}</button>
                         </div>
                       </td>
                     </tr>
@@ -14897,26 +14975,30 @@ Best regards,
         return;
       }
 
-      body.innerHTML = `<div class="space-y-2.5">` + favList.map(u => {
-        const eff = getEffectiveEligibility(u);
+      body.innerHTML = summaryBarHtml + `<div class="rounded-2xl border border-slate-200/90 divide-y divide-slate-100 overflow-hidden bg-white">` + favList.map(u => {
         const dh = getCalendarCardDateHighlight(u);
-        const stBadge = getAppStatusBadgeMeta(getSchoolAppStatus(u.id));
+        const relEntry = getEffectiveReleaseEntry(state.term, u);
+        const relTxt = relEntry && relEntry.releaseDate ? `${formatShortMmDd(relEntry.releaseDate)}${isMy() ? " ရလဒ်" : " 放榜"}` : "";
+        const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
         const hasNote = getSchoolNote(u.id).trim().length > 0;
         return `
-          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl border border-slate-200 bg-white">
+          <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 px-4 py-3 hover:bg-slate-50/70 transition">
             <button type="button" onclick="closeWishlistModal(); openSchoolChoice('${u.id}')" class="text-left min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="font-extrabold text-sm text-slate-900 truncate">${escHtml(schoolName(u))}</span>
-                ${stBadge ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${stBadge.cls}">${escHtml(stBadge.label)}</span>` : ""}
-                ${hasNote ? `<span class="text-[11px]" title="Note">📝</span>` : ""}
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-sm text-slate-900 truncate">${escHtml(schoolName(u))}</span>
+                ${hasNote ? `<span class="text-[11px] text-slate-400" title="Note">📝</span>` : ""}
               </div>
-              <div class="text-xs text-slate-500 mt-0.5">${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))} · ${escHtml(dh.main)} · ${escHtml(eff.label)}</div>
+              <div class="text-[11px] text-slate-500 mt-0.5 truncate">${escHtml(countyText(u.county))} · ${escHtml(dh.main)} · ${escHtml(feeShortText(u))}${relTxt ? ` · ${escHtml(relTxt)}` : ""}</div>
             </button>
             <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="togglePocketSchool('${u.id}', event)"
+                      class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border-slate-200'}">
+                ${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲ" : "✓ 口袋") : (isMy() ? "+ အိတ်" : "+ 口袋"))}
+              </button>
               <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
-                 class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">${escHtml(t().applyShort)}</a>
+                 class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold">${escHtml(t().applyShort)}</a>
               <button type="button" onclick="toggleFavorite('${u.id}')"
-                      class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 text-xs font-bold">${escHtml(t().removeFav)}</button>
+                      class="px-2 py-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 text-[11px] font-semibold">${escHtml(t().removeFav)}</button>
             </div>
           </div>
         `;
@@ -14933,21 +15015,21 @@ Best regards,
     }
 
     function renderChecklistItemsHtml() {
-      return DEFAULT_CHECKLIST.map(item => {
+      return `<div class="rounded-2xl border border-slate-200/90 divide-y divide-slate-100 overflow-hidden bg-white">` + DEFAULT_CHECKLIST.map(item => {
         const done = !!state.checklistDone[item.id];
         const lbl = isMy() ? (item.labelMy || item.label) : item.label;
         const note = isMy() ? (item.noteMy || item.note) : item.note;
         return `
-          <label class="flex items-start gap-3 p-3.5 rounded-2xl border cursor-pointer transition ${done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-200 hover:border-slate-300'}">
+          <label class="flex items-start gap-3 px-4 py-3 cursor-pointer transition ${done ? 'bg-slate-50/70' : 'hover:bg-slate-50/50'}">
             <input type="checkbox" ${done ? "checked" : ""} onchange="toggleChecklistItem('${item.id}')"
-                   class="mt-1 w-4 h-4 accent-emerald-600 rounded shrink-0" />
+                   class="mt-0.5 w-4 h-4 accent-slate-900 rounded shrink-0" />
             <div class="min-w-0">
               <div class="text-xs sm:text-sm font-bold ${done ? 'line-through text-slate-400' : 'text-slate-900'}">${escHtml(lbl)}</div>
               <div class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">${escHtml(note)}</div>
             </div>
           </label>
         `;
-      }).join("");
+      }).join("") + `</div>`;
     }
 
     function renderChecklistModalBody() {
@@ -14955,16 +15037,16 @@ Best regards,
       const total = DEFAULT_CHECKLIST.length;
       const pct = Math.round((done / total) * 100);
       document.getElementById("checklistModalBody").innerHTML = `
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 mb-3">
-          <div class="flex items-center justify-between text-xs font-extrabold text-slate-800 mb-2">
+        <div class="px-1 pb-1">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
             <span>${escHtml(t().progressLabel(done, total))}</span>
-            <span class="text-emerald-700">${pct}%</span>
+            <span class="${pct === 100 ? 'text-emerald-700' : 'text-slate-500'}">${pct}%</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-            <div class="h-full rounded-full bg-emerald-500 transition-all duration-300" style="width:${pct}%"></div>
+          <div class="w-full h-1.5 rounded-full bg-slate-200/80 overflow-hidden">
+            <div class="h-full rounded-full ${pct === 100 ? 'bg-emerald-600' : 'bg-slate-900'} transition-all duration-300" style="width:${pct}%"></div>
           </div>
         </div>
-        <div class="space-y-2.5">${renderChecklistItemsHtml()}</div>
+        ${renderChecklistItemsHtml()}
       `;
     }
 
@@ -15008,19 +15090,7 @@ Best regards,
       const allTracked = getPocketItemsAllTerms();
       const applied = allTracked.filter(e => isPocketedStatus(e.status));
       const badge = document.getElementById("pocketCountBadge");
-      const preview = document.getElementById("pocketMiniPreview");
       if (badge) badge.textContent = String(applied.length);
-      if (preview) {
-        if (!applied.length) {
-          preview.innerHTML = "";
-        } else {
-          preview.innerHTML = applied.slice(0, 3).map(e => `
-            <span class="w-full truncate px-1.5 py-0.5 rounded-md text-[9px] font-extrabold text-center ${e.status === 'admitted' ? 'bg-emerald-400/30 text-emerald-50' : 'bg-white/15 text-indigo-50'}">
-              ${e.status === "admitted" ? "🎉" : "📤"}${escHtml(schoolShortName(e.u).slice(0, 4))}
-            </span>
-          `).join("") + (applied.length > 3 ? `<span class="text-[9px] font-bold text-indigo-200">+${applied.length - 3}</span>` : "");
-        }
-      }
       const ov = document.getElementById("appliedPocketOverlay");
       if (ov && !ov.classList.contains("hidden")) renderAppliedPocketDrawer();
     }
@@ -15072,9 +15142,15 @@ Best regards,
       const openTlBtn = document.getElementById("pocketOpenTimelineBtn");
       if (!body) return;
       const items = getPocketItemsAllTerms();
-      const admitted = items.filter(e => e.status === "admitted");
-      const submitted = items.filter(e => e.status === "submitted");
-      const tracking = items.filter(e => e.status === "preparing" || e.status === "emailed");
+      const sortByRel = (a, b) => {
+        if (a.isAnchor !== b.isAnchor) return a.isAnchor ? -1 : 1;
+        const da = a.releaseDate || a.regDate || a.deadline || "9999-12-31";
+        const db = b.releaseDate || b.regDate || b.deadline || "9999-12-31";
+        return da.localeCompare(db);
+      };
+      const admitted = items.filter(e => e.status === "admitted").sort(sortByRel);
+      const submitted = items.filter(e => e.status === "submitted").sort(sortByRel);
+      const tracking = items.filter(e => e.status === "preparing" || e.status === "emailed").sort(sortByRel);
       const appliedTotal = admitted.length + submitted.length;
       if (openTlBtn) openTlBtn.textContent = t().pocketOpenTimelineBtn(appliedTotal || items.length);
 
@@ -15087,7 +15163,7 @@ Best regards,
           : (isMy() ? "ရက်မထွက်သေး" : "放榜待公告");
         let relTone = "text-slate-500";
         if (e.isAnchor) {
-          relText = `🚩 ${formatShortMmDd(anchor.date)} ${isMy() ? "ကျောင်းအပ်" : "註冊日"}`;
+          relText = `🚩 ${formatShortMmDd(anchor.date)} ${isMy() ? "ကျောင်းအပ်" : "註冊日"} · ${formatCountdown(anchor.date)}`;
           relTone = "text-rose-700 font-bold";
         } else if (diff !== null && diff < 0) {
           relText += isMy() ? ` (စော${Math.abs(diff)}ရက်)` : `（早${Math.abs(diff)}天）`;
@@ -15097,6 +15173,7 @@ Best regards,
           relTone = "text-slate-500";
         }
         const calUrl = buildPocketCalendarUrl(e);
+        const checkUrl = e.u.admissionListUrl || e.u.portalUrl || "";
         return `
           <div class="p-3 rounded-xl border ${e.isAnchor ? 'border-rose-200 bg-rose-50/30' : 'border-slate-200/90 bg-white'} space-y-2">
             <div class="flex items-start justify-between gap-2">
@@ -15113,23 +15190,31 @@ Best regards,
                 ${escHtml(t().pocketTakeOut)}
               </button>
             </div>
-            <div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-100">
-              <a href="${calUrl}" target="_blank" rel="noopener noreferrer"
-                 title="${escHtml(t().pocketAddCalTitle)}"
-                 class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 text-[10px] font-bold transition">
-                ${escHtml(t().pocketAddCalBtn)}
-              </a>
-              ${showPromote ? `
-                <button type="button" onclick="pocketMarkApplied('${e.term}', '${e.u.id}')"
-                        class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[10px] font-bold transition">
-                  ${escHtml(t().pocketPromoteApplied)}
-                </button>
-              ` : `
-                <button type="button" onclick="togglePocketAdmitted('${e.term}', '${e.u.id}')"
-                        class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${e.status === 'admitted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border-slate-200'}">
-                  ${e.status === "admitted" ? (isMy() ? "✓ ဝင်ခွင့်ရ" : "✓ 已錄取") : (isMy() ? "→ ဝင်ခွင့်ရ" : "標為錄取")}
-                </button>
-              `}
+            <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-slate-100">
+              ${checkUrl ? `
+                <a href="${checkUrl}" target="_blank" rel="noopener noreferrer"
+                   class="px-2 py-1 rounded-lg text-[10px] font-semibold text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition">
+                  ${isMy() ? "ဝက်ဘ်ဆိုက် ↗" : "查榜／官網 ↗"}
+                </a>
+              ` : `<span></span>`}
+              <div class="flex items-center gap-1.5">
+                <a href="${calUrl}" target="_blank" rel="noopener noreferrer"
+                   title="${escHtml(t().pocketAddCalTitle)}"
+                   class="px-2.5 py-1 rounded-lg bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border border-slate-200 text-[10px] font-bold transition">
+                  ${escHtml(t().pocketAddCalBtn)}
+                </a>
+                ${showPromote ? `
+                  <button type="button" onclick="pocketMarkApplied('${e.term}', '${e.u.id}')"
+                          class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-700 text-white text-[10px] font-bold transition">
+                    ${escHtml(t().pocketPromoteApplied)}
+                  </button>
+                ` : `
+                  <button type="button" onclick="togglePocketAdmitted('${e.term}', '${e.u.id}')"
+                          class="px-2 py-1 rounded-lg text-[10px] font-bold border transition ${e.status === 'admitted' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-white hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border-slate-200'}">
+                    ${e.status === "admitted" ? (isMy() ? "✓ ဝင်ခွင့်ရ" : "✓ 已錄取") : (isMy() ? "→ ဝင်ခွင့်ရ" : "標為錄取")}
+                  </button>
+                `}
+              </div>
             </div>
           </div>
         `;
@@ -15247,11 +15332,21 @@ Best regards,
         openAppliedPocket();
         return;
       }
+      const prevStatus = cur;
       flyToPocketAnim(ev, schoolShortName(u));
       map[schoolId] = "submitted";
       saveAppStatuses();
       setTimeout(() => animatePocketPop(), 220);
-      showToast(t().toastPocketed(schoolShortName(u)));
+      showToast(t().toastPocketed(schoolShortName(u)), {
+        label: isMy() ? "ပြန်ဖျက်" : "復原",
+        onClick: () => {
+          const m = getStatusMapByTerm(termKey);
+          if (prevStatus && prevStatus !== "none") m[schoolId] = prevStatus;
+          else delete m[schoolId];
+          saveAppStatuses();
+          renderApp();
+        }
+      });
       renderApp();
     }
 
@@ -15269,9 +15364,19 @@ Best regards,
     function removeFromPocket(termKey, schoolId) {
       const map = getStatusMapByTerm(termKey);
       const u = getSchoolByTermAndId(termKey, schoolId);
+      const prevStatus = map[schoolId] || "submitted";
       delete map[schoolId];
       saveAppStatuses();
-      if (u) showToast(t().toastUnpocketed(schoolShortName(u)));
+      if (u) {
+        showToast(t().toastUnpocketed(schoolShortName(u)), {
+          label: isMy() ? "ပြန်ထည့်" : "復原",
+          onClick: () => {
+            getStatusMapByTerm(termKey)[schoolId] = prevStatus;
+            saveAppStatuses();
+            renderApp();
+          }
+        });
+      }
       renderApp();
     }
 
@@ -15490,6 +15595,13 @@ Best regards,
       const schShort = schTag ? schTag.text.replace(/^[^\s]+\s*/, "") : "";
       const metaLine = [domains.join(" · "), schShort].filter(Boolean).join("｜");
 
+      const semNtd = u.tuitionSemNtd || 48000;
+      const closeIso = isSpring()
+        ? (isSpringOpenLive(u) ? u.springDeadline : null)
+        : (item.roundObj ? item.roundObj.close : ((FALL_OFFICIAL_SCHEDULE[u.id] || {}).close || null));
+      const closeDays = closeIso ? daysUntil(closeIso) : null;
+      const isUrgentClose = closeDays !== null && closeDays >= 0 && closeDays <= 7 && /截止|ပိတ်/.test(dh.main);
+
       return `
         <div role="button" tabindex="0" draggable="true"
              ondragstart="onSchoolCardDragStart(event, '${u.id}')"
@@ -15505,7 +15617,7 @@ Best regards,
               <div class="flex items-center justify-between gap-2 text-[11px]">
                 <div class="flex items-baseline gap-1.5 min-w-0">
                   <span class="text-base font-black tracking-tight text-slate-900 truncate">${escHtml(dh.main)}</span>
-                  <span class="font-semibold text-slate-400 shrink-0 whitespace-nowrap">${escHtml(dh.sub)}</span>
+                  <span class="${isUrgentClose ? 'font-extrabold text-rose-600' : 'font-semibold text-slate-400'} shrink-0 whitespace-nowrap">${escHtml(dh.sub)}</span>
                 </div>
                 <span class="shrink-0 font-semibold text-slate-400 whitespace-nowrap">${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</span>
               </div>
@@ -15538,7 +15650,7 @@ Best regards,
               ${metaLine ? `<div class="mt-1.5 text-[11px] text-slate-400 truncate">${escHtml(metaLine)}</div>` : ""}
             </div>
 
-            <!-- Row 4: Clean 1-Tap Pocket Action + Details -->
+            <!-- Row 4: Clean 1-Tap Pocket Action + Quiet Semester Tuition -->
             <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
               <button type="button" onclick="togglePocketSchool('${u.id}', event)"
                       class="px-3 py-1.5 rounded-lg text-[11px] font-bold border transition active:scale-[0.98] ${inPocket
@@ -15546,7 +15658,7 @@ Best regards,
                         : 'bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border-slate-200 hover:border-slate-900'}">
                 ${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲရှိ" : "✓ 已在口袋") : (isMy() ? "+ အိတ်ထဲထည့်" : "+ 放進口袋"))}
               </button>
-              <span class="text-[11px] font-semibold text-slate-400">${escHtml(t().viewDetails)}</span>
+              <span class="text-[11px] font-semibold text-slate-400 whitespace-nowrap">NT$${semNtd.toLocaleString()}${escHtml(t().perSem)} <span class="text-slate-300 ml-0.5">›</span></span>
             </div>
           </div>
         </div>
@@ -15602,18 +15714,16 @@ Best regards,
               </button>
             ` : ""}
           </div>
-          ${state.homeViewMode === "cards" ? `
-            <div class="flex items-center gap-1 overflow-x-auto no-scrollbar sm:flex-wrap">
-              ${sortOpts.map(o => `
-                <button type="button" onclick="setTableSort('${o.k}')"
-                        class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.tableSort === o.k
-                          ? 'bg-slate-900 text-white'
-                          : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}">
-                  ${escHtml(o.lbl)}
-                </button>
-              `).join("")}
-            </div>
-          ` : ""}
+          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar sm:flex-wrap">
+            ${sortOpts.map(o => `
+              <button type="button" onclick="setTableSort('${o.k}')"
+                      class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-lg text-[11px] font-semibold transition ${state.tableSort === o.k
+                        ? 'bg-slate-900 text-white'
+                        : 'text-slate-500 hover:text-slate-900 hover:bg-slate-100'}">
+                ${escHtml(o.lbl)}
+              </button>
+            `).join("")}
+          </div>
         </div>
       `;
 
@@ -15642,99 +15752,112 @@ Best regards,
         `;
       }
 
-      return pocketBannerHtml + statusBarHtml + getDisplayWaves().map(wave => {
+      const waveRows = getDisplayWaves().map(wave => {
         const waveItems = (wave.items || wave.ids.map(id => ({ id, roundObj: null, isExtraRound: false })))
           .map(it => ({ ...it, u: matchedMap.get(it.id) }))
           .filter(it => !!it.u);
-        if (!waveItems.length) return "";
+        return { wave, waveItems };
+      }).filter(r => r.waveItems.length > 0);
+
+      const waveShortLabel = (w) => {
+        const raw = isMy() ? w.titleMy : w.titleZh;
+        return raw.split(/[｜|]/)[0].trim();
+      };
+      const isInactiveWave = (k) => k === "s_wave3" || k === "s_wave4" || k === "wave5";
+
+      const quickJumpHtml = waveRows.length > 1 ? `
+        <div class="mb-5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${waveRows.map(({ wave, waveItems }) => `
+            <button type="button" onclick="scrollToWaveSection('wave_sec_${wave.key}')"
+                    class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200/90 hover:border-slate-400 text-[11px] font-semibold text-slate-600 hover:text-slate-900 transition">
+              <span class="w-1.5 h-1.5 rounded-full ${wave.headerBg}"></span>
+              <span>${escHtml(waveShortLabel(wave))}</span>
+              <span class="text-slate-400 font-bold">${waveItems.length}</span>
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      return pocketBannerHtml + statusBarHtml + quickJumpHtml + waveRows.map(({ wave, waveItems }) => {
         const wTitle = isMy() ? wave.titleMy : wave.titleZh;
-        const wSub = isMy() ? wave.subtitleMy : wave.subtitleZh;
+        const cardsHtml = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${waveItems.map(item => renderSchoolCardItem(item, wave.headerBg, favSet)).join("")}
+          </div>
+        `;
+        if (isInactiveWave(wave.key) && !hasAnyFilter) {
+          return `
+            <details id="wave_sec_${wave.key}" class="callout-accordion mb-4 rounded-2xl bg-white/80 border border-slate-200/80 overflow-hidden scroll-mt-24">
+              <summary class="px-4 py-3 cursor-pointer flex items-center justify-between gap-2 hover:bg-slate-50 select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full ${wave.headerBg} shrink-0"></span>
+                  <span class="text-xs sm:text-sm font-bold text-slate-600 truncate">${escHtml(wTitle)}</span>
+                  <span class="text-xs font-semibold text-slate-400 shrink-0">${escHtml(t().schoolCount(waveItems.length))}</span>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1 shrink-0">
+                  <span>${escHtml(isMy() ? "ကြည့်ရန်" : "展開")}</span>
+                  <span class="callout-chevron text-[10px] transition-transform">▾</span>
+                </span>
+              </summary>
+              <div class="p-4 pt-3 border-t border-slate-100 bg-slate-50/40">${cardsHtml}</div>
+            </details>
+          `;
+        }
         return `
-          <section class="mb-8">
+          <section id="wave_sec_${wave.key}" class="mb-8 scroll-mt-24">
             <div class="flex items-center gap-2 mb-3">
               <span class="w-2 h-2 rounded-full ${wave.headerBg} shrink-0"></span>
               <h2 class="text-sm sm:text-base font-extrabold text-slate-800">${escHtml(wTitle)}</h2>
               <span class="text-xs font-semibold text-slate-400">${escHtml(t().schoolCount(waveItems.length))}</span>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              ${waveItems.map(item => renderSchoolCardItem(item, wave.headerBg, favSet)).join("")}
-            </div>
+            ${cardsHtml}
           </section>
         `;
       }).join("");
     }
 
     function renderStep1TableHtml(list, favSet) {
-      const feeRank = (u) => u.feeType === "free" ? 0 : (u.feeType === "conditional" ? 1 : (u.feeType === "silent" ? 2 : (u.feeType === "unknown" ? 3 : 4)));
-      const feeAmt = (u) => {
-        if (u.feeType === "free" || u.feeType === "conditional") return 0;
-        const m = ((u.feeLabel || "") + " " + (u.feeDetail || "")).match(/NT\$([\d,]+)/i);
-        return m ? parseInt(m[1].replace(/,/g, ""), 10) : 9999;
-      };
-      const relStr = (u) => (u.releaseSchedule && u.releaseSchedule.releaseDate) || ((!isSpring() && FALL_OFFICIAL_ROUNDS[u.id] && FALL_OFFICIAL_ROUNDS[u.id][0] && FALL_OFFICIAL_ROUNDS[u.id][0].release) || "9999-12-31");
-
-      const sorted = [...list];
-      if (state.tableSort === "fee_free") {
-        sorted.sort((a, b) => feeRank(a) - feeRank(b) || feeAmt(a) - feeAmt(b) || (a.tuitionSemNtd || 99999) - (b.tuitionSemNtd || 99999));
-      } else if (state.tableSort === "tuition_asc") {
-        sorted.sort((a, b) => (a.tuitionSemNtd || 99999) - (b.tuitionSemNtd || 99999) || feeRank(a) - feeRank(b));
-      } else if (state.tableSort === "release") {
-        sorted.sort((a, b) => relStr(a).localeCompare(relStr(b)));
-      }
-
-      const sortOpts = [
-        { k: "default", lbl: t().sortDefault },
-        { k: "fee_free", lbl: t().sortFreeFirst },
-        { k: "tuition_asc", lbl: t().sortTuitionAsc },
-        { k: "release", lbl: t().sortRelease }
-      ];
+      const sorted = sortSchoolsList(list);
+      const anchor = state.decisionAnchor;
 
       return `
-        <div class="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden anim-step">
-          <div class="px-4 py-3 bg-slate-50/90 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs font-extrabold text-slate-700">
-              📊 ${escHtml(t().viewTableBtn)} · <span class="text-indigo-700">${escHtml(t().schoolCount(sorted.length))}</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="text-[11px] font-bold text-slate-500">${escHtml(t().tableSortLabel)}</span>
-              ${sortOpts.map(o => `
-                <button type="button" onclick="setTableSort('${o.k}')"
-                        class="px-2.5 py-1 rounded-full text-[11px] font-bold transition ${state.tableSort === o.k
-                          ? 'bg-slate-900 text-white'
-                          : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'}">
-                  ${escHtml(o.lbl)}
-                </button>
-              `).join("")}
-            </div>
-          </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xs overflow-hidden anim-step">
           <div class="overflow-x-auto max-h-[72vh]">
-            <table class="table-sticky w-full text-left border-collapse text-xs min-w-[960px]">
+            <table class="table-sticky w-full text-left border-collapse text-xs min-w-[840px]">
               <thead>
-                <tr class="border-b border-slate-200 text-[11px] font-extrabold text-slate-500">
+                <tr class="border-b border-slate-200 text-[11px] font-bold text-slate-500">
                   ${t().tableCols.map((c, idx) => `<th class="py-2.5 px-3 whitespace-nowrap ${idx === 0 ? 'sticky left-0 z-20 bg-slate-50 border-r border-slate-200/80' : ''}">${escHtml(c)}</th>`).join("")}
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${sorted.map(u => {
-                  const eff = getEffectiveEligibility(u);
                   const dh = getCalendarCardDateHighlight(u);
-                  const feeMeta = getOuterFeeBadgeMeta(u);
+                  const isFree = u.feeType === "free" || u.feeType === "conditional";
+                  const feeTxt = isFree
+                    ? (isMy() ? "အခမဲ့" : "免申請費")
+                    : (u.feeType === "paid"
+                      ? ((u.feeLabel || "").match(/NT\$[\d,]+|USD\s*[\d,]+/i)?.[0] || (isMy() ? "ကြေးရှိ" : "有申請費"))
+                      : (isMy() ? "စစ်ရန်" : "待確認"));
+                  const doms = [];
+                  if (u.hasTradeMajor || /企管|管理|經濟|財金|會計|商/.test((u.majors || []).join(" "))) doms.push(isMy() ? "စီးပွား" : "商管");
+                  if (hasHospMajor(u)) doms.push(isMy() ? "ဟိုတယ်" : "餐旅");
+                  if (hasDesignMajor(u)) doms.push(isMy() ? "ဒီဇိုင်း" : "設計");
                   const schTag = getOuterScholarshipTag(u);
+                  const schShort = schTag ? schTag.text.replace(/^[^\s]+\s*/, "") : "—";
                   const isFav = favSet.has(u.id);
                   const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
                   const sem = u.tuitionSemNtd || 48000;
-                  const rel = relStr(u);
-                  const relText = rel !== "9999-12-31" ? formatShortMmDd(rel) : "—";
+                  const relEntry = getEffectiveReleaseEntry(state.term, u);
+                  const relText = relEntry && relEntry.releaseDate ? formatShortMmDd(relEntry.releaseDate) : "—";
+                  const relBefore = relEntry && relEntry.releaseDate && diffDaysIso(relEntry.releaseDate, anchor.date) < 0;
                   return `
-                    <tr class="hover:bg-slate-50/90 transition">
-                      <td class="py-2.5 px-3 sticky left-0 z-10 bg-white border-r border-slate-200/80 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)]">
+                    <tr class="hover:bg-slate-50/70 transition">
+                      <td class="py-2.5 px-3 sticky left-0 z-10 bg-white border-r border-slate-200/80 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.05)]">
                         <button type="button" onclick="openSchoolChoice('${u.id}')" class="text-left group">
-                          <div class="font-extrabold text-slate-900 group-hover:text-emerald-700">${escHtml(schoolName(u))}</div>
-                          <div class="text-[10px] text-slate-500 flex items-center gap-1 mt-0.5">
-                            <span class="px-1.5 py-0.2 rounded font-bold ${u.type === 'private' ? 'bg-violet-50 text-violet-700' : 'bg-sky-50 text-sky-700'}">${escHtml(typeShort(u))}</span>
-                            <span>${escHtml(countyText(u.county))}</span>
-                            ${!isSpring() && u.myanmarExplicit116 ? '<span class="text-indigo-700 font-extrabold">📜明文</span>' : ''}
+                          <div class="font-extrabold text-slate-900 group-hover:text-indigo-700">${escHtml(schoolName(u))}</div>
+                          <div class="text-[10px] text-slate-400 flex items-center gap-1 mt-0.5">
+                            <span>${escHtml(countyText(u.county))} · ${escHtml(typeShort(u))}</span>
+                            ${!isSpring() && u.myanmarExplicit116 ? `<span class="text-indigo-700 font-bold">· ${isMy() ? "မြန်မာလက်ခံ" : "116明文"}</span>` : ""}
                           </div>
                         </button>
                       </td>
@@ -15743,25 +15866,22 @@ Best regards,
                         <div class="text-[10px] text-slate-400">${escHtml(dh.sub)}</div>
                       </td>
                       <td class="py-2.5 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold border ${feeMeta.cls}">${escHtml(feeMeta.label)}</span>
+                        <span class="${isFree ? 'font-bold text-emerald-700' : (u.feeType === 'paid' ? 'font-semibold text-slate-700' : 'text-slate-400')}">${escHtml(feeTxt)}</span>
                       </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">${renderDomainMiniPills(u)}</td>
-                      <td class="py-2.5 px-3 whitespace-nowrap font-bold text-slate-800">NT$${sem.toLocaleString()}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-slate-600">${escHtml(doms.join(" · ") || "—")}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap font-semibold text-slate-800">NT$${sem.toLocaleString()}</td>
+                      <td class="py-2.5 px-3 max-w-[180px] truncate text-slate-500" title="${escHtml(schShort)}">${escHtml(schShort)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap font-bold ${relBefore ? 'text-emerald-700' : 'text-slate-700'}">${escHtml(relText)}</td>
                       <td class="py-2.5 px-3 whitespace-nowrap">
-                        ${schTag ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${schTag.cls}">${escHtml(schTag.text)}</span>` : "—"}
-                      </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap font-bold text-rose-700">${escHtml(relText)}</td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${getEligBadgeStyle(eff.code)}">${escHtml(eff.label)}</span>
-                      </td>
-                      <td class="py-2.5 px-3 whitespace-nowrap">
-                        <div class="flex items-center gap-1">
+                        <div class="flex items-center gap-1.5">
                           <button type="button" onclick="toggleFavorite('${u.id}', event)"
-                                  class="w-7 h-7 rounded-full flex items-center justify-center text-xs transition ${isFav ? 'bg-amber-100 text-amber-500' : 'bg-slate-100 text-slate-400 hover:text-amber-500'}">${isFav ? "★" : "☆"}</button>
+                                  aria-label="Favorite"
+                                  class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${isFav ? 'bg-amber-50 text-amber-500' : 'text-slate-300 hover:text-amber-500 hover:bg-slate-100'}">${isFav ? "★" : "☆"}</button>
                           <button type="button" onclick="togglePocketSchool('${u.id}', event)"
-                                  class="px-2 py-1 rounded-full text-[10px] font-extrabold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-indigo-50 text-slate-600 border-slate-200'}">${escHtml(inPocket ? t().pocketBtnIn : t().pocketBtnAdd)}</button>
+                                  class="px-2.5 py-1 rounded-lg text-[10px] font-bold border transition ${inPocket ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-slate-50 hover:bg-slate-900 text-slate-700 hover:text-white border-slate-200'}">${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲ" : "✓ 口袋") : (isMy() ? "+ အိတ်" : "+ 口袋"))}</button>
                           <a href="${u.portalUrl}" target="_blank" rel="noopener noreferrer"
-                             class="px-2 py-1 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold">↗</a>
+                             title="${escHtml(t().goApplyArrow)}"
+                             class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-emerald-600 text-slate-600 hover:text-white text-[10px] font-bold transition">↗</a>
                         </div>
                       </td>
                     </tr>
@@ -15882,6 +16002,7 @@ Best regards,
                 <button type="button" id="searchClearBtn"
                         onclick="const el=document.getElementById('homeSearchInput'); if(el){el.value=''; el.focus();} onSearchInput('');"
                         class="${state.searchQuery.trim() ? '' : 'hidden'} absolute right-2 top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-bold flex items-center justify-center">✕</button>
+                <kbd id="searchKbdHint" class="${state.searchQuery.trim() ? 'hidden' : 'hidden sm:inline-flex'} pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded border border-slate-200 bg-white text-[10px] font-bold text-slate-400">/</kbd>
               </div>
 
               <select aria-label="Region" onchange="setRegionFilter(this.value)"
@@ -16036,13 +16157,18 @@ Best regards,
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-xs font-bold text-slate-700 transition">
               <span>←</span><span>${escHtml(t().backCalendar)}</span>
             </button>
-            <div class="flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap justify-end">
               <button type="button" onclick="togglePocketSchool('${u.id}', event)"
                       class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${inPocket
                         ? 'bg-indigo-600 border-indigo-600 text-white'
                         : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'}">
                 ${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲရှိ" : "✓ 已在口袋") : (isMy() ? "+ အိတ်ထဲထည့်" : "+ 放進口袋"))}
               </button>
+              <a href="${u.brochureUrl}" target="_blank" rel="noopener noreferrer"
+                 title="${escHtml(t().brochureBtn)}"
+                 class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition">
+                ${isMy() ? "📄 လမ်းညွှန်" : "📄 簡章"}
+              </a>
               <a href="${pocketCalUrl}" target="_blank" rel="noopener noreferrer"
                  title="${escHtml(t().pocketAddCalTitle)}"
                  class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 transition">
@@ -16088,27 +16214,31 @@ Best regards,
                   <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">${escHtml(isMy() ? (u.taglineMy || u.taglineZh) : (u.taglineZh || ""))}</p>
                 </div>
 
-                <!-- 4 Calm Key Metrics -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-3 border-t border-slate-100">
-                  <div>
-                    <div class="text-[10px] font-semibold text-slate-400">${escHtml(t().snapTuition)}</div>
+                <!-- 4 Calm Key Metrics (Each directly opens its corresponding Step 4 detail tab) -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 pt-3 border-t border-slate-100">
+                  <button type="button" onclick="openCardDetail('scholarship')"
+                          class="text-left p-2 -mx-1 rounded-xl hover:bg-slate-50 transition group">
+                    <div class="text-[10px] font-semibold text-slate-400 group-hover:text-slate-600">${escHtml(t().snapTuition)} ›</div>
                     <div class="text-xs font-extrabold text-slate-900 mt-0.5">NT$${semNtd.toLocaleString()}</div>
                     <div class="text-[10px] text-slate-400">≈ USD ${semUsd.toLocaleString()}</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-semibold text-slate-400">${escHtml(t().snapTocfl)}</div>
+                  </button>
+                  <button type="button" onclick="openCardDetail('majors')"
+                          class="text-left p-2 -mx-1 rounded-xl hover:bg-slate-50 transition group">
+                    <div class="text-[10px] font-semibold text-slate-400 group-hover:text-slate-600">${escHtml(t().snapTocfl)} ›</div>
                     <div class="text-xs font-extrabold text-slate-900 mt-0.5">${escHtml(extractShortTocfl(u))}</div>
                     <div class="text-[10px] text-slate-400 truncate">${escHtml(feeShortText(u))}</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-semibold text-slate-400">${escHtml(isMy() ? "ရလဒ်ထွက်ရက်" : "放榜日")}</div>
+                  </button>
+                  <button type="button" onclick="openCardDetail('timeline')"
+                          class="text-left p-2 -mx-1 rounded-xl hover:bg-slate-50 transition group">
+                    <div class="text-[10px] font-semibold text-slate-400 group-hover:text-slate-600">${escHtml(isMy() ? "ရလဒ်ထွက်ရက်" : "放榜日")} ›</div>
                     <div class="text-xs font-extrabold text-slate-900 mt-0.5">${escHtml(relDisplay)}</div>
                     <div class="text-[10px] text-slate-400">${u.majors.length} ${isMy() ? "ဌာန" : "個科系"}</div>
-                  </div>
-                  <div>
-                    <div class="text-[10px] font-semibold text-slate-400">${escHtml(t().snapCommute)}</div>
+                  </button>
+                  <button type="button" onclick="openCardDetail('location')"
+                          class="text-left p-2 -mx-1 rounded-xl hover:bg-slate-50 transition group">
+                    <div class="text-[10px] font-semibold text-slate-400 group-hover:text-slate-600">${escHtml(t().snapCommute)} ›</div>
                     <div class="text-[11px] font-bold text-slate-700 mt-0.5 line-clamp-2 leading-snug">${escHtml(isMy() ? (u.commuteMy || u.commuteZh) : (u.commuteZh || ""))}</div>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>
@@ -16268,9 +16398,11 @@ Best regards,
       `;
     }
 
-    // STEP 4: Focused Single-Card Detail Screen
+    // STEP 4: Focused Single-Card Detail Screen (with direct Pocket/Favorite + sticky desktop tab bar)
     function renderStep4(u, cardId) {
       if (cardId === "eligibility") cardId = "majors";
+      const isFav = getActiveFavorites().has(u.id);
+      const inPocket = isPocketedStatus(getSchoolAppStatus(u.id));
       const tabOrder = ["majors", "scholarship", "timeline", "location", "photos", "admission"];
       let innerHtml = "";
       if (cardId === "majors") innerHtml = renderCardMajors(u);
@@ -16282,15 +16414,32 @@ Best regards,
 
       return `
         <div class="anim-step max-w-4xl mx-auto">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <button type="button" onclick="navigateBackOneStep()"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-xs font-bold text-slate-700 transition">
-              <span>←</span><span>${escHtml(t().backPrev)}</span>
-            </button>
-            <div class="text-xs font-bold text-slate-500 truncate">${escHtml(schoolName(u))}</div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <button type="button" onclick="navigateBackOneStep()"
+                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-slate-400 text-xs font-bold text-slate-700 transition shrink-0">
+                <span>←</span><span>${escHtml(t().backPrev)}</span>
+              </button>
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">${escHtml(schoolName(u))}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="togglePocketSchool('${u.id}', event)"
+                      class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold border transition ${inPocket
+                        ? 'bg-indigo-600 border-indigo-600 text-white'
+                        : 'bg-white border-slate-200 text-slate-700 hover:border-slate-400'}">
+                ${escHtml(inPocket ? (isMy() ? "✓ အိတ်ထဲရှိ" : "✓ 已在口袋") : (isMy() ? "+ အိတ်ထဲ" : "+ 放進口袋"))}
+              </button>
+              <button type="button" onclick="toggleFavorite('${u.id}')"
+                      aria-label="Favorite"
+                      class="w-8 h-8 rounded-xl text-sm font-bold border flex items-center justify-center transition ${isFav
+                        ? 'bg-amber-50 border-amber-300 text-amber-500'
+                        : 'bg-white border-slate-200 text-slate-400 hover:text-amber-500'}">
+                ${isFav ? "★" : "☆"}
+              </button>
+            </div>
           </div>
 
-          <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pb-2 mb-4 border-b border-slate-200/70">
+          <div class="md:sticky md:top-16 md:z-20 md:-mx-2 md:px-2 md:bg-[#F8FAFC]/95 md:backdrop-blur-xs flex items-center gap-1 overflow-x-auto no-scrollbar py-2 mb-4 border-b border-slate-200/70">
             ${tabOrder.map(id => `
               <button type="button" onclick="openCardDetail('${id}')"
                       class="shrink-0 whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-bold transition ${id === cardId
@@ -16368,41 +16517,40 @@ Best regards,
     // ---- Card 2: Location & Commute ----
     function renderCardLocation(u) {
       return `
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-          <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold text-sky-600 mb-1">📍 ${escHtml(t().cards.location.title)}</div>
-              <h2 class="text-2xl font-black text-slate-900">${escHtml(schoolName(u))}</h2>
-              <p class="text-sm text-slate-500 mt-1">${escHtml(u.address)}</p>
-              <p class="text-xs font-bold text-emerald-700 mt-1">🚌 ${escHtml(isMy() ? (u.commuteMy || u.commuteZh) : (u.commuteZh || ""))}</p>
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="min-w-0">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${escHtml(t().cards.location.title)}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${escHtml(u.address)}</p>
+              <p class="text-xs font-semibold text-emerald-700 mt-1">${escHtml(isMy() ? (u.commuteMy || u.commuteZh) : (u.commuteZh || ""))}</p>
             </div>
             <a href="${u.googleMapsUrl}" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition text-center">
+               class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition text-center">
               ${escHtml(t().openGmaps)}
             </a>
           </div>
 
-          <div class="p-6 space-y-5">
-            <div class="rounded-2xl overflow-hidden border border-slate-200 h-[360px] bg-slate-100">
+          <div class="p-5 space-y-4">
+            <div class="rounded-xl overflow-hidden border border-slate-200 h-[340px] bg-slate-100">
               <iframe src="${buildStreetMapEmbed(u)}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escHtml(u.name)}"></iframe>
             </div>
 
-            <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <div class="text-xs font-extrabold text-slate-800 mb-2">${escHtml(t().chooseOrigin)}</div>
-                <div class="flex flex-wrap gap-2">
+                <div class="text-xs font-bold text-slate-700 mb-2">${escHtml(t().chooseOrigin)}</div>
+                <div class="flex flex-wrap gap-1.5">
                   ${COMMUTE_ORIGINS.map(o => `
                     <button type="button" onclick="setCommuteOrigin('${o.id}')"
-                            class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${state.commuteOrigin === o.id
+                            class="px-2.5 py-1 rounded-lg text-xs font-semibold transition ${state.commuteOrigin === o.id
                               ? 'bg-slate-900 text-white'
-                              : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-300'}">
+                              : 'bg-white border border-slate-200 text-slate-600 hover:border-slate-400'}">
                       ${escHtml(isMy() ? o.labelMy : o.labelZh)}
                     </button>
                   `).join("")}
                 </div>
               </div>
               <a href="${buildTransitUrl(u)}" target="_blank" rel="noopener noreferrer"
-                 class="shrink-0 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition text-center">
+                 class="shrink-0 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition text-center">
                 ${escHtml(t().queryTransit)}
               </a>
             </div>
@@ -16418,58 +16566,52 @@ Best regards,
       const cur = photos[idx];
 
       const galleryHtml = photos.length ? `
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs mb-6">
-          <div class="p-6 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-teal-600 mb-1">${escHtml(t().photoGalleryKicker)}</div>
-              <h2 class="text-2xl font-black text-slate-900">${escHtml(schoolName(u))}</h2>
-              <p class="text-xs text-slate-500 mt-1">${escHtml(t().photoGalleryDesc(photos.length))}</p>
-            </div>
-            <div class="px-3 py-1 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-extrabold">
-              ${escHtml(t().photoCounter(idx + 1, photos.length))}
-            </div>
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs mb-4">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+            <h2 class="text-base font-extrabold text-slate-900">${escHtml(t().cards.photos.title)}</h2>
+            <span class="text-xs font-semibold text-slate-400">${escHtml(t().photoCounter(idx + 1, photos.length))}</span>
           </div>
 
-          <div class="p-6 space-y-4">
+          <div class="p-5 space-y-3.5">
             <div data-no-swipe-back="1"
                  ontouchstart="onPhotoTouchStart(event)"
                  ontouchend="onPhotoTouchEnd(event)"
-                 class="relative w-full h-[260px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 flex items-center justify-center select-none">
+                 class="relative w-full h-[250px] sm:h-[400px] rounded-xl overflow-hidden bg-slate-900 border border-slate-200 flex items-center justify-center select-none">
               <img src="${cur.url}" alt="${escHtml(translatePhotoCaption(cur.caption, u))}"
                    referrerpolicy="no-referrer"
                    onerror="handlePhotoError(this)"
                    class="w-full h-full object-cover transition-opacity duration-300" />
               ${photos.length > 1 ? `
                 <button type="button" onclick="stepPhotoSlide(-1)" aria-label="Prev"
-                        class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white font-black text-lg flex items-center justify-center backdrop-blur-xs transition shadow-lg">‹</button>
+                        class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white font-black text-lg flex items-center justify-center backdrop-blur-xs transition shadow-lg">‹</button>
                 <button type="button" onclick="stepPhotoSlide(1)" aria-label="Next"
-                        class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white font-black text-lg flex items-center justify-center backdrop-blur-xs transition shadow-lg">›</button>
+                        class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-slate-900/65 hover:bg-slate-900/90 text-white font-black text-lg flex items-center justify-center backdrop-blur-xs transition shadow-lg">›</button>
                 <div class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/50 backdrop-blur-xs">
-                  ${photos.map((_, di) => `<button type="button" onclick="setPhotoSlide(${di})" aria-label="Slide ${di + 1}" class="h-2 rounded-full transition-all ${di === idx ? 'w-5 bg-white' : 'w-2 bg-white/45 hover:bg-white/75'}"></button>`).join("")}
+                  ${photos.map((_, di) => `<button type="button" onclick="setPhotoSlide(${di})" aria-label="Slide ${di + 1}" class="h-1.5 rounded-full transition-all ${di === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/45 hover:bg-white/75'}"></button>`).join("")}
                 </div>
               ` : ""}
-              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent px-5 pt-10 pb-4 flex flex-wrap items-end justify-between gap-2 text-white">
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/35 to-transparent px-4 pt-10 pb-3.5 flex flex-wrap items-end justify-between gap-2 text-white">
                 <div>
-                  <div class="text-sm sm:text-base font-extrabold leading-snug">${escHtml(translatePhotoCaption(cur.caption, u))}</div>
-                  <div class="text-[11px] text-slate-200/90 mt-0.5">${escHtml(t().photoCredit(cur.artist, cur.license))}</div>
+                  <div class="text-sm font-bold leading-snug">${escHtml(translatePhotoCaption(cur.caption, u))}</div>
+                  <div class="text-[11px] text-slate-200/85 mt-0.5">${escHtml(t().photoCredit(cur.artist, cur.license))}</div>
                 </div>
                 <a href="${cur.pageUrl}" target="_blank" rel="noopener noreferrer"
-                   class="shrink-0 px-3 py-1.5 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-xs text-[11px] font-bold text-white transition">
+                   class="shrink-0 px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 backdrop-blur-xs text-[11px] font-bold text-white transition">
                   ${escHtml(t().photoSourceBtn)}
                 </a>
               </div>
             </div>
 
             ${photos.length > 1 ? `
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 ${photos.map((p, i) => `
                   <button type="button" onclick="setPhotoSlide(${i})"
-                          class="group relative rounded-xl overflow-hidden border-2 transition text-left focus:outline-none ${i === idx ? 'border-teal-600 ring-2 ring-teal-200' : 'border-slate-200 hover:border-slate-400 opacity-80 hover:opacity-100'}">
+                          class="group relative rounded-xl overflow-hidden border transition text-left focus:outline-none ${i === idx ? 'border-slate-900 ring-1 ring-slate-900' : 'border-slate-200 hover:border-slate-400 opacity-75 hover:opacity-100'}">
                     <div class="aspect-[16/10] bg-slate-100 overflow-hidden">
                       <img src="${p.url}" alt="${escHtml(translatePhotoCaption(p.caption, u))}" referrerpolicy="no-referrer" loading="lazy"
-                           class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                           class="w-full h-full object-cover" />
                     </div>
-                    <div class="px-2.5 py-1.5 bg-white text-[11px] font-bold text-slate-700 truncate">${escHtml(translatePhotoCaption(p.caption, u))}</div>
+                    <div class="px-2 py-1 bg-white text-[11px] font-semibold text-slate-700 truncate">${escHtml(translatePhotoCaption(p.caption, u))}</div>
                   </button>
                 `).join("")}
               </div>
@@ -16480,56 +16622,43 @@ Best regards,
 
       return `
         ${galleryHtml}
-        <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
-          <div class="p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <div class="text-xs font-bold text-sky-600 mb-1">${escHtml(t().aerialKicker)}</div>
-              <h3 class="text-xl font-black text-slate-900">${escHtml(t().aerialTitle(schoolName(u)))}</h3>
-              <p class="text-xs text-slate-500 mt-1">${escHtml(t().aerialDesc)}</p>
-            </div>
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl shrink-0">
+        <div class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-2xs">
+          <div class="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <h3 class="text-base font-extrabold text-slate-900">${escHtml(isMy() ? "ဂြိုဟ်တုမြေပုံနှင့် ၃၆၀° လမ်းမြင်ကွင်း" : "空拍衛星與街景")}</h3>
+            <div class="flex items-center gap-1 bg-slate-100 p-0.5 rounded-xl shrink-0">
               <button type="button" onclick="setPhotoMapMode('k')"
-                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.photoMapMode === 'k' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.photoMapMode === 'k' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'}">
                 ${escHtml(t().satBtn)}
               </button>
               <button type="button" onclick="setPhotoMapMode('h')"
-                      class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${state.photoMapMode === 'h' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'}">
+                      class="px-2.5 py-1 rounded-lg text-xs font-bold transition ${state.photoMapMode === 'h' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'}">
                 ${escHtml(t().hybBtn)}
               </button>
             </div>
           </div>
 
-          <div class="p-6 space-y-5">
-            <div class="rounded-2xl overflow-hidden border border-slate-200 h-[360px] bg-slate-900">
+          <div class="p-5 space-y-4">
+            <div class="rounded-xl overflow-hidden border border-slate-200 h-[340px] bg-slate-900">
               <iframe src="${buildAerialMapEmbed(u, state.photoMapMode)}" class="w-full h-full border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${escHtml(u.name)}"></iframe>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <a href="${u.googleMapsUrl}" target="_blank" rel="noopener noreferrer"
-                 class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-2">
-                <div>
-                  <div class="text-sm font-bold text-slate-900">📷 ${escHtml(t().gmapAlbumTitle)}</div>
-                  <p class="text-xs text-slate-500 mt-1">${escHtml(t().gmapAlbumDesc)}</p>
-                </div>
-                <div class="text-xs font-semibold text-slate-600">${escHtml(t().gmapAlbumBtn)}</div>
+                 class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-1.5">
+                <div class="text-xs font-bold text-slate-900">📷 ${escHtml(t().gmapAlbumTitle)}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${escHtml(t().gmapAlbumBtn)}</div>
               </a>
 
               <a href="${buildStreetViewUrl(u)}" target="_blank" rel="noopener noreferrer"
-                 class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-2">
-                <div>
-                  <div class="text-sm font-bold text-slate-900">🚶 ${escHtml(t().streetViewTitle)}</div>
-                  <p class="text-xs text-slate-500 mt-1">${escHtml(t().streetViewDesc)}</p>
-                </div>
-                <div class="text-xs font-semibold text-slate-600">${escHtml(t().streetViewBtn)}</div>
+                 class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-1.5">
+                <div class="text-xs font-bold text-slate-900">🚶 ${escHtml(t().streetViewTitle)}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${escHtml(t().streetViewBtn)}</div>
               </a>
 
               <a href="${buildGooglePhotosSearchUrl(u)}" target="_blank" rel="noopener noreferrer"
-                 class="p-4 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-2">
-                <div>
-                  <div class="text-sm font-bold text-slate-900">🖼️ ${escHtml(t().imgWallTitle)}</div>
-                  <p class="text-xs text-slate-500 mt-1">${escHtml(t().imgWallDesc)}</p>
-                </div>
-                <div class="text-xs font-semibold text-slate-600">${escHtml(t().imgWallBtn)}</div>
+                 class="p-3.5 rounded-xl border border-slate-200 bg-white hover:border-slate-400 transition flex flex-col justify-between gap-1.5">
+                <div class="text-xs font-bold text-slate-900">🖼️ ${escHtml(t().imgWallTitle)}</div>
+                <div class="text-[11px] font-semibold text-slate-500">${escHtml(t().imgWallBtn)}</div>
               </a>
             </div>
           </div>
@@ -16548,9 +16677,12 @@ Best regards,
       const monthlyLiving = tierKey === "north_metro" ? 12500 : (tierKey === "regional" ? 8000 : 9500);
       const livingNtd = Math.round(monthlyLiving * 4.5);
       const totalNtd = tuitionNtd + dormNtd + livingNtd;
+      const monthlyAvgNtd = Math.round(totalNtd / 4.5);
       const yearNtd = totalNtd * 2;
+      const fourYearNtd = yearNtd * 4;
       const finUsd = u.finProofUsd || 3500;
       const finPass = finUsd <= STUDENT_FIN_USD;
+      const finDelta = finUsd - STUDENT_FIN_USD;
 
       const fmtPair = (ntd) => `NT$${ntd.toLocaleString()} <span class="text-slate-400 font-semibold">(≈ USD ${Math.round(ntd / USD_RATE).toLocaleString()})</span>`;
       const waiverOpts = [
@@ -16589,7 +16721,9 @@ Best regards,
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-base font-extrabold text-slate-900">${escHtml(t().budgetTitle)}</h3>
               <span class="text-xs font-bold ${finPass ? 'text-emerald-700' : 'text-amber-700'}">
-                ${finPass ? "✓ " : "⚠ "}${isMy() ? `ဘဏ်လက်ကျန် USD ${finUsd.toLocaleString()}` : `財力要求 USD ${finUsd.toLocaleString()}（現有 USD ${STUDENT_FIN_USD.toLocaleString()}）`}
+                ${finPass
+                  ? (isMy() ? `✓ ဘဏ်လက်ကျန် USD ${finUsd.toLocaleString()} (ပြည့်မီပြီး)` : `✓ 財力 USD ${finUsd.toLocaleString()}（已達標）`)
+                  : (isMy() ? `⚠ ဘဏ်လက်ကျန် USD ${finUsd.toLocaleString()} (+USD ${finDelta.toLocaleString()} လို)` : `⚠ 財力 USD ${finUsd.toLocaleString()}（尚差 USD ${finDelta.toLocaleString()}）`)}
               </span>
             </div>
 
@@ -16625,12 +16759,15 @@ Best regards,
                 <span class="text-slate-600">${escHtml(t().budgetLiving(t().livingTierNames[tierKey] || t().livingTierNames.metro))}</span>
                 <span class="font-bold text-slate-900">${fmtPair(livingNtd)}</span>
               </div>
-              <div class="pt-3.5 mt-1 flex flex-wrap items-baseline justify-between gap-2">
-                <div>
+              <div class="pt-3.5 mt-1 space-y-1">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
                   <span class="font-extrabold text-slate-900">${escHtml(t().budgetTotal)}</span>
-                  <span class="text-xs text-slate-400 ml-2">${isMy() ? `တစ်နှစ် NT$${yearNtd.toLocaleString()}` : `一學年約 NT$${yearNtd.toLocaleString()}`}</span>
+                  <span class="text-base sm:text-lg font-black text-slate-900">NT$${totalNtd.toLocaleString()} <span class="text-xs font-semibold text-slate-400">(≈ USD ${Math.round(totalNtd / USD_RATE).toLocaleString()})</span></span>
                 </div>
-                <span class="text-base sm:text-lg font-black text-slate-900">NT$${totalNtd.toLocaleString()} <span class="text-xs font-semibold text-slate-400">(≈ USD ${Math.round(totalNtd / USD_RATE).toLocaleString()})</span></span>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                  <span>${isMy() ? `တစ်လပျမ်းမျှ NT$${monthlyAvgNtd.toLocaleString()}` : `月均約 NT$${monthlyAvgNtd.toLocaleString()}`}</span>
+                  <span>${isMy() ? `တစ်နှစ် NT$${yearNtd.toLocaleString()} · ၄ နှစ် ≈ NT$${fourYearNtd.toLocaleString()}` : `一學年 NT$${yearNtd.toLocaleString()} · 四年約 NT$${fourYearNtd.toLocaleString()}`}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -16647,41 +16784,35 @@ Best regards,
         const noteText = isMy() ? (data.noteMy || data.note) : data.note;
         const srcBtn = isMy() ? `${schoolShortName(u)} တရားဝင်စာရင်း ↗` : `${data.sourceLabel} ↗`;
         return `
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-8">
+          <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-2xs space-y-6">
             ${isSpring() ? `
-              <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900 leading-relaxed">
+              <div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
                 ${escHtml(t().springAdmRefNotice)}
               </div>
             ` : ""}
-            <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
               <div>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">${escHtml(schoolName(u))}</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-1">${escHtml(subText)}</p>
-                <div class="mt-4">
-                  <div class="text-4xl font-black tracking-tight text-slate-900">${data.totalCount} ${escHtml(t().admUnit)}</div>
-                  <div class="text-xs text-slate-500 mt-1">${escHtml(totLbl)}</div>
-                </div>
+                <div class="text-3xl font-black tracking-tight text-slate-900">${data.totalCount} <span class="text-base font-bold text-slate-500">${escHtml(t().admUnit)}</span></div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">${escHtml(totLbl)} · ${escHtml(subText)}</div>
               </div>
               <a href="${data.sourceUrl}" target="_blank" rel="noopener noreferrer"
-                 class="shrink-0 px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
-                📄 ${escHtml(srcBtn)}
+                 class="shrink-0 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
+                ${escHtml(srcBtn)}
               </a>
             </div>
 
-            <div class="pt-2">
-              <div class="relative h-72 max-w-xl mx-auto">
-                <canvas id="schoolAdmissionPie"></canvas>
-              </div>
+            <div class="relative h-64 max-w-lg mx-auto">
+              <canvas id="schoolAdmissionPie"></canvas>
             </div>
 
             <div class="pt-4 border-t border-slate-100">
-              <h3 class="text-sm font-extrabold text-slate-800 mb-4">${escHtml(t().admBarTitle)}</h3>
-              <div class="relative" style="height: ${Math.max(240, data.slices.length * 40)}px;">
+              <h3 class="text-xs font-extrabold text-slate-600 mb-3">${escHtml(t().admBarTitle)}</h3>
+              <div class="relative" style="height: ${Math.max(220, data.slices.length * 36)}px;">
                 <canvas id="schoolAdmissionBar"></canvas>
               </div>
             </div>
 
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600 leading-relaxed">
               ${escHtml(noteText)}
             </div>
           </div>
@@ -16689,116 +16820,22 @@ Best regards,
       }
 
       return `
-        <div class="bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xs space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-2xs space-y-4">
           <div>
-            <div class="text-xs font-bold text-indigo-600 mb-1">📊 ${escHtml(t().cards.admission.title)}</div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">${escHtml(schoolName(u))}</h2>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${escHtml(t().cards.admission.title)}</h2>
+            <p class="text-xs text-slate-500 mt-1">${escHtml(t().admNoDataBadge)}</p>
           </div>
 
-          <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-3">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
-              <span>ℹ</span><span>${escHtml(t().admNoDataBadge)}</span>
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed">
-              ${t().admNoDataBody(escHtml(schoolName(u)))}
-            </p>
-            ${!isMy() ? `<div class="pt-2 text-xs text-slate-500">${escHtml(t().admRecordPrefix)}${escHtml(u.admissionStats)}</div>` : ""}
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p>${t().admNoDataBody(escHtml(schoolName(u)))}</p>
+            ${!isMy() ? `<div class="text-xs text-slate-400">${escHtml(t().admRecordPrefix)}${escHtml(u.admissionStats)}</div>` : ""}
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
+          <div>
             <a href="${u.admissionListUrl}" target="_blank" rel="noopener noreferrer"
-               class="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+               class="inline-flex px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-white text-xs font-bold transition">
               ${escHtml(t().admOfficialBtn(schoolShortName(u)))}
             </a>
-          </div>
-        </div>
-      `;
-    }
-
-    // ---- Card 6: Eligibility + 1-Click OIA Inquiry Email + Personal Notes + Live Checklist ----
-    function renderCardEligibility(u) {
-      const eff = getEffectiveEligibility(u);
-      const emailObj = buildOiaInquiryEmail(u);
-      const mailtoHref = u.oiaEmail
-        ? `mailto:${encodeURIComponent(u.oiaEmail)}?subject=${encodeURIComponent(emailObj.subject)}&body=${encodeURIComponent(emailObj.body)}`
-        : "";
-      const noteVal = getSchoolNote(u.id);
-
-      return `
-        <div class="space-y-5">
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-              <div>
-                <div class="text-xs font-bold text-emerald-600 mb-1">${escHtml(t().eligTitle)}</div>
-                <h2 class="text-2xl font-black text-slate-900">${escHtml(schoolName(u))}</h2>
-              </div>
-              <div class="flex flex-wrap items-center gap-2">
-                ${renderAppStatusSelectHtml(u.id)}
-                <span class="px-4 py-1.5 rounded-full text-sm font-extrabold border ${getEligBadgeStyle(eff.code)}">${escHtml(eff.label)}</span>
-              </div>
-            </div>
-            <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 border border-slate-200/80 rounded-2xl p-4">
-              ${escHtml(isMy() ? (u.eligReasonMy || u.eligibilityReason) : u.eligibilityReason)}
-            </p>
-            ${!isSpring() ? `
-              <div class="mt-3 p-3.5 rounded-2xl bg-indigo-50/80 border border-indigo-200/90 text-xs text-indigo-950 leading-relaxed">
-                ${t().fallMoeLegalHtml}
-              </div>
-            ` : ""}
-          </div>
-
-          <!-- 1-Click Copy OIA Bilingual Inquiry Email Card -->
-          <div class="bg-white rounded-3xl border border-indigo-200/90 p-6 shadow-xs space-y-4">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <div class="text-xs font-bold text-indigo-600 mb-1">${escHtml(t().emailCardKicker)}</div>
-                <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escHtml(t().emailCardTitle)}</h3>
-                <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escHtml(isSpring() ? t().emailCardSubSpring : t().emailCardSub)}</p>
-              </div>
-              <div class="flex flex-wrap items-center gap-2 shrink-0">
-                <button type="button" onclick="copyOiaEmail('${u.id}')"
-                        class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition shadow-xs">
-                  ${escHtml(t().copyEmailBtn)}
-                </button>
-                ${mailtoHref ? `
-                  <a href="${mailtoHref}"
-                     class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
-                    ${escHtml(t().mailtoBtn(u.oiaEmail))}
-                  </a>
-                ` : ""}
-              </div>
-            </div>
-            <pre class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-700 whitespace-pre-wrap font-sans leading-relaxed max-h-56 overflow-y-auto">${escHtml(emailObj.body)}</pre>
-          </div>
-
-          <!-- Per-School Application Notes & OIA Reply Log -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900">${escHtml(t().noteCardTitle)}</h3>
-                <p class="text-xs text-slate-500 mt-0.5">${escHtml(t().noteCardSub)}</p>
-              </div>
-              <span id="schoolNoteSavedIndicator" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 transition-opacity ${noteVal.trim() ? 'opacity-100' : 'opacity-0'}">✓ ${escHtml(t().noteSavedTag)}</span>
-            </div>
-            <textarea rows="3"
-                      oninput="onSchoolNoteInput('${u.id}', this.value)"
-                      placeholder="${escHtml(t().notePlaceholder)}"
-                      class="w-full p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 leading-relaxed focus:outline-none focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100 resize-y">${escHtml(noteVal)}</textarea>
-          </div>
-
-          <!-- Live Checklist -->
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-xs">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 class="text-base font-extrabold text-slate-900">${escHtml(t().eligChecklistTitle)}</h3>
-                <p class="text-xs text-slate-500 mt-0.5">${escHtml(t().eligChecklistSub)}</p>
-              </div>
-              <a href="https://drive.google.com/drive/folders/1j0L-VM7v6lGdIvM06kBAx0vA8vzuYwud" target="_blank" rel="noopener noreferrer"
-                 class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition">
-                ${escHtml(t().openDrive)}
-              </a>
-            </div>
-            <div class="space-y-2.5">${renderChecklistItemsHtml()}</div>
           </div>
         </div>
       `;
@@ -17147,6 +17184,7 @@ Best regards,
     }
 
     function openDecisionTimeline() {
+      if (state.step === 1) state.step1ScrollY = window.scrollY || 0;
       state.step = "timeline";
       state.timelineEditKey = null;
       syncAppHistory(true);
@@ -17275,6 +17313,16 @@ Best regards,
     function toggleTimelineDateEditor(key) {
       state.timelineEditKey = state.timelineEditKey === key ? null : key;
       renderApp();
+    }
+
+    function focusTimelineRow(key) {
+      const row = document.getElementById(`tl_row_${key}`);
+      if (!row) return;
+      row.scrollIntoView({ behavior: "smooth", block: "center" });
+      row.classList.add("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+      setTimeout(() => {
+        row.classList.remove("ring-2", "ring-indigo-400", "bg-indigo-50/40");
+      }, 1500);
     }
 
     function saveTimelineCustomDate(termKey, schoolId) {
@@ -17640,11 +17688,14 @@ Best regards,
             ${!entries.length ? `
               <div class="p-10 text-center text-sm text-slate-500">${escHtml(t().tlEmptyApplied)}</div>
             ` : `
+              <div class="sm:hidden px-3 py-1.5 bg-slate-50 border-b border-slate-100 text-[10px] font-semibold text-slate-400 text-right">
+                ${isMy() ? "← လများအားလုံးကြည့်ရန် ဘေးသို့ဆွဲပါ →" : "← 左右滑動看完整月份 →"}
+              </div>
               <div class="overflow-x-auto">
                 <div class="min-w-[740px] sm:min-w-[820px]">
                   <!-- Two-Tier Month Axis Header (Top: Months, Bottom: Milestones — ZERO overlap!) -->
                   <div class="flex border-b border-slate-200 bg-slate-50/95">
-                    <div class="sticky left-0 z-30 bg-slate-50 w-[148px] sm:w-[235px] shrink-0 px-3 sm:px-4 py-3 text-[11px] font-extrabold text-slate-500 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] flex items-center">
+                    <div class="sticky left-0 z-30 bg-slate-50 w-[148px] sm:w-[220px] shrink-0 px-3 sm:px-4 py-3 text-[11px] font-bold text-slate-500 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] flex items-center">
                       ${isMy() ? "တက္ကသိုလ် / နှိုင်းယှဉ်ချက်" : "學校 / 與註冊日對照"}
                     </div>
                     <div class="flex-1 relative h-14">
@@ -17681,16 +17732,21 @@ Best regards,
                       const diff = e.releaseDate ? diffDaysIso(e.releaseDate, anchor.date) : null;
                       const isBefore = diff !== null && diff < 0;
                       const isSame = diff === 0;
-                      const stMeta = getAppStatusBadgeMeta(e.status);
-                      let decBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600">${escHtml(t().tlTbdBadge)}</span>`;
+                      const termShort = e.term === "spring" ? (isMy() ? "နွေ" : "春") : (isMy() ? "ဆောင်း" : "秋");
+                      let diffBrief = isMy() ? "ရက်မထွက်သေး" : "待公告";
+                      let diffCls = "text-slate-400";
                       if (e.isAnchor) {
-                        decBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-rose-100 text-rose-800">${escHtml(t().tlAnchorBadge(anchorMmDd))}</span>`;
+                        diffBrief = isMy() ? `🚩 ${anchorMmDd} ကျောင်းအပ်` : `🚩 ${anchorMmDd} 基準註冊`;
+                        diffCls = "text-rose-700 font-bold";
                       } else if (isBefore) {
-                        decBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-emerald-100 text-emerald-800">${escHtml(t().tlBeforeDays(Math.abs(diff)))}</span>`;
+                        diffBrief = isMy() ? `စော ${Math.abs(diff)} ရက်` : `早 ${Math.abs(diff)} 天放榜`;
+                        diffCls = "text-emerald-700 font-bold";
                       } else if (isSame) {
-                        decBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-amber-100 text-amber-800">${escHtml(t().tlSameDay)}</span>`;
+                        diffBrief = isMy() ? "နေ့တူ" : "與註冊同天";
+                        diffCls = "text-amber-700 font-bold";
                       } else if (diff !== null) {
-                        decBadge = `<span class="px-1.5 py-0.5 rounded text-[10px] font-extrabold bg-orange-100 text-orange-800">${escHtml(t().tlAfterDays(diff))}</span>`;
+                        diffBrief = isMy() ? `နောက် ${diff} ရက်` : `晚 ${diff} 天放榜`;
+                        diffCls = "text-slate-500 font-semibold";
                       }
 
                       const openPct = e.openDate ? toPct(e.openDate) : null;
@@ -17737,21 +17793,19 @@ Best regards,
                           : (e.isOfficial ? "bg-orange-500 text-white border-orange-600" : "bg-orange-50 text-orange-800 border-orange-400 border-dashed"));
 
                       return `
-                        <div class="flex items-stretch ${e.isAnchor ? 'bg-rose-50/45' : (e.isExtraRound ? 'bg-indigo-50/20 hover:bg-indigo-50/40' : 'hover:bg-slate-50/70')} transition">
-                          <div class="sticky left-0 z-20 ${e.isAnchor ? 'bg-rose-50' : (e.isExtraRound ? 'bg-indigo-50/95' : 'bg-white')} w-[148px] sm:w-[235px] shrink-0 px-3 sm:px-4 py-3 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.08)] flex flex-col justify-center gap-1">
+                        <div class="flex items-stretch ${e.isAnchor ? 'bg-rose-50/40' : (e.isExtraRound ? 'bg-indigo-50/15 hover:bg-indigo-50/35' : 'hover:bg-slate-50/70')} transition">
+                          <div class="sticky left-0 z-20 ${e.isAnchor ? 'bg-rose-50' : (e.isExtraRound ? 'bg-indigo-50/95' : 'bg-white')} w-[148px] sm:w-[220px] shrink-0 px-3 sm:px-4 py-2.5 border-r border-slate-200 shadow-[2px_0_6px_-2px_rgba(15,23,42,0.06)] flex flex-col justify-center gap-0.5">
                             <div class="flex items-center gap-1.5 min-w-0">
                               <button type="button" onclick="openSchoolFromTimeline('${e.term}', '${e.u.id}')"
-                                      class="font-extrabold text-xs sm:text-sm text-slate-900 hover:text-emerald-700 truncate text-left">
+                                      class="font-extrabold text-xs sm:text-sm text-slate-900 hover:text-indigo-700 truncate text-left">
                                 ${escHtml(schoolShortName(e.u))}
                               </button>
-                              ${e.roundTag ? `<span class="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black ${e.isExtraRound ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-200/80 text-slate-700'}">${escHtml(e.roundTag)}</span>` : ""}
-                              <span class="shrink-0 px-1.5 py-0.5 rounded text-[9px] font-bold ${e.term === 'spring' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">
-                                ${e.term === 'spring' ? (isMy() ? '🌸 နွေ' : '🌸 春') : (isMy() ? '🍂 ဆောင်း' : '🍂 秋')}
-                              </span>
+                              ${e.roundTag ? `<span class="shrink-0 px-1 py-0.2 rounded text-[9px] font-bold bg-slate-100 text-slate-600">${escHtml(e.roundTag)}</span>` : ""}
                             </div>
-                            <div class="flex flex-wrap items-center gap-1">
-                              ${decBadge}
-                              ${stMeta && !e.isExtraRound ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold border ${stMeta.cls}">${escHtml(stMeta.label)}</span>` : ""}
+                            <div class="text-[10px] sm:text-[11px] truncate">
+                              <span class="text-slate-400 font-semibold">${escHtml(termShort)}</span>
+                              <span class="text-slate-300 mx-1">·</span>
+                              <span class="${diffCls}">${escHtml(diffBrief)}</span>
                             </div>
                           </div>
 
@@ -17774,12 +17828,12 @@ Best regards,
                             ${appBarHtml}
                             ${rollingHtml}
 
-                            <!-- Lower Lane: Release Date Main Marker -->
+                            <!-- Lower Lane: Clickable Release Date Main Marker (jumps to detail row below) -->
                             ${relPct !== null && relPct >= 0 && relPct <= 100 ? `
-                              <div style="left:${relPct.toFixed(2)}%" title="${escHtml(e.releaseLabel || e.releaseDate)}"
-                                   class="absolute bottom-2 ${relAlign} z-20 px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold shadow-xs whitespace-nowrap ${relPillCls}">
+                              <button type="button" onclick="focusTimelineRow('${e.key}')" style="left:${relPct.toFixed(2)}%" title="${escHtml(e.releaseLabel || e.releaseDate)}"
+                                      class="absolute bottom-2 ${relAlign} z-20 px-2.5 py-0.5 rounded-full border text-[10px] font-extrabold shadow-xs whitespace-nowrap hover:brightness-95 transition cursor-pointer ${relPillCls}">
                                 ${e.isAnchor ? (isMy() ? "✓ ဝင်ခွင့်ရပြီး" : "✓ 已錄取") : `${escHtml(formatShortMmDd(e.releaseDate))} ${isMy() ? "ရလဒ်" : "放榜"}${e.hasCustomRelease ? " ★" : (!e.isOfficial ? (isMy() ? " (ခန့်)" : " (估)") : "")}`}
-                              </div>
+                              </button>
                             ` : ""}
 
                             <!-- Registration Flag (auto-elevated to upper lane if near release pill so NEVER overlaps!) -->
@@ -17850,7 +17904,7 @@ Best regards,
                     ? t().tlAnchorBadge(anchorMmDd)
                     : (diff !== null ? (isBefore ? t().tlBeforeDays(Math.abs(diff)) : (diff === 0 ? t().tlSameDay : t().tlAfterDays(diff))) : t().tlTbdBadge);
                   return `
-                    <div class="px-5 py-3.5 ${e.isAnchor ? 'bg-rose-50/30' : 'hover:bg-slate-50/60'} transition">
+                    <div id="tl_row_${e.key}" class="px-5 py-3.5 ${e.isAnchor ? 'bg-rose-50/30' : 'hover:bg-slate-50/60'} transition rounded-sm">
                       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
                         <div class="min-w-0 space-y-0.5">
                           <div class="flex flex-wrap items-center gap-2">
@@ -17943,6 +17997,26 @@ Best regards,
     }
 
     document.addEventListener("keydown", e => {
+      const activeTag = document.activeElement ? document.activeElement.tagName : "";
+      const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT";
+      if (e.key === "/" && !isTyping && state.step === 1) {
+        const inp = document.getElementById("homeSearchInput");
+        if (inp) {
+          e.preventDefault();
+          inp.focus();
+          inp.select();
+          return;
+        }
+      }
+      if (e.key === "Escape" && document.activeElement && document.activeElement.id === "homeSearchInput") {
+        const inp = document.activeElement;
+        if (inp.value) {
+          inp.value = "";
+          onSearchInput("");
+        }
+        inp.blur();
+        return;
+      }
       if (state.step === 4 && state.selectedCardId === "photos") {
         if (e.key === "ArrowLeft") { stepPhotoSlide(-1); return; }
         if (e.key === "ArrowRight") { stepPhotoSlide(1); return; }
@@ -17999,7 +18073,12 @@ Best regards,
           state.selectedCardId = null;
         }
         renderApp();
-        window.scrollTo({ top: 0, behavior: "auto" });
+        if (state.step === 1 && state.step1ScrollY > 0) {
+          const y = state.step1ScrollY;
+          requestAnimationFrame(() => window.scrollTo({ top: y, behavior: "auto" }));
+        } else {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
       } finally {
         _isRestoringHistory = false;
       }
