@@ -250,6 +250,12 @@
   <main id="appStage" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-8 pb-36">
   </main>
 
+  <!-- Mobile iOS Swipe-Back Visual Feedback Pill -->
+  <div id="swipeBackPill" aria-hidden="true"
+       class="fixed top-1/2 -translate-y-1/2 left-4 z-50 px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs font-extrabold shadow-xl backdrop-blur-xs pointer-events-none opacity-0 transition-opacity duration-150 flex items-center gap-1.5">
+    <span>←</span><span id="swipeBackPillText">返回上一頁</span>
+  </div>
+
   <!-- Left-Docked "Applied Schools Pocket" (Bottom-left on mobile/split-screen so it never covers cards; mid-left on wide xl desktops) -->
   <div id="appliedPocketDockWrap"
        class="fixed left-3 xl:left-4 bottom-[72px] xl:bottom-auto xl:top-1/2 xl:-translate-y-1/2 z-40">
@@ -626,6 +632,26 @@
         "title": "【獎學金優先截止】文藻外語大學 116-1 外國學生優先獎學金送件截止（R1 03/02 放榜）",
         "date": "20270331",
         "details": "免申請費，2026/12/01 起開放分梯審查（R1 03/02、R2 05/03、R3 06/01 放榜），03/31 前送件優先審核 35 名全免＋100 名半免學費獎學金。報名系統：https://web3.wzu.edu.tw/oc50_1907/index.php?c=registration&act=activity_list"
+    },
+    "ntub": {
+        "title": "【開放】北商大 116-1（2027秋）線上報名（01/06–05/01・免申請費・明文採認緬甸舊制）",
+        "date": "20270106",
+        "details": "116-1 官方簡章已公告：01/06–05/01 全線上報名、免申請費、四技 5 系全中文 TOCFL A2、06/08 放榜、第 4 頁白紙黑字採認緬甸舊制＋大二！入口：https://mbasignup.ntub.edu.tw/FrontSide/SignUpAcdemicSystem"
+    },
+    "niu": {
+        "title": "【截止】宜蘭大學 116-1 第一梯次（R1）報名截止（03/22 放榜）",
+        "date": "20270103",
+        "details": "116-1 官方簡章 R1 12/01–01/03（03/22 放榜），另有 R2 04/01–04/30（06/15 放榜），中文 TOCFL A2、財力 USD 3,000。入口：https://isa.niu.edu.tw/"
+    },
+    "npust": {
+        "title": "【開放】屏科大 116-1（2027秋）報名開放（01/01–03/31・免申請費）",
+        "date": "20270101",
+        "details": "116-1 官方簡章：01/01–03/31 報名、免申請費、中文 TOCFL A2、財力 USD 3,000、06/15 放榜。"
+    },
+    "ncu": {
+        "title": "【開放】中央大學 116-1（2027秋）報名開放（01/01–03/15・免申請費）",
+        "date": "20270101",
+        "details": "116-1 官方申請期：01/01–03/15 線上申請、免申請費。入口：https://oia.ncu.edu.tw/"
     }
 };
     const SCHOOL_CALENDAR_EVENTS_SPRING = {
@@ -2475,37 +2501,35 @@
             121.525
         ],
         "feeType": "free",
-        "feeLabel": "免申請費（簡章明文 None）",
-        "feeDetail": "依國立臺北商業大學外國學生申請入學招生簡章規定，外國學生申請入學免收申請費（Application Fee: None），116 簡章上架後再複核。",
-        "dateStatus": "unknown",
-        "dateBadge": "待 116-1 簡章公告",
-        "timeline2027": "【115 歷年參考】須採「郵寄紙本」送件（115 截止日為 2026/05/01 前寄至臺北教務處）；116-1 簡章待公告。",
-        "admissionOfferDate": "待 116-1 官方簡章公告。",
+        "feeLabel": "免申請費（116 簡章明文免費）",
+        "feeDetail": "國立臺北商業大學 116 學年度外國學生申請入學簡章（30 頁官方 PDF）明文免收申請費（Application Fee: None），且改採全線上報名系統送件！",
+        "dateStatus": "official_upcoming",
+        "dateBadge": "116 官方：01/06–05/01",
+        "timeline2027": "【116-1 官方簡章已公告】2027/01/06 09:00 – 2027/05/01 17:00（全線上報名系統，免申請費）；2027/06/08 放榜並寄發入學許可。",
+        "admissionOfferDate": "2027/06/08（二）公告錄取名單並專函寄發入學許可（早於 06/30 居留上限！）。",
         "hasTradeMajor": true,
         "majors": [
-            "國際商務系",
-            "企業管理系",
-            "財務金融系",
-            "會計資訊系",
-            "財政稅務系",
-            "商業設計管理系（桃園校區・設計商管）",
-            "數位多媒體設計系（桃園校區・設計類）"
+            "國際商務系（四年制學士班 10 名・中文 TOCFL A2・臺北校區）",
+            "企業管理系（四年制學士班 10 名・中文 TOCFL A2・臺北校區）",
+            "資訊管理系（四年制學士班 5 名・中文 TOCFL A2・臺北校區）",
+            "應用外語系（四年制學士班 5 名・中文 TOCFL A2・臺北校區）",
+            "創意科技與產品設計系（四年制學士班 5 名・中文 TOCFL A2・桃園校區・設計類）"
         ],
-        "b1Note": "純商管國立科大（國際商務系），特別注意歷年採紙本郵寄報名，須預留寄件與文件準備時間。",
-        "tuition": "國立大學商管標準。",
+        "b1Note": "【116-1 簡章實核】四年制學士班全數 5 系（共 35 名）均為中文授課，門檻僅須 TOCFL A2（B1 遠超標、免英檢）；財力證明僅須近 3 個月 USD 3,000 以上；簡章第 4 頁白紙黑字明文採認「舊制緬校高中＋當地大學二年級以上肄業證明」經招委會審議！",
+        "tuition": "國立科技大學商管標準（每學期約 NT$46,500）；桃園校區附設校內宿舍（北商學舍），臺北校區於中和圓通寺附近設校外宿舍。",
         "scholarship": "【在學外國籍學生獎學金】依「北商大外國籍學生獎學金要點」，入學後每學期依預算與學制核發獎學金；商學院亦另設新南向暨僑外生專案獎助。",
         "admissionStats": "詳見北商大招生網頁。",
-        "admissionListUrl": "https://admis.ntub.edu.tw/",
-        "portalUrl": "https://admis.ntub.edu.tw/",
-        "brochureUrl": "https://mplngt.ntub.edu.tw/p/404-1040-107904.php?Lang=zh-tw",
+        "admissionListUrl": "https://admis.ntub.edu.tw/p/406-1028-121417,r87.php",
+        "portalUrl": "https://mbasignup.ntub.edu.tw/FrontSide/SignUpAcdemicSystem",
+        "brochureUrl": "https://admis.ntub.edu.tw/p/406-1028-121417,r87.php",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E8%87%BA%E5%8C%97%E5%95%86%E6%A5%AD%E5%A4%A7%E5%AD%B8",
         "county": "臺北",
-        "eligibility": "tbd",
-        "eligibilityLabel": "資格待確認",
-        "eligibilityReason": "具國際商務系（純商管國立科大）；待核 116-1 簡章公告與費用。",
-        "historicalEst": "【歷史預估】依 115 簡章慣例約 1 月～3 月受理（實際以 116 簡章為準）",
-        "estWindow": "1–3月（預估）",
-        "isOfficialDate": false,
+        "eligibility": "eligible",
+        "eligibilityLabel": "可申請",
+        "eligibilityReason": "【116 簡章第 4 頁明文採認緬甸舊制＋大二！】免申請費、全線上送件（01/06–05/01）、06/08 放榜早於 06/30、四技 5 系全中文 A2（B1 遠超標）、財力僅須 USD 3,000，條件高度吻合！",
+        "historicalEst": "2027/01/06 – 2027/05/01（116 官方）",
+        "estWindow": "01/06–05/01（官方）",
+        "isOfficialDate": true,
         "campusPhotos": [
             {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/NTUB_Taipei_Campus_main_gate_20190728.jpg/960px-NTUB_Taipei_Campus_main_gate_20190728.jpg",
@@ -2521,17 +2545,27 @@
         "type": "public",
         "livingTier": "north_metro",
         "tuitionSemNtd": 46500,
-        "finProofUsd": 4000,
+        "finProofUsd": 3000,
         "commuteZh": "北部臺北市中正區｜高鐵至臺中約 1.5 小時、生活費較高",
         "commuteMy": "တိုင်ပေ Zhongzheng｜ထိုင်ကျုံးသို့ ၁.၅ နာရီခန့်၊ နေထိုင်စရိတ်မြင့်",
-        "taglineZh": "全臺唯一純商管國立科技大學，設有國際商務系；特別留意往年多採紙本郵寄報名。",
-        "taglineMy": "ထိုင်ဝမ်ရှိ တစ်ခုတည်းသော စီးပွားရေးအထူးပြု အစိုးရနည်းပညာတက္ကသိုလ်ဖြစ်ပြီး နိုင်ငံတကာကူးသန်းရောင်းဝယ်ရေးဌာနရှိသည်။ ယခင်နှစ်များတွင် စာတိုက်မှ စာရွက်ဖြင့်ပို့၍ လျှောက်ရလေ့ရှိသည်ကို သတိပြုရန်။",
+        "taglineZh": "全臺唯一純商管國立科技大學（含國際商務系），116-1 改採線上報名、免申請費且簡章白紙黑字採認緬甸舊制＋大二！",
+        "taglineMy": "ထိုင်ဝမ်ရှိ တစ်ခုတည်းသော စီးပွားရေးအထူးပြု အစိုးရနည်းပညာတက္ကသိုလ်ဖြစ်ပြီး ၁၁၆-၁ တွင် အွန်လိုင်းလျှောက်နိုင်၊ လျှောက်ကြေးအခမဲ့ဖြစ်ကာ မြန်မာစနစ်ဟောင်း + တက္ကသိုလ် ၂ နှစ်ကို လမ်းညွှန်တွင် အတိအလင်းထည့်သွင်းထားပါသည်။",
         "oiaEmail": "ntubadmis@ntub.edu.tw",
-        "b1NoteMy": "စီးပွားရေးအထူးပြု အစိုးရတက္ကသိုလ်ဖြစ်ပြီး ယခင်နှစ်များ စာတိုက်မှစာရွက်ပို့လျှောက်ရသဖြင့် အချိန်ကြိုတင်ပြင်ဆင်ရန် လိုအပ်ပါသည်။",
+        "b1NoteMy": "【116-1 တရားဝင်စစ်ပြီး】၄ နှစ်ဘွဲ့ကြို ၅ ဌာနလုံး (၃၅ နေရာ) တရုတ်ဘာသာသင် TOCFL A2 သာလို (B1 ကျော်လွန်) · ဘဏ်လက်ကျန် USD 3,000+ · စာမျက်နှာ ၄ တွင် မြန်မာစနစ်ဟောင်း + တက္ကသိုလ် ၂ နှစ် အတိအလင်းလက်ခံကြောင်း ရေးထားသည်။",
         "scholarshipMy": "【ကျောင်းတက်စဉ် နိုင်ငံခြားကျောင်းသားဆု】ဝင်ခွင့်ရပြီးနောက် တစ် Semester လျှင် ဘတ်ဂျက်နှင့် ရမှတ်အလိုက် ပညာသင်ဆု + စီးပွားရေးကောလိပ် New Southbound ပညာသင်ဆု လျှောက်ထားနိုင်သည်။",
-        "eligReasonMy": "နိုင်ငံတကာကူးသန်းရောင်းဝယ်ရေးဌာနရှိသော စီးပွားရေးအစိုးရတက္ကသိုလ်။ ၁၁၆-၁ လမ်းညွှန်စာအုပ်နှင့် လျှောက်လွှာကြေး ထွက်ရှိချိန်တွင် စစ်ဆေးရန်။",
-        "timelineMy": "【၁၁၅ ယခင်နှစ်ကိုးကား】စာတိုက်မှ စာရွက်စာတမ်းပို့လျှောက်ရသည် (၁၁၆-၁ လမ်းညွှန်စာအုပ် စောင့်ဆိုင်းဆဲ၊ ခန့်မှန်း ၁–၃ လပိုင်း)။",
-        "offerMy": "၁၁၆-၁ တရားဝင်လမ်းညွှန်စာအုပ် ကြေညာချက်ကို စောင့်ဆိုင်းရန်။"
+        "eligReasonMy": "【116 လမ်းညွှန် စာမျက်နှာ ၄ တွင် မြန်မာစနစ်ဟောင်း+တက္ကသိုလ် ၂ နှစ် အတိအလင်းထည့်ပြီး】လျှောက်ကြေးအခမဲ့ · 01/06–05/01 အွန်လိုင်းလျှောက် · 06/08 ရလဒ်ထွက် · TOCFL A2 နှင့် USD 3,000 သာလိုအပ်သည်။",
+        "timelineMy": "【116-1 တရားဝင်】2027/01/06 09:00 – 2027/05/01 17:00 (အွန်လိုင်းလျှောက်လွှာ · လျှောက်ကြေးအခမဲ့) · 2027/06/08 ရလဒ်ထုတ်ပြန်။",
+        "offerMy": "2027/06/08 (အင်္ဂါ) ဝင်ခွင့်ရလဒ်ကြေညာပြီး ဝင်ခွင့်စာပို့ပေးမည် (06/30 မတိုင်မီ)။",
+        "myanmarExplicit116": true,
+        "releaseSchedule": {
+            "deadline": "2027-05-01",
+            "releaseDate": "2027-06-08",
+            "releaseLabelZh": "2027/06/08（二）公告錄取並寄發入學許可（116 官方）",
+            "releaseLabelMy": "2027/06/08 ဝင်ခွင့်ရလဒ်ကြေညာမည် (116 တရားဝင်)",
+            "isOfficial": true,
+            "roundNoteZh": "01/06–05/01（免費・明文緬甸舊制）・06/08放榜",
+            "roundNoteMy": "01/06–05/01 (အခမဲ့)・06/08 ရလဒ်"
+        }
     },
     {
         "id": "ncku",
@@ -2654,7 +2688,7 @@
         "dateStatus": "unknown",
         "dateBadge": "待 116-1 簡章公告",
         "timeline2027": "【官方 116-1 簡章已公告】2027 秋季班線上申請：2027/01/15 – 2027/03/15（須於截止前繳清申請費 NT$1,350；2028 春季為 2027/08/01–09/30）。",
-        "admissionOfferDate": "115 歷年參考：6/05 前公告錄取結果、9 月中旬開學。",
+        "admissionOfferDate": "116 官方簡章（163 頁 PDF 第 3 頁）：2027/06/05 前公告錄取結果（早於 06/30 居留上限）。",
         "hasTradeMajor": true,
         "majors": [
             "國際經營管理全英語學士學位學程 (IBBA)",
@@ -2666,9 +2700,9 @@
         "tuition": "國立大學外籍生標準。",
         "scholarship": "【學士班每月 NT$6,000・至多 4 年】中山大學外國學生獎學金（線上報名同步勾選）：學士班核給每月生活費 NT$6,000（約 USD 200，不含學雜費減免），首年核定、至多領 4 年（每學期須達 GPA 2.44 / 70% 續領）。",
         "admissionStats": "經查核中山國際處官方公告：115-1 外國學生結果於 2026/05/26 開放於線上報名系統個別查詢，校方未公開一般外籍生分系 PDF 榜單（官網公開 PDF 僅為僑港澳單招，不混計）。",
-        "admissionListUrl": "https://oia.nsysu.edu.tw/p/403-1308-4449-1.php?Lang=zh-tw",
+        "admissionListUrl": "https://oia.nsysu.edu.tw/p/405-1308-387525,c20731.php?Lang=zh-tw",
         "portalUrl": "https://oia.nsysu.edu.tw/p/403-1308-4449-1.php?Lang=zh-tw",
-        "brochureUrl": "https://rpa126.nsysu.edu.tw/static/file/308/1308/img/3667/2026-2027_Admission_Application_Guide_for_International_Degree_Students1.pdf",
+        "brochureUrl": "https://oia.nsysu.edu.tw/static/file/308/1308/img/296659084.pdf",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%B1%B1%E5%A4%A7%E5%AD%B8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%BC%93%E5%B1%B1%E5%8D%80%E8%93%AE%E6%B5%B7%E8%B7%AF70%E8%99%9F",
         "county": "高雄",
         "eligibility": "eligible",
@@ -2719,22 +2753,22 @@
         "finProofUsd": 4000,
         "commuteZh": "南部高雄西子灣｜高鐵至臺中約 1 小時（轉捷運）",
         "commuteMy": "ကောင်းရှုံ Xiziwan ပင်လယ်ကမ်းခြေ｜ထိုင်ကျုံးသို့ HSR ၁ နာရီခန့်",
-        "taglineZh": "高雄西子灣海景國立名校（中字輩），商管學院強大且明文免申請費，氣候溫暖。",
-        "taglineMy": "ကောင်းရှုံ ပင်လယ်ကမ်းခြေဘေးရှိ ထိပ်တန်းအစိုးရတက္ကသိုလ်။ စီးပွားရေးစီမံခန့်ခွဲမှုမဟာဌာန အားကောင်းပြီး လျှောက်လွှာကြေးအခမဲ့ဖြစ်ကာ ရာသီဥတုနွေးထွေးပါသည်။",
-        "oiaEmail": "intadmission@mail.nsysu.edu.tw",
+        "taglineZh": "高雄西子灣海景國立名校（中字輩），商管學院強大且提供學士班每月 NT$6,000 獎學金（116 起申請費 NT$1,350）。",
+        "taglineMy": "ကောင်းရှုံ ပင်လယ်ကမ်းခြေဘေးရှိ ထိပ်တန်းအစိုးရတက္ကသိုလ်။ စီမံခန့်ခွဲမှုမဟာဌာန အားကောင်းပြီး ဘွဲ့ကြို လစဉ် NT$6,000 ပညာသင်ဆုရှိသည် (116 မှစ၍ လျှောက်ကြေး NT$1,350)။",
+        "oiaEmail": "katiechen@mail.nsysu.edu.tw",
         "b1NoteMy": "စီမံခန့်ခွဲမှုမဟာဌာနတွင် တရုတ်ဘာသာသင် စီးပွားရေး/ဘဏ္ဍာရေးနှင့် အင်္ဂလိပ်ဘာသာသင် IBBA နှစ်မျိုးလုံး ရှိပါသည်။",
         "scholarshipMy": "【ဘွဲ့ကြို လစဉ် NT$6,000・အများဆုံး ၄ နှစ်】လျှောက်လွှာတင်စဉ် တစ်ပါတည်းလျှောက်နိုင်ပြီး ဘွဲ့ကြို လစဉ် NT$6,000 (ကျောင်းလခလျှော့စျေးမပါ) ပေးအပ်သည် (ဆက်ယူရန် GPA 2.44 / 70%+)။",
         "eligReasonMy": "【116 တရားဝင်လမ်းညွှန်ထွက်ပြီ】2027/01/15–03/15 လျှောက်နိုင် · 06/05 မတိုင်မီ ရလဒ်ထွက် · 116 မှစ၍ လျှောက်ကြေး NT$1,350 ပေးရမည်။",
         "timelineMy": "【116-1 တရားဝင်】2027 ဆောင်းဦး：2027/01/15 – 2027/03/15 (116 မှစ၍ လျှောက်လွှာကြေး NT$1,350 ပေးရမည်)။",
-        "offerMy": "ယခင်နှစ်ကိုးကား：06/05 မတိုင်မီ ရလဒ်ကြေညာ၊ ၉ လပိုင်းလယ် ကျောင်းဖွင့်။",
+        "offerMy": "116 တရားဝင်လမ်းညွှန်：2027/06/05 မတိုင်မီ ဝင်ခွင့်ရလဒ်ကြေညာမည် (06/30 မတိုင်မီ)။",
         "releaseSchedule": {
             "deadline": "2027-03-15",
             "releaseDate": "2027-06-05",
-            "releaseLabelZh": "預計 2027/06/05 前放榜（依 115/116 慣例）",
-            "releaseLabelMy": "2027/06/05 မတိုင်မီ ထုတ်ပြန် (ခန့်မှန်း)",
-            "isOfficial": false,
-            "roundNoteZh": "01/15–03/15・06/05前放榜",
-            "roundNoteMy": "01/15–03/15・06/05 ခန့်"
+            "releaseLabelZh": "2027/06/05 前公告錄取結果（116 官方 163 頁簡章）",
+            "releaseLabelMy": "2027/06/05 မတိုင်မီ ဝင်ခွင့်ရလဒ်ထုတ်ပြန်မည် (116 တရားဝင်)",
+            "isOfficial": true,
+            "roundNoteZh": "01/15–03/15・06/05前放榜（116官方）",
+            "roundNoteMy": "01/15–03/15・06/05 မတိုင်မီ (တရားဝင်)"
         }
     },
     {
@@ -3058,31 +3092,31 @@
         ],
         "feeType": "silent",
         "feeLabel": "簡章未列申請費（線上系統申請）",
-        "feeDetail": "國立宜蘭大學外國學生招生簡章全文（32 頁 PDF）未列申請費項目，採國際處線上系統申請（建議送件前確認免費）。",
-        "dateStatus": "clue",
-        "dateBadge": "線索：12/01–01/03（待核）",
-        "timeline2027": "【待核實線索】12/01–1/03（跨 2026–2027）；待 12 月初核對宜蘭大學國際處正式簡章。",
-        "admissionOfferDate": "待 116-1 官方簡章確認。",
+        "feeDetail": "國立宜蘭大學 116 學年度外國學生招生簡章（48 頁官方 PDF）全文未列申請費項目，採國際處線上系統（isa.niu.edu.tw）申請。",
+        "dateStatus": "official_open",
+        "dateBadge": "116 官方 R1：12/01–01/03 報名中",
+        "timeline2027": "【116-1 官方簡章已公告・R1 現正報名中】第一梯次（R1）：2026/12/01 – 2027/01/03（03/22 放榜、03/31 寄發許可）；第二梯次（R2）：2027/04/01 – 2027/04/30（06/15 放榜、06/22 寄發許可）。兩梯放榜皆早於 06/30！",
+        "admissionOfferDate": "R1 放榜 2027/03/22（03/31 寄許可、04/30 確認入學）；R2 放榜 2027/06/15（06/22 寄許可、07/11 確認）。",
         "hasTradeMajor": false,
         "majors": [
             "應用經濟與管理學系",
             "休閒產業與健康促進學系"
         ],
-        "b1Note": "待 116-1 簡章核對門檻。",
+        "b1Note": "【116-1 簡章實核】中文授課學士班門檻 TOCFL A2 以上（B1 遠超標）；財力證明須近 3 個月 USD 3,000 以上（USD 5,000 輕鬆達標）。",
         "tuition": "國立大學外籍生標準。",
         "scholarship": "【外國學生獎勵要點】依「國立宜蘭大學外國學生獎勵要點」提供境外生學雜費減免或成績優良獎助；獲外交部臺灣獎學金者比照本國生收費。",
         "admissionStats": "詳見宜蘭大學國際處公告。",
-        "admissionListUrl": "https://oia.niu.edu.tw/",
-        "portalUrl": "https://oia.niu.edu.tw/",
-        "brochureUrl": "https://oia.niu.edu.tw/",
+        "admissionListUrl": "https://isa.niu.edu.tw/",
+        "portalUrl": "https://isa.niu.edu.tw/",
+        "brochureUrl": "https://isa.niu.edu.tw/var/file/73/1073/img/116-regulations-for-academic.pdf",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E5%AE%9C%E8%98%AD%E5%A4%A7%E5%AD%B8",
         "county": "宜蘭",
-        "eligibility": "tbd",
-        "eligibilityLabel": "資格待確認",
-        "eligibilityReason": "東部低優先國立大學；待核 116-1 秋季正式簡章與商管系門檻。",
-        "historicalEst": "【歷史／線索預估】線索 12/01–1/03；歷年秋季約 12 月～3 月受理",
-        "estWindow": "12–1月（線索）",
-        "isOfficialDate": false,
+        "eligibility": "eligible",
+        "eligibilityLabel": "可申請",
+        "eligibilityReason": "【116 正式簡章已公告・R1 報名中】2026/12/01–2027/01/03（R1 03/22 放榜）與 04/01–04/30（R2 06/15 放榜），中文 A2＋財力 USD 3,000 均遠超標。",
+        "historicalEst": "R1 2026/12/01–2027/01/03｜R2 2027/04/01–04/30（116 官方）",
+        "estWindow": "12/01–01/03（R1 官方）",
+        "isOfficialDate": true,
         "campusPhotos": [
             {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/NIU_Administrative_Building_20250125.jpg/960px-NIU_Administrative_Building_20250125.jpg",
@@ -3114,17 +3148,29 @@
         "type": "public",
         "livingTier": "regional",
         "tuitionSemNtd": 46500,
-        "finProofUsd": 3500,
+        "finProofUsd": 3000,
         "commuteZh": "東部宜蘭市｜經臺北轉乘至臺中約 3 小時",
         "commuteMy": "အရှေ့ပိုင်း Yilan｜တိုင်ပေမှတစ်ဆင့် ထိုင်ကျုံးသို့ ၃ နာရီခန့်",
         "taglineZh": "宜蘭市區國立大學，設有應用經濟與管理學系，環境清幽、生活費低，距臺中較遠列為低優先。",
         "taglineMy": "Yilan မြို့ရှိ အစိုးရတက္ကသိုလ်ဖြစ်ပြီး အသုံးချစီးပွားရေးနှင့်စီမံခန့်ခွဲမှုဌာနရှိကာ နေထိုင်စရိတ်သက်သာသော်လည်း ထိုင်ကျုံးမှ ဝေးပါသည်။",
         "oiaEmail": "oia@niu.edu.tw",
-        "b1NoteMy": "၁၁၆-၁ လမ်းညွှန်စာအုပ်ထွက်ရှိချိန်တွင် ဘာသာစကားသတ်မှတ်ချက် စစ်ဆေးရန်။",
+        "b1NoteMy": "【116-1 တရားဝင်စစ်ပြီး】တရုတ်ဘာသာသင် ဘွဲ့ကြို TOCFL A2+ သာလို (B1 ကျော်လွန်) · ဘဏ်လက်ကျန် USD 3,000+ (3 လအတွင်း)။",
         "scholarshipMy": "【နိုင်ငံခြားကျောင်းသား ဆုချီးမြှင့်ရေး】NIU နိုင်ငံခြားကျောင်းသား ဆုချီးမြှင့်ရေးစည်းမျဉ်းအရ ကျောင်းလခလျှော့စျေးနှင့် ပညာထူးချွန်ဆုများ လျှောက်ထားနိုင်ပါသည်။",
-        "eligReasonMy": "အရှေ့ပိုင်း အရန်အစိုးရတက္ကသိုလ်။ ၁၁၆-၁ ဆောင်းဦးလမ်းညွှန်စာအုပ်ထွက်ရှိချိန်တွင် စစ်ဆေးရန်။",
-        "timelineMy": "【စစ်ဆေးရန် သဲလွန်စ】12/01–01/03 (ယခင်နှစ် ၁၂–၃ လပိုင်း လက်ခံလေ့ရှိ)။",
-        "offerMy": "၁၁၆-၁ တရားဝင်လမ်းညွှန်စာအုပ်တွင် အတည်ပြုရန်။"
+        "eligReasonMy": "【116 တရားဝင်လမ်းညွှန်ထွက်ပြီ · R1 ဖွင့်နေပြီ】R1 12/01–01/03 (03/22 ရလဒ်) နှင့် R2 04/01–04/30 (06/15 ရလဒ်) · TOCFL A2 နှင့် USD 3,000 သာလို။",
+        "timelineMy": "【116-1 တရားဝင် · R1 ဖွင့်နေပြီ】R1: 2026/12/01–2027/01/03 (03/22 ရလဒ်)｜R2: 2027/04/01–04/30 (06/15 ရလဒ်)။",
+        "offerMy": "R1 2027/03/22 ရလဒ်ထွက် (03/31 ဝင်ခွင့်စာ)｜R2 2027/06/15 ရလဒ်ထွက် (06/22 ဝင်ခွင့်စာ)။",
+        "releaseSchedule": {
+            "deadline": "2027-01-03",
+            "releaseDate": "2027-03-22",
+            "releaseLabelZh": "R1 2027/03/22 放榜（03/31 寄許可・116 官方）",
+            "releaseLabelMy": "R1 2027/03/22 ရလဒ်ထုတ်ပြန်မည် (116 တရားဝင်)",
+            "isOfficial": true,
+            "altReleaseDate": "2027-06-15",
+            "altLabelZh": "R2 04/01–04/30 報名・06/15 放榜",
+            "altLabelMy": "R2 04/01–04/30 · 06/15 ရလဒ်",
+            "roundNoteZh": "R1 12/01–01/03（03/22放榜）・R2 04/01–04/30（06/15放榜）",
+            "roundNoteMy": "R1 12/01–01/03 (03/22) · R2 04/01–04/30 (06/15)"
+        }
     },
     {
         "id": "ccu",
@@ -3607,10 +3653,10 @@
         "feeType": "free",
         "feeLabel": "免申請費（官網明文免費）",
         "feeDetail": "國立屏東科技大學國際事務處與外國學生招生簡章明文標註「申請入學費用：免申請費」。",
-        "dateStatus": "unknown",
-        "dateBadge": "待 116-1 簡章公告",
-        "timeline2027": "116-1 秋季一般外國學生簡章尚未公告。",
-        "admissionOfferDate": "待 116-1 官方簡章公告。",
+        "dateStatus": "official_upcoming",
+        "dateBadge": "116 官方：01/01–03/31",
+        "timeline2027": "【116-1 官方簡章已公告】2027/01/01 – 2027/03/31（免申請費）；2027/06/15 公告錄取結果（早於 06/30 居留上限）。",
+        "admissionOfferDate": "2027/06/15 公告 116-1 錄取結果（早於 06/30 居留上限）。",
         "hasTradeMajor": false,
         "majors": [
             "企業管理系",
@@ -3621,20 +3667,20 @@
             "時尚設計與管理系（設計類）",
             "木材科學與設計系（設計類）"
         ],
-        "b1Note": "以農工與管理見長，東南亞外籍生社群龐大；待 116-1 簡章確認中文門檻。",
+        "b1Note": "【116-1 簡章實核】中文授課學士班門檻 TOCFL A2 以上（B1 遠超標）；財力證明 USD 3,000 以上、須附 2 封推薦信、免申請費；設企管／餐旅／時尚設計等系。",
         "tuition": "依 116-1 簡章公告為準。",
         "scholarship": "【大學部大二起可申請】依屏科大外國學生就學獎助學金辦法，大學部自二年級起可依成績申請「學雜費減免」或「免費校內宿舍」（大一首年獎助主要配給碩博士班）。",
         "admissionStats": "詳見屏科大國際事務處未來學生／招生資訊。",
         "admissionListUrl": "https://oia2.npust.edu.tw/zh/future-students/",
         "portalUrl": "https://oia2.npust.edu.tw/zh/future-students/",
-        "brochureUrl": "https://oia2.npust.edu.tw/zh/future-students/",
+        "brochureUrl": "https://oia2.npust.edu.tw/zh/wp-content/uploads/sites/2/2025/11/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E5%B1%8F%E6%9D%B1%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E6%8B%9B%E7%94%9F%E7%B0%A1%E7%AB%A0-%E7%B3%BB%E6%89%80%E9%BB%91%E5%AD%97%E7%89%88.pdf",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E5%B1%8F%E6%9D%B1%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8&query_place_id=ChIJe4DLp7U8bjQR854BeSCy2n8",
-        "eligibility": "tbd",
-        "eligibilityLabel": "資格待確認",
-        "eligibilityReason": "屏東縣大型國立科大（低優先）；待 116-1 外國學生簡章公告後確認申請費與舊制採認。",
-        "historicalEst": "【歷史預估】依歷年秋季外國學生慣例約 1 月～4 月受理",
-        "estWindow": "1–4月（預估）",
-        "isOfficialDate": false,
+        "eligibility": "eligible",
+        "eligibilityLabel": "可申請",
+        "eligibilityReason": "【116 正式簡章已公告】2027/01/01–03/31 報名（免申請費）、06/15 放榜早於 06/30；中文 A2＋財力 USD 3,000 均達標，備齊 2 封推薦信即可送件。",
+        "historicalEst": "2027/01/01 – 2027/03/31（116 官方）",
+        "estWindow": "01/01–03/31（官方）",
+        "isOfficialDate": true,
         "campusPhotos": [
             {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Administration_Hall_%28NPUST%29.jpg/960px-Administration_Hall_%28NPUST%29.jpg",
@@ -3674,17 +3720,26 @@
         "type": "public",
         "livingTier": "regional",
         "tuitionSemNtd": 46500,
-        "finProofUsd": 3500,
+        "finProofUsd": 3000,
         "commuteZh": "南部屏東內埔｜全臺最大國家公園級校園、生活費低",
         "commuteMy": "ဖိန်တုန် Neipu｜ထိုင်ဝမ်အကျယ်ဆုံး ကျောင်းဝင်း၊ နေထိုင်စရိတ်သက်သာ",
         "taglineZh": "全臺面積最大的國立科技大學，東南亞外籍生社群龐大、生活費低廉，設有企業管理系。",
         "taglineMy": "ထိုင်ဝမ်တွင် ကျောင်းဝင်းအကျယ်ဆုံး အစိုးရနည်းပညာတက္ကသိုလ်ဖြစ်ပြီး အရှေ့တောင်အာရှကျောင်းသားများ အလွန်များပြားကာ နေထိုင်စရိတ်သက်သာပါသည်။",
-        "oiaEmail": "oia@mail.npust.edu.tw",
-        "b1NoteMy": "အရှေ့တောင်အာရှ နိုင်ငံခြားကျောင်းသား အသိုင်းအဝိုင်းကြီးမားသည်။ ၁၁၆-၁ လမ်းညွှန်ထွက်လျှင် တရုတ်စာအဆင့် စစ်ဆေးရန်။",
+        "oiaEmail": "international@mail.npust.edu.tw",
+        "b1NoteMy": "【116-1 တရားဝင်စစ်ပြီး】တရုတ်ဘာသာသင် TOCFL A2+ (B1 ကျော်လွန်) · ဘဏ်လက်ကျန် USD 3,000+ · ထောက်ခံစာ ၂ စောင် · လျှောက်ကြေးအခမဲ့။",
         "scholarshipMy": "【ဘွဲ့ကြို ဒုတိယနှစ်မှစတင်လျှောက်နိုင်】ဘွဲ့ကြိုကျောင်းသားများ ဒုတိယနှစ်မှစ၍ ရမှတ်အလိုက် ကျောင်းလခလျှော့စျေး သို့မဟုတ် ကျောင်းအဆောင်အခမဲ့ လျှောက်ထားနိုင်ပါသည် (ပထမနှစ်ဆုသည် Master/PhD အတွက်ဖြစ်သည်)။",
-        "eligReasonMy": "ဖိန်တုန်ရှိ အစိုးရနည်းပညာတက္ကသိုလ် (အရန်)။ ၁၁၆-၁ လမ်းညွှန်ထွက်ရှိချိန်တွင် စစ်ဆေးရန်။",
-        "timelineMy": "၁၁၆-၁ ဆောင်းဦး အထွေထွေနိုင်ငံခြားကျောင်းသား လမ်းညွှန်မကြေညာသေးပါ (ယခင်နှစ် ၁–၄ လပိုင်း)။",
-        "offerMy": "၁၁၆-၁ တရားဝင်လမ်းညွှန်စာအုပ် ကြေညာချက်ကို စောင့်ဆိုင်းရန်။"
+        "eligReasonMy": "【116 တရားဝင်လမ်းညွှန်ထွက်ပြီ】2027/01/01–03/31 လျှောက်နိုင် (အခမဲ့) · 06/15 ရလဒ်ထွက် · TOCFL A2 နှင့် USD 3,000 ပြည့်မီသည်။",
+        "timelineMy": "【116-1 တရားဝင်】2027/01/01 – 2027/03/31 (လျှောက်ကြေးအခမဲ့) · 2027/06/15 ရလဒ်ထုတ်ပြန်မည်။",
+        "offerMy": "2027/06/15 ဝင်ခွင့်ရလဒ်ကြေညာမည် (06/30 မတိုင်မီ)။",
+        "releaseSchedule": {
+            "deadline": "2027-03-31",
+            "releaseDate": "2027-06-15",
+            "releaseLabelZh": "2027/06/15 公告錄取名單（116 官方）",
+            "releaseLabelMy": "2027/06/15 ဝင်ခွင့်ရလဒ်ကြေညာမည် (116 တရားဝင်)",
+            "isOfficial": true,
+            "roundNoteZh": "01/01–03/31（免申請費）・06/15放榜",
+            "roundNoteMy": "01/01–03/31 (အခမဲ့)・06/15 ရလဒ်"
+        }
     },
     {
         "id": "nfu",
@@ -4195,10 +4250,10 @@
         "feeType": "free",
         "feeLabel": "免申請費（官網明文免費）",
         "feeDetail": "依國立中央大學外國學生招生規定，線上申請免收報名費（No application fee required）！",
-        "dateStatus": "unknown",
-        "dateBadge": "待 116-1 簡章公告",
-        "timeline2027": "116-1 一般外國學生秋季簡章尚未公告（勿混用 116 僑港澳單招）。",
-        "admissionOfferDate": "待 116-1 官方簡章公告。",
+        "dateStatus": "official_upcoming",
+        "dateBadge": "116 官方：01/01–03/15",
+        "timeline2027": "【116-1 官方時程已確認】2027/01/01 – 2027/03/15 開放外國學生線上申請（免申請費）；各系詳細簡章請同步留意國際處公告。",
+        "admissionOfferDate": "預計 2027 年 5 月中旬公告錄取結果（依中字輩歷年慣例，確切日以 116 簡章為準）。",
         "hasTradeMajor": false,
         "majors": [
             "企業管理學系",
@@ -4211,15 +4266,15 @@
         "scholarship": "【中央外國學生獎學金】設有新生與在校生外國學生獎學金（依入學審查與學業表現核給學雜費減免或助學金，詳見當年度簡章），亦可申請政府臺灣獎學金。",
         "admissionStats": "詳見中央大學招生資訊網與國際事務處。",
         "admissionListUrl": "https://admission.ncu.edu.tw/",
-        "portalUrl": "https://admission.ncu.edu.tw/",
-        "brochureUrl": "https://www.ncu.edu.tw/",
+        "portalUrl": "https://oia.ncu.edu.tw/",
+        "brochureUrl": "https://oia.ncu.edu.tw/",
         "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8&query_place_id=ChIJy02Q7MEjaDQRVuRcRdQpwc0",
         "eligibility": "tbd",
         "eligibilityLabel": "資格待確認",
-        "eligibilityReason": "桃園市中字輩名校；待 116-1 一般外國學生簡章公告後確認申請費、管理學院門檻與舊制採認。",
-        "historicalEst": "【歷史預估】依中字輩歷年秋季慣例約 1 月～3 月受理",
-        "estWindow": "1–3月（預估）",
-        "isOfficialDate": false,
+        "eligibilityReason": "【116 官方申請期已確認】2027/01/01–03/15 線上申請且免申請費；桃園中字輩研究型名校，送件前請核對 116 管理學院語言門檻與緬甸舊制採認。",
+        "historicalEst": "2027/01/01 – 2027/03/15（116 官方）",
+        "estWindow": "01/01–03/15（官方）",
+        "isOfficialDate": true,
         "campusPhotos": [
             {
                 "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8_%E6%A0%A1%E9%96%80_-_panoramio.jpg/960px-%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8_%E6%A0%A1%E9%96%80_-_panoramio.jpg",
@@ -4251,9 +4306,18 @@
         "oiaEmail": "intladms@ncu.edu.tw",
         "b1NoteMy": "AACSB အသိအမှတ်ပြု စီမံခန့်ခွဲမှုမဟာဌာနဖြစ်သည်။ ၁၁၆-၁ လမ်းညွှန်ထွက်လျှင် တရုတ်/အင်္ဂလိပ်စာ သတ်မှတ်ချက် စစ်ဆေးရန်။",
         "scholarshipMy": "【NCU နိုင်ငံခြားကျောင်းသား ပညာသင်ဆု】ကျောင်းသားသစ်နှင့် ကျောင်းတက်စဉ် ကျောင်းလခလျှော့စျေး သို့မဟုတ် ထောက်ပံ့ကြေး လျှောက်ထားနိုင်ပါသည်။",
-        "eligReasonMy": "ထောင်ယွမ် ထိပ်တန်းအစိုးရတက္ကသိုလ်။ ၁၁၆-၁ အထွေထွေနိုင်ငံခြားကျောင်းသား လမ်းညွှန်စာအုပ်ထွက်ရှိချိန်တွင် စစ်ဆေးရန်။",
-        "timelineMy": "၁၁၆-၁ အထွေထွေနိုင်ငံခြားကျောင်းသား လမ်းညွှန်မကြေညာသေးပါ (ယခင်နှစ် ၁–၃ လပိုင်း)။",
-        "offerMy": "၁၁၆-၁ တရားဝင်လမ်းညွှန်စာအုပ် ကြေညာချက်ကို စောင့်ဆိုင်းရန်။"
+        "eligReasonMy": "【116 တရားဝင်လျှောက်လွှာရက် အတည်ပြုပြီး】2027/01/01–03/15 အွန်လိုင်းလျှောက်နိုင်ပြီး လျှောက်ကြေးအခမဲ့။ ဘာသာစကားသတ်မှတ်ချက်ကို လမ်းညွှန်တွင် စစ်ဆေးရန်။",
+        "timelineMy": "【116-1 တရားဝင်】2027/01/01 – 2027/03/15 အွန်လိုင်းလျှောက်လွှာဖွင့်မည် (လျှောက်ကြေးအခမဲ့)။",
+        "offerMy": "2027 မေလလယ်ခန့် ဝင်ခွင့်ရလဒ်ကြေညာလေ့ရှိသည် (116 လမ်းညွှန်တွင် အတည်ပြုရန်)။",
+        "releaseSchedule": {
+            "deadline": "2027-03-15",
+            "releaseDate": "2027-05-15",
+            "releaseLabelZh": "預計 2027 年 5 月中旬放榜（歷年慣例參考）",
+            "releaseLabelMy": "2027 မေလလယ်ခန့် ရလဒ်ထွက် (ခန့်မှန်း)",
+            "isOfficial": false,
+            "roundNoteZh": "01/01–03/15（官方・免申請費）",
+            "roundNoteMy": "01/01–03/15 (တရားဝင်・အခမဲ့)"
+        }
     },
     {
         "id": "nycu",
@@ -12057,7 +12121,7 @@
         springB1Chip: (cd) => `🎓 12/04 取得正式 B1（${cd}）`,
         springB1DoneChip: "✓ TOCFL B1 證書已上傳備妥",
         springB1ReadyChip: "🎓 TOCFL B1 已開放領證・請勾選上傳",
-        springNoteHtml: "💡 <strong>為何看春季班？</strong>2027 年 2 月完成大學註冊即可於 2027/06/30 兩年大限前境內換成大學居留證（免出境）。送件前請用各校「資格與寄信」內建的一鍵雙語信，確認<strong>緬甸舊制會考＋兩年大學（TECO 驗證）</strong>於 115-2 春季班之採認。",
+        springNoteHtml: "💡 <strong>為何看春季班？</strong>2027 年 2 月完成大學註冊即可於 2027/06/30 兩年大限前境內換成大學居留證（免出境）。送件前建議寄信向各校國際處確認<strong>緬甸舊制會考＋兩年大學（TECO 驗證）</strong>於 115-2 春季班之採認。",
         springHotChips: [
           { id: "cyut", label: "朝陽 12/19（母校）" },
           { id: "dyu", label: "大葉 12/18（彰化近臺中）" },
@@ -12102,7 +12166,7 @@
         ],
         filterMyanmar116: (n) => `📜 116明文採認緬甸舊制 (${n})`,
         myanmarExplicitBadge: "📜 116明文採認緬甸舊制",
-        fallMoeLegalHtml: `📜 <strong>重大法源確認（教育部 115/08/21 臺教文（五）字第 1152503085 號函，116 學年度起適用）：</strong>公文明確涵蓋一般「<strong>舊制緬文學校</strong>」（不限僑校），持舊制緬十會考＋當地正規公立大學（如緬甸高教司直屬實兌大學、達貢大學）<strong>大二以上肄業證明</strong>並經駐外驗證，經招委會審議即具<strong>正規大一報考資格（免加修 12 學分）</strong>。<div class="mt-2 flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900">116 簡章已白紙黑字寫入：</span><button type="button" onclick="openSchoolChoice('ncku')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">成大 12/11–03/03</button><button type="button" onclick="openSchoolChoice('ncnu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">暨南 12/28（免費）</button><button type="button" onclick="openSchoolChoice('nchu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">中興 01/15</button><button type="button" onclick="openSchoolChoice('thu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">東海 01/27（免費）</button><a href="https://163.22.232.84/front/News/news.php?ID=bmt1dF9pbyZOZXdz&Sn=904" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 font-bold text-[11px] ml-1">教育部公文轉知原文 ↗</a></div>`,
+        fallMoeLegalHtml: `📜 <strong>重大法源確認（教育部 115/08/21 臺教文（五）字第 1152503085 號函，116 學年度起適用）：</strong>公文明確涵蓋一般「<strong>舊制緬文學校</strong>」（不限僑校），持舊制緬十會考＋當地正規公立大學（如緬甸高教司直屬實兌大學、達貢大學）<strong>大二以上肄業證明</strong>並經駐外驗證，經招委會審議即具<strong>正規大一報考資格（免加修 12 學分）</strong>。<div class="mt-2 flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900">116 簡章已白紙黑字寫入：</span><button type="button" onclick="openSchoolChoice('ncku')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">成大 12/11–03/03</button><button type="button" onclick="openSchoolChoice('ncnu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">暨南 12/28（免費）</button><button type="button" onclick="openSchoolChoice('ntub')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">北商大 01/06（免費）</button><button type="button" onclick="openSchoolChoice('nchu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">中興 01/15</button><button type="button" onclick="openSchoolChoice('thu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">東海 01/27（免費）</button><a href="https://163.22.232.84/front/News/news.php?ID=bmt1dF9pbyZOZXdz&Sn=904" target="_blank" rel="noopener noreferrer" class="underline text-indigo-700 font-bold text-[11px] ml-1">教育部公文轉知原文 ↗</a></div>`,
         filterTracked: (n) => `📌 申請進度中 (${n})`,
         appStatusLabel: "申請進度：",
         appStatuses: {
@@ -12193,7 +12257,7 @@
         choice1Fee: "費用：",
         choice2Kicker: "選擇 2 · 分類圖卡瀏覽",
         choice2Title: "介紹這個學校",
-        choice2Desc: "進入 7 大分類圖卡大廳，逐項查看可申請科系與中文門檻、地理位置、真實校園照片、學費預算、官方榜單與詢問信。",
+        choice2Desc: "進入 6 大分類圖卡大廳，逐項查看可申請科系與中文門檻、地理位置、真實校園照片、學費預算、官方榜單與申請時程。",
         step3Subtitle: "點選下方任一張圖卡，進入該項目的專屬畫面",
         brochureBtn: "官方簡章／招生頁 ↗",
         openTile: "點開圖卡 →",
@@ -12359,6 +12423,9 @@
         pocketBtnAdd: "📥 放進已申請口袋",
         pocketBtnIn: "🎒 已在口袋 ✓",
         pocketTakeOut: "取出",
+        pocketAddCalBtn: "📅 加日曆",
+        pocketAddCalTitle: "一鍵匯入 Google 日曆提醒",
+        swipeBackLabel: "返回上一頁",
         pocketPromoteApplied: "改已送件 📤",
         pocketCollapsedBanner: (n) => `🎒 已有 ${n} 所已申請／已錄取學校收進左側「已申請口袋」`,
         pocketCollapsedOpenBtn: "打開左側口袋",
@@ -12442,7 +12509,7 @@
         ],
         filterMyanmar116: (n) => `📜 မြန်မာစနစ်ဟောင်း တရားဝင်လက်ခံ (${n})`,
         myanmarExplicitBadge: "📜 မြန်မာစနစ်ဟောင်း တရားဝင်လက်ခံ",
-        fallMoeLegalHtml: `📜 <strong>တရားဝင်အတည်ပြုချက် (ထိုင်ဝမ်ပညာရေးဝန်ကြီးဌာန စာအမှတ် 1152503085 · 116-1 မှစတင်)：</strong>မြန်မာစနစ်ဟောင်း ၁၀ တန်း + မြန်မာအစိုးရတက္ကသိုလ် ၂ နှစ်ပြီးဆုံးကြောင်း စာရွက်စာတမ်း (TECO အတည်ပြုပြီး) ဖြင့် <strong>ဘွဲ့ကြို ပထမနှစ် တိုက်ရိုက်လျှောက်ထားနိုင်သည် (ခရက်ဒစ်အပိုယူရန်မလို)</strong>。<div class="mt-2 flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900">116 လမ်းညွှန်တွင် အတိအလင်းထည့်သွင်းပြီး：</span><button type="button" onclick="openSchoolChoice('ncku')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCKU 12/11–03/03</button><button type="button" onclick="openSchoolChoice('ncnu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCNU 12/28 (အခမဲ့)</button><button type="button" onclick="openSchoolChoice('nchu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCHU 01/15</button><button type="button" onclick="openSchoolChoice('thu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">THU 01/27 (အခမဲ့)</button></div>`,
+        fallMoeLegalHtml: `📜 <strong>တရားဝင်အတည်ပြုချက် (ထိုင်ဝမ်ပညာရေးဝန်ကြီးဌာန စာအမှတ် 1152503085 · 116-1 မှစတင်)：</strong>မြန်မာစနစ်ဟောင်း ၁၀ တန်း + မြန်မာအစိုးရတက္ကသိုလ် ၂ နှစ်ပြီးဆုံးကြောင်း စာရွက်စာတမ်း (TECO အတည်ပြုပြီး) ဖြင့် <strong>ဘွဲ့ကြို ပထမနှစ် တိုက်ရိုက်လျှောက်ထားနိုင်သည် (ခရက်ဒစ်အပိုယူရန်မလို)</strong>。<div class="mt-2 flex flex-wrap items-center gap-1.5"><span class="font-bold text-indigo-900">116 လမ်းညွှန်တွင် အတိအလင်းထည့်သွင်းပြီး：</span><button type="button" onclick="openSchoolChoice('ncku')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCKU 12/11–03/03</button><button type="button" onclick="openSchoolChoice('ncnu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCNU 12/28 (အခမဲ့)</button><button type="button" onclick="openSchoolChoice('ntub')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NTUB 01/06 (အခမဲ့)</button><button type="button" onclick="openSchoolChoice('nchu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">NCHU 01/15</button><button type="button" onclick="openSchoolChoice('thu')" class="px-2 py-0.5 rounded-full bg-white border border-indigo-200 hover:bg-indigo-600 hover:text-white text-[11px] font-extrabold text-indigo-800 transition">THU 01/27 (အခမဲ့)</button></div>`,
         filterTracked: (n) => `📌 လျှောက်ထားဆဲ (${n})`,
         appStatusLabel: "လျှောက်ထားမှုအခြေအနေ：",
         appStatuses: {
@@ -12533,7 +12600,7 @@
         choice1Fee: "လျှောက်လွှာကြေး：",
         choice2Kicker: "ရွေးချယ်မှု ၂ · အသေးစိတ်လေ့လာရန်",
         choice2Title: "ဤကျောင်းအကြောင်း အသေးစိတ်ကြည့်မည်",
-        choice2Desc: "ဘာသာရပ်နှင့် တရုတ်စာအဆင့်၊ တည်နေရာနှင့် ဘတ်စ်ကားလမ်းကြောင်း၊ ကျောင်းဓာတ်ပုံအစစ်၊ ကျောင်းလခနှင့် ဘတ်ဂျက်တွက်ချက်မှု၊ ဝင်ခွင့်စာရင်းနှင့် မေးမြန်းစာတို့ကို ကြည့်ရှုမည်။",
+        choice2Desc: "ဘာသာရပ်နှင့် တရုတ်စာအဆင့်၊ တည်နေရာနှင့် ဘတ်စ်ကားလမ်းကြောင်း၊ ကျောင်းဓာတ်ပုံအစစ်၊ ကျောင်းလခနှင့် ဘတ်ဂျက်တွက်ချက်မှု၊ ဝင်ခွင့်စာရင်းနှင့် လျှောက်လွှာအချိန်ဇယားတို့ကို ကြည့်ရှုမည်။",
         step3Subtitle: "အောက်ပါကတ်တစ်ခုချင်းစီကို နှိပ်၍ အသေးစိတ်ကြည့်ရှုနိုင်ပါသည်",
         brochureBtn: "တရားဝင်လမ်းညွှန်စာအုပ် ↗",
         openTile: "ဖွင့်ကြည့်ရန် →",
@@ -12699,6 +12766,9 @@
         pocketBtnAdd: "📥 အိတ်ထဲထည့်ရန်",
         pocketBtnIn: "🎒 အိတ်ထဲရှိ ✓",
         pocketTakeOut: "ထုတ်မည်",
+        pocketAddCalBtn: "📅 ပြက္ခဒိန်",
+        pocketAddCalTitle: "Google Calendar သတိပေးချက်ထည့်ရန်",
+        swipeBackLabel: "အရှေ့စာမျက်နှာသို့",
         pocketPromoteApplied: "တင်ပြီး 📤",
         pocketCollapsedBanner: (n) => `🎒 လျှောက်ပြီး/ဝင်ခွင့်ရပြီး ${n} ကျောင်းကို ဘယ်ဘက်အိတ်ထဲ သိမ်းထားသည်`,
         pocketCollapsedOpenBtn: "အိတ်ဖွင့်ကြည့်ရန်",
@@ -13082,12 +13152,7 @@
       state.searchQuery = "";
       state.photoSlideIdx = 0;
       try { localStorage.setItem("tw_uni_term_v1", newTerm); } catch (e) {}
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("term", newTerm);
-        url.searchParams.delete("view");
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {}
+      syncAppHistory(false);
       renderApp();
       if (!document.getElementById("quickApplyModal").classList.contains("hidden")) openQuickApplyModal();
       if (!document.getElementById("wishlistModal").classList.contains("hidden")) openWishlistModal();
@@ -13832,7 +13897,8 @@
             "ncue",
             "ncku",
             "nqu",
-            "wzu"
+            "wzu",
+            "niu"
         ]
     },
     {
@@ -13852,7 +13918,6 @@
             "yuntech",
             "nuu",
             "nkust",
-            "niu",
             "nutn",
             "ctust",
             "tcu",
@@ -13863,9 +13928,9 @@
     {
         "key": "wave3",
         "titleZh": "1 月 – 3 月｜春季主力申請期（歷年參考／預估）",
-        "subtitleZh": "多數國立與精選私立主力梯次（含淡江 01/05、中興 01/15、政大 R2 01/19、東海免費 01/27、中正、臺科大、東華、高大等官方日期）",
+        "subtitleZh": "多數國立與精選私立主力梯次（含中央 01/01 免費、屏科大 01/01 免費、淡江 01/05、北商大 01/06 免費明文、中興 01/15、政大 R2 01/19、東海免費 01/27、中正、臺科大、東華、高大等官方日期）",
         "titleMy": "ဇန်နဝါရီ – မတ်လ｜အဓိက လျှောက်လွှာရာသီ (ခန့်မှန်း)",
-        "subtitleMy": "အဓိက လျှောက်လွှာရာသီ (TKU 01/05 · NCHU 01/15 · NCCU R2 01/19 · THU 01/27 အခမဲ့ · CCU · NTUST · NDHU · NUK)",
+        "subtitleMy": "အဓိက လျှောက်လွှာရာသီ (NCU/NPUST 01/01 အခမဲ့ · TKU 01/05 · NTUB 01/06 အခမဲ့ · NCHU 01/15 · NCCU R2 01/19 · THU 01/27 အခမဲ့ · CCU · NTUST · NDHU · NUK)",
         "headerBg": "bg-indigo-600",
         "pillBg": "bg-indigo-50 text-indigo-700 border-indigo-200",
         "ids": [
@@ -13956,6 +14021,10 @@
       ],
       ntut:  [{ r: 1, label: "",   open: "2026-12-01", close: "2027-03-10", release: "2027-04-26" }],
       ntu:   [{ r: 2, label: "R2", open: "2026-12-01", close: "2027-01-28", release: "2027-04-15", estRel: true }],
+      niu:   [
+        { r: 1, label: "R1", open: "2026-12-01", close: "2027-01-03", release: "2027-03-22" },
+        { r: 2, label: "R2", open: "2027-04-01", close: "2027-04-30", release: "2027-06-15" }
+      ],
       ncue:  [
         { r: 1, label: "R1", open: "2026-12-07", close: "2027-03-05", release: "2027-05-21" },
         { r: 2, label: "R2", open: "2027-05-03", close: "2027-06-16", release: "2027-07-23" }
@@ -13975,14 +14044,17 @@
       ctust: [{ r: 1, label: "",   open: "2026-12-30", close: "2027-07-07", release: "2027-08-05" }],
       ccu:   [{ r: 1, label: "",   open: "2027-01-01", close: "2027-03-31", release: "2027-05-31" }],
       ntust: [{ r: 1, label: "",   open: "2027-01-01", close: "2027-03-09", release: "2027-05-26" }],
+      ncu:   [{ r: 1, label: "",   open: "2027-01-01", close: "2027-03-15", release: "2027-05-15", estRel: true }],
+      npust: [{ r: 1, label: "",   open: "2027-01-01", close: "2027-03-31", release: "2027-06-15" }],
       stust: [
         { r: 1, label: "R1", open: "2027-01-01", close: "2027-03-10", release: "2027-04-10" },
         { r: 2, label: "R2", open: "2027-03-11", close: "2027-05-15", release: "2027-06-15" }
       ],
       tku:   [{ r: 1, label: "R1", open: "2027-01-05", close: "2027-02-19", release: "2027-03-25" }],
+      ntub:  [{ r: 1, label: "",   open: "2027-01-06", close: "2027-05-01", release: "2027-06-08" }],
       ntnu:  [{ r: 2, label: "二階學士", open: "2027-01-11", close: "2027-03-02", release: "2027-04-30", estRel: true }],
       nchu:  [{ r: 1, label: "",   open: "2027-01-15", close: "2027-03-20", release: "2027-05-31" }],
-      nsysu: [{ r: 1, label: "",   open: "2027-01-15", close: "2027-03-15", release: "2027-06-05", estRel: true }],
+      nsysu: [{ r: 1, label: "",   open: "2027-01-15", close: "2027-03-15", release: "2027-06-05" }],
       nccu:  [{ r: 2, label: "R2", open: "2027-01-19", close: "2027-03-04", release: "2027-05-15", estRel: true }],
       ndhu:  [
         { r: 1, label: "R1", open: "2027-01-25", close: "2027-03-10", release: "2027-05-10" },
@@ -14342,17 +14414,58 @@ Best regards,
     }
 
     // =========================================================================
-    // 5. NAVIGATION & INTERACTION ACTIONS
+    // 5. NAVIGATION & INTERACTION ACTIONS (with SPA History + iOS Swipe-Back)
     // =========================================================================
+    let _appNavDepth = 0;
+    let _isRestoringHistory = false;
+
+    function buildAppHistorySnapshot() {
+      return {
+        appNav: true,
+        depth: _appNavDepth,
+        step: state.step,
+        selectedSchoolId: state.selectedSchoolId,
+        selectedCardId: state.selectedCardId,
+        term: state.term
+      };
+    }
+
+    function syncAppHistory(push = true) {
+      if (_isRestoringHistory) return;
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("term", state.term);
+        if (state.step === "timeline") url.searchParams.set("view", "timeline");
+        else url.searchParams.delete("view");
+        if (push) {
+          _appNavDepth += 1;
+          window.history.pushState(buildAppHistorySnapshot(), "", url.toString());
+        } else {
+          window.history.replaceState(buildAppHistorySnapshot(), "", url.toString());
+        }
+      } catch (e) {}
+    }
+
+    function navigateBackOneStep() {
+      if (state.step === 1) return;
+      if (_appNavDepth > 0) {
+        try {
+          window.history.back();
+          return;
+        } catch (e) {}
+      }
+      if (state.step === "timeline") goHome();
+      else if (state.step === 4) openSchoolHub(state.selectedSchoolId);
+      else if (state.step === 3) openSchoolChoice(state.selectedSchoolId);
+      else if (state.step === 2) goHome();
+    }
+
     function goHome() {
+      const wasSubpage = state.step !== 1;
       state.step = 1;
       state.selectedSchoolId = null;
       state.selectedCardId = null;
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("view");
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {}
+      syncAppHistory(wasSubpage);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -14362,6 +14475,7 @@ Best regards,
       state.selectedCardId = null;
       state.photoSlideIdx = 0;
       state.step = 2;
+      syncAppHistory(true);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -14371,14 +14485,18 @@ Best regards,
       state.selectedCardId = null;
       state.photoSlideIdx = 0;
       state.step = 3;
+      syncAppHistory(true);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function openCardDetail(cardId) {
+      if (cardId === "eligibility") cardId = "majors";
+      const isNewStep = state.step !== 4;
       state.selectedCardId = cardId;
       if (cardId === "photos") state.photoSlideIdx = 0;
       state.step = 4;
+      syncAppHistory(isNewStep);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -14764,6 +14882,48 @@ Best regards,
       if (ov && !ov.classList.contains("hidden")) renderAppliedPocketDrawer();
     }
 
+    function buildPocketCalendarUrl(e) {
+      const anchor = state.decisionAnchor;
+      const termZh = e.term === "spring" ? "2027春季班" : "2027秋季班";
+      const linkNote = e.u.admissionListUrl || e.u.portalUrl || e.u.brochureUrl || "";
+      if (e.isAnchor || (e.status === "admitted" && e.regDate)) {
+        const iso = (e.regDate || anchor.date || "2027-02-22").replace(/-/g, "");
+        return buildGoogleCalendarUrl(
+          `【註冊報到】${e.u.name}（${termZh}）`,
+          iso,
+          `${e.regLabel || "錄取生註冊報到提醒"}｜基準日：${anchor.label} ${anchor.date}｜查詢網址：${linkNote}`
+        );
+      }
+      if (e.releaseDate) {
+        const iso = e.releaseDate.replace(/-/g, "");
+        return buildGoogleCalendarUrl(
+          `【放榜提醒】${e.u.name}（${termZh}）`,
+          iso,
+          `${e.releaseLabel || e.u.admissionOfferDate || "放榜查詢"}｜基準註冊日：${anchor.label} ${anchor.date}｜查榜網址：${linkNote}`
+        );
+      }
+      if (e.deadline) {
+        const iso = e.deadline.replace(/-/g, "");
+        return buildGoogleCalendarUrl(
+          `【報名／放榜追蹤】${e.u.name}（${termZh}）`,
+          iso,
+          `報名截止 ${e.deadline}（放榜日待公告，請留意信箱與官網）｜查詢網址：${linkNote}`
+        );
+      }
+      const calMap = e.term === "spring" ? SCHOOL_CALENDAR_EVENTS_SPRING : SCHOOL_CALENDAR_EVENTS_FALL;
+      const evt = calMap && calMap[e.u.id];
+      if (evt && evt.date) {
+        return buildGoogleCalendarUrl(evt.title, evt.date, evt.details || linkNote);
+      }
+      const fallback = new Date(Date.now() + 14 * 86400000);
+      const ymd = `${fallback.getFullYear()}${String(fallback.getMonth() + 1).padStart(2, "0")}${String(fallback.getDate()).padStart(2, "0")}`;
+      return buildGoogleCalendarUrl(
+        `【放榜追蹤】${e.u.name}（${termZh}）`,
+        ymd,
+        `查詢申請與放榜進度｜查詢網址：${linkNote}`
+      );
+    }
+
     function renderAppliedPocketDrawer() {
       const body = document.getElementById("appliedPocketBody");
       const openTlBtn = document.getElementById("pocketOpenTimelineBtn");
@@ -14793,6 +14953,7 @@ Best regards,
           relPill += isMy() ? ` (နောက် ${diff}ရက်)` : ` (晚${diff}天)`;
           relCls = "bg-orange-100 text-orange-800";
         }
+        const calUrl = buildPocketCalendarUrl(e);
         return `
           <div class="p-3 rounded-2xl border ${e.isAnchor ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white'} shadow-2xs space-y-2">
             <div class="flex items-start justify-between gap-2">
@@ -14801,9 +14962,6 @@ Best regards,
                   <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${e.term === 'spring' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-700'}">${escHtml(termTag)}</span>
                   <span class="font-extrabold text-xs sm:text-sm text-slate-900 group-hover:text-indigo-700 truncate">${escHtml(schoolName(e.u))}</span>
                 </div>
-                <div class="mt-1.5 flex flex-wrap items-center gap-1">
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${relCls}">${escHtml(relPill)}</span>
-                </div>
               </button>
               <button type="button" onclick="removeFromPocket('${e.term}', '${e.u.id}')"
                       title="${escHtml(t().pocketTakeOut)}"
@@ -14811,14 +14969,22 @@ Best regards,
                 ${escHtml(t().pocketTakeOut)}
               </button>
             </div>
-            ${showPromote ? `
-              <div class="flex justify-end">
-                <button type="button" onclick="pocketMarkApplied('${e.term}', '${e.u.id}')"
-                        class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold transition">
-                  ${escHtml(t().pocketPromoteApplied)}
-                </button>
+            <div class="flex items-center justify-between gap-1.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${relCls}">${escHtml(relPill)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <a href="${calUrl}" target="_blank" rel="noopener noreferrer"
+                   title="${escHtml(t().pocketAddCalTitle)}"
+                   class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 text-[10px] font-extrabold transition">
+                  ${escHtml(t().pocketAddCalBtn)}
+                </a>
+                ${showPromote ? `
+                  <button type="button" onclick="pocketMarkApplied('${e.term}', '${e.u.id}')"
+                          class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-bold transition">
+                    ${escHtml(t().pocketPromoteApplied)}
+                  </button>
+                ` : ""}
               </div>
-            ` : ""}
+            </div>
           </div>
         `;
       };
@@ -15651,7 +15817,7 @@ Best regards,
       return `
         <div class="anim-step max-w-4xl mx-auto">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
-            <button type="button" onclick="goHome()"
+            <button type="button" onclick="navigateBackOneStep()"
                     class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 shadow-2xs transition">
               <span>←</span><span>${escHtml(t().backCalendar)}</span>
             </button>
@@ -15773,7 +15939,7 @@ Best regards,
 
               <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 text-lg">
-                  <span>📚</span><span>📍</span><span>📸</span><span>💰</span><span>📊</span><span>✅</span>
+                  <span>📚</span><span>📍</span><span>📸</span><span>💰</span><span>📊</span><span>📅</span>
                 </div>
                 <span class="w-11 h-11 shrink-0 rounded-full bg-slate-900 text-white font-black text-lg flex items-center justify-center group-hover:bg-indigo-600 group-hover:translate-x-1 transition">→</span>
               </div>
@@ -15847,16 +16013,6 @@ Best regards,
           tag: hasOfficialList ? (isMy() ? "တရားဝင်ဂရပ်" : "官方圓餅圖") : (isMy() ? "ဝင်ခွင့်စာရင်း" : "官方榜單")
         },
         {
-          id: "eligibility",
-          icon: "✅",
-          accent: "bg-emerald-50 text-emerald-600 border-emerald-100",
-          title: t().cards.eligibility.title,
-          summary: isMy()
-            ? `အခြေအနေ：${eff.label} · စာရွက်စစ်ဆေးစာရင်း + OIA အီးမေးလ်နမူနာ`
-            : `目前判定：${eff.label} · 補件檢核表＋一鍵複製國際處詢問信`,
-          tag: eff.label
-        },
-        {
           id: "timeline",
           icon: "📅",
           accent: "bg-rose-50 text-rose-600 border-rose-100",
@@ -15872,7 +16028,7 @@ Best regards,
         <div class="anim-step">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="openSchoolChoice('${u.id}')"
+              <button type="button" onclick="navigateBackOneStep()"
                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-700 transition">
                 <span>←</span><span>${escHtml(t().backPrev)}</span>
               </button>
@@ -15942,21 +16098,21 @@ Best regards,
 
     // STEP 4: Focused Single-Card Detail Screen (STRICTLY CURRENT SCHOOL & CURRENT TOPIC ONLY)
     function renderStep4(u, cardId) {
-      const tabOrder = ["majors", "location", "photos", "scholarship", "admission", "eligibility", "timeline"];
+      if (cardId === "eligibility") cardId = "majors";
+      const tabOrder = ["majors", "location", "photos", "scholarship", "admission", "timeline"];
       let innerHtml = "";
       if (cardId === "majors") innerHtml = renderCardMajors(u);
       else if (cardId === "location") innerHtml = renderCardLocation(u);
       else if (cardId === "photos") innerHtml = renderCardPhotos(u);
       else if (cardId === "scholarship") innerHtml = renderCardScholarship(u);
       else if (cardId === "admission") innerHtml = renderCardAdmission(u);
-      else if (cardId === "eligibility") innerHtml = renderCardEligibility(u);
       else if (cardId === "timeline") innerHtml = renderCardTimeline(u);
 
       return `
         <div class="anim-step">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <div class="flex items-center gap-2">
-              <button type="button" onclick="openSchoolHub('${u.id}')"
+              <button type="button" onclick="navigateBackOneStep()"
                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-slate-300 text-xs font-bold text-slate-800 shadow-2xs transition">
                 <span>←</span><span>${escHtml(t().backHub(schoolShortName(u)))}</span>
               </button>
@@ -16119,7 +16275,7 @@ Best regards,
           </div>
 
           <div class="p-6 space-y-4">
-            <div class="relative w-full h-[260px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 flex items-center justify-center">
+            <div data-no-swipe-back="1" class="relative w-full h-[260px] sm:h-[420px] rounded-2xl overflow-hidden bg-slate-900 border border-slate-200 flex items-center justify-center">
               <img src="${cur.url}" alt="${escHtml(translatePhotoCaption(cur.caption, u))}"
                    referrerpolicy="no-referrer"
                    onerror="handlePhotoError(this)"
@@ -16779,11 +16935,7 @@ Best regards,
     function openDecisionTimeline() {
       state.step = "timeline";
       state.timelineEditKey = null;
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("view", "timeline");
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {}
+      syncAppHistory(true);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -16797,12 +16949,7 @@ Best regards,
       state.selectedCardId = null;
       state.photoSlideIdx = 0;
       state.step = 2;
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.delete("view");
-        url.searchParams.set("term", state.term);
-        window.history.replaceState({}, "", url.toString());
-      } catch (e) {}
+      syncAppHistory(true);
       renderApp();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -17598,6 +17745,126 @@ Best regards,
       btn.classList.toggle("translate-y-2", !show);
     }, { passive: true });
 
+    // Browser History popstate (makes iOS Safari native left-edge swipe return 1 step!)
+    window.addEventListener("popstate", (ev) => {
+      _isRestoringHistory = true;
+      try {
+        const st = ev.state;
+        if (st && st.appNav) {
+          _appNavDepth = Math.max(0, Number(st.depth) || 0);
+          if (st.term === "spring" || st.term === "fall") state.term = st.term;
+          state.step = st.step || 1;
+          state.selectedSchoolId = st.selectedSchoolId || null;
+          state.selectedCardId = st.selectedCardId === "eligibility" ? "majors" : (st.selectedCardId || null);
+        } else {
+          _appNavDepth = 0;
+          state.step = 1;
+          state.selectedSchoolId = null;
+          state.selectedCardId = null;
+        }
+        renderApp();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      } finally {
+        _isRestoringHistory = false;
+      }
+    });
+
+    // In-page Mobile / iOS Touch Swipe-Back (supports deliberate swipe-left & swipe-right)
+    (function setupMobileSwipeBack() {
+      let sx = 0, sy = 0, stime = 0, tracking = false, swipeDir = 0;
+      const pill = () => document.getElementById("swipeBackPill");
+      const pillText = () => document.getElementById("swipeBackPillText");
+
+      function isAnyOverlayOpen() {
+        return ["appliedPocketOverlay", "checklistModal", "quickApplyModal", "wishlistModal"].some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains("hidden");
+        });
+      }
+
+      function hasBlockedAncestor(target) {
+        let el = target;
+        while (el && el !== document.body) {
+          if (el.nodeType === 1) {
+            const tag = el.tagName;
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "IFRAME") return true;
+            if (el.hasAttribute && el.hasAttribute("data-no-swipe-back")) return true;
+            if (el.classList && el.classList.contains("overflow-x-auto") && el.scrollWidth > el.clientWidth + 4) return true;
+          }
+          el = el.parentElement;
+        }
+        return false;
+      }
+
+      function hidePill() {
+        const p = pill();
+        if (p) {
+          p.style.opacity = "0";
+          p.style.transform = "translateY(-50%) scale(0.92)";
+        }
+      }
+
+      document.addEventListener("touchstart", (e) => {
+        tracking = false;
+        swipeDir = 0;
+        if (state.step === 1 || isAnyOverlayOpen()) return;
+        if (!e.touches || e.touches.length !== 1) return;
+        const touch = e.touches[0];
+        // Leave leftmost 22px for iOS Safari native edge-swipe (handled via popstate without double-firing)
+        if (touch.clientX < 22) return;
+        if (hasBlockedAncestor(e.target)) return;
+        sx = touch.clientX;
+        sy = touch.clientY;
+        stime = Date.now();
+        tracking = true;
+      }, { passive: true });
+
+      document.addEventListener("touchmove", (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - sx;
+        const dy = e.touches[0].clientY - sy;
+        if (Math.abs(dy) > 55 && Math.abs(dy) > Math.abs(dx)) {
+          tracking = false;
+          hidePill();
+          return;
+        }
+        if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+          swipeDir = dx < 0 ? -1 : 1;
+          const p = pill();
+          const pt = pillText();
+          if (p) {
+            if (pt) pt.textContent = t().swipeBackLabel || "返回上一頁";
+            p.style.left = swipeDir < 0 ? "auto" : "16px";
+            p.style.right = swipeDir < 0 ? "16px" : "auto";
+            const prog = Math.min(1, (Math.abs(dx) - 28) / 55);
+            p.style.opacity = String(0.35 + prog * 0.65);
+            p.style.transform = `translateY(-50%) scale(${0.94 + prog * 0.06})`;
+          }
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchend", (e) => {
+        hidePill();
+        if (!tracking || !e.changedTouches || !e.changedTouches.length) {
+          tracking = false;
+          return;
+        }
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        const dt = Date.now() - stime;
+        tracking = false;
+        if (dt < 650 && Math.abs(dx) >= 72 && Math.abs(dy) < 60 && Math.abs(dx) > Math.abs(dy) * 1.75) {
+          navigateBackOneStep();
+        }
+      }, { passive: true });
+
+      document.addEventListener("touchcancel", () => {
+        tracking = false;
+        hidePill();
+      }, { passive: true });
+    })();
+
+    syncAppHistory(false);
     renderApp();
   </script>
 </body>
